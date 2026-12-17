@@ -1,0 +1,928 @@
+\setcounter{chapter}{4}
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\chapter*{Chapter 4}
+\addcontentsline{toc}{chapter}{Chapter 4}
+\markboth{System Design}{System Design}
+
+\section*{System Design}
+
+This chapter presents the system design of MACI/VeriFlow, an LLM-based Python
+code generation, verification, bounded repair, and performance-optimization
+platform. Its purpose is to translate the requirements specified in Chapter 3
+into a technical architecture that can be implemented, inspected, and
+evaluated. The design integrates natural-language task specification,
+interface-contract extraction, independent test generation, SHA-256 test
+locking, code synthesis, multi-technique verification, taxonomy-guided repair,
+guarded optimization, and persistent pipeline history within one workbench.
+
+MACI/VeriFlow follows a modular client--server architecture. A React-based
+single-page application provides the user interface, an ASP.NET Core backend
+coordinates generation and verification services, PostgreSQL and SQLite provide
+persistence for their respective web and experimental subsystems, and external
+providers supply LLM inference and authentication-related services. Python
+verification is performed through a Docker-based execution environment when
+available, with a controlled local development fallback. Performance
+optimization is executed separately in a browser-based Pyodide WebAssembly
+worker.
+
+Throughout this chapter, the term \emph{verification} refers to static,
+dynamic, test-based, and property-based evidence produced by the implemented
+pipeline. It does not denote a formal proof of correctness. Similarly, the
+Verification Score is a pipeline-defined summary and remains distinct from the
+unit-test Passing Rate.
+
+This chapter covers:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item Software Architecture;
+    \item Data Modeling;
+    \item Workflow Diagrams; and
+    \item Third-Party Dependencies.
+\end{itemize}
+
+\section{Software Architecture}
+
+Software architecture describes the structural organization of a system, the
+responsibilities assigned to its components, and the interactions through which
+those components satisfy the system requirements. The architecture of
+MACI/VeriFlow separates presentation, AI orchestration, test integrity,
+verification, repair, optimization, persistence, and external-service
+integration. This separation supports maintainability and allows individual
+verification or generation components to be modified without redesigning the
+complete workbench.
+
+The principal architectural objective is not to assume that LLM-generated code
+is correct. Instead, generated code is treated as a candidate that must pass
+through explicit contract, test-integrity, verification, and revalidation
+stages before its results are presented or an optimized variant is adopted.
+
+\subsection{Determine the Application Type}
+
+MACI/VeriFlow is designed as a web-based developer and research workbench. It
+can be accessed through a modern browser without requiring a platform-specific
+desktop installation. The system comprises three operational parts:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+    \item \textbf{Interactive web application:}
+    The React single-page application provides the landing and authentication
+    portal, the eight-step workbench, history, profile, provider settings, and
+    report-export interfaces. The principal workflow is:
+    \begin{center}
+    Prompt $\rightarrow$ Interface $\rightarrow$ Tests (Lock)
+    $\rightarrow$ Code $\rightarrow$ Verify $\rightarrow$ Repair
+    $\rightarrow$ Optimize $\rightarrow$ Results.
+    \end{center}
+
+    \item \textbf{RESTful backend API:}
+    The ASP.NET Core backend exposes endpoints for authentication, benchmark
+    loading, interface extraction, test generation and locking, code synthesis,
+    verification, repair, pipeline snapshots, and health monitoring. Controllers
+    coordinate request validation and responses, while services implement the
+    corresponding generation, verification, and repair operations.
+
+    \item \textbf{Experimental research tools:}
+    The \texttt{Maci.ExperimentRunner} console application and the
+    \texttt{tivr} Python package support batch experiments, taxonomy
+    conformance checks, and cross-runtime research evaluation. The configured
+    benchmark collection contains 1,163 tasks: 164 HumanEval+, 399 MBPP+, and
+    600 selected APPS+ tasks. These research tools are auxiliary to the
+    interactive web application rather than additional user-facing agents.
+\end{enumerate}
+
+\subsection{Determine the Deployment Strategy}
+
+The system follows a split client--server deployment strategy with separate
+browser, backend, execution, persistence, and external-service boundaries.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+    \item \textbf{Frontend deployment:}
+    The React/Vite application is built into static assets and deployed through
+    Vercel. A single-page-application fallback routes client-side navigation to
+    \texttt{index.html}. The frontend resolves the backend through an
+    environment-specific API URL and communicates with it using HTTPS REST
+    requests and JSON payloads.
+
+    \item \textbf{Backend deployment:}
+    The ASP.NET Core application is packaged using a multi-stage Docker build.
+    The runtime image contains the .NET application, Python analysis tools,
+    shared taxonomy resources, research scripts, and benchmark data. The
+    service is deployed on Render and listens on the platform-provided port.
+
+    \item \textbf{Verification execution:}
+    Where Docker is available, untrusted validation workloads are executed
+    using the \texttt{veriflow-sandbox:3.11} image. The configured controls
+    include container removal after execution, disabled container networking,
+    memory and CPU limits, and a read-only sandbox mount. When Docker is not
+    available, the backend can use isolated temporary directories and
+    \texttt{python -I}. This fallback is a compatibility mechanism and does not
+    provide security isolation equivalent to the Docker configuration.
+
+    \item \textbf{Browser-side optimization:}
+    Step 7 executes the optimization engine in a disposable Web Worker using
+    Pyodide~0.26.4 and WebAssembly. This offloads candidate transformation and
+    empirical analysis from the backend and allows the worker to be terminated
+    when the user cancels a run.
+
+    \item \textbf{Persistence:}
+    Neon Serverless PostgreSQL stores the web application's relational and
+    serialized audit data. The experiment runner separately uses a local SQLite
+    database. Browser storage retains session information, provider settings,
+    and active-pipeline drafts for client-side recovery.
+
+    \item \textbf{Service availability support:}
+    A background \texttt{KeepAliveService} periodically requests the backend
+    health endpoint to reduce idle spin-down on the configured hosting tier.
+    This mechanism does not constitute an availability guarantee or replace
+    production monitoring and scaling.
+\end{itemize}
+
+\subsection{Determine the Appropriate Technologies}
+
+The technologies were selected to support typed frontend development,
+asynchronous backend services, Python-based program analysis, browser-side
+optimization, and reproducible experimental storage.
+
+\begin{table}[H]
+    \centering
+    \caption{Principal technologies used in MACI/VeriFlow}
+    \label{tab:technology_stack}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.29\textwidth}Y}
+        \hline
+        \textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+        \hline
+
+        Frontend &
+        React 19, TypeScript, Vite, Tailwind CSS &
+        Component-based workbench, typed pipeline state, responsive light
+        dashboard interface, and static production builds. \\
+
+        Visualization &
+        Recharts and custom SVG components &
+        Bug-evolution charts, verification gauges, and growth-related
+        optimization displays. \\
+
+        Backend &
+        ASP.NET Core 10 and C\# &
+        REST controllers, asynchronous service orchestration, provider
+        integration, process execution, and verification pipelines. \\
+
+        Persistence &
+        Entity Framework Core, Npgsql, Neon PostgreSQL, and SQLite &
+        Web-user and audit persistence, serialized pipeline state, and
+        normalized experiment-trajectory storage. \\
+
+        Verification &
+        Python 3.11, pytest, Mypy, Radon, Semgrep, Hypothesis, and
+        \texttt{tracemalloc} &
+        Syntax, import, test, runtime, type, maintainability, security,
+        property-based, and resource-related evidence. \\
+
+        Optimization &
+        Pyodide 0.26.4 WebAssembly and Python AST modules &
+        Browser-side complexity analysis, rule-based AST transformations,
+        cost-guided candidate search, and differential evaluation. \\
+
+        Quality support &
+        Vitest, fast-check, xUnit, and Swashbuckle &
+        Frontend unit and property-based tests, backend tests, and
+        OpenAPI/Swagger documentation. \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Radon is used to calculate complexity and maintainability metrics; it does not
+perform optimization. Similarly, Mypy and Semgrep provide additional analysis
+evidence but do not independently establish functional correctness.
+
+\subsection{Determine the Quality Attributes}
+
+The architecture addresses the following quality attributes:
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+    \item \textbf{Maintainability and extensibility:}
+    Responsibilities are divided among controllers, generation services,
+    verification handlers, repair components, persistence entities, and
+    frontend stage components. The verification pipeline applies the Chain of
+    Responsibility pattern, while provider and repair variations are separated
+    through strategy-like abstractions. The shared
+    \texttt{taxonomy.v1.json} resource provides a common taxonomy contract for
+    the C\# and Python implementations.
+
+    \item \textbf{Verification reliability and integrity:}
+    Generated tests are created independently of solution code. Locked tests
+    are normalized and associated with a SHA-256 digest, allowing subsequent
+    verification and repair operations to use the intended server-side suite.
+    Verification distinguishes passing, failing, skipped, unavailable, and
+    error outcomes so that an incomplete check is not silently treated as a
+    successful result. These mechanisms improve auditability but do not make
+    the test suite complete or infallible.
+
+    \item \textbf{Repair and optimization safety:}
+    Repair is manually initiated and bounded at two iterations. Each repaired
+    candidate is re-verified, and attempted modifications to protected test
+    files are rejected. An optimized candidate is adopted only after the
+    applicable differential checks and locked backend re-verification succeed.
+    Cancellation and reversion preserve the pre-optimization code.
+
+    \item \textbf{Recoverability and auditability:}
+    Pipeline drafts are retained in browser storage, while snapshots and
+    execution records can be persisted on the backend. Verification techniques,
+    metrics, repair iterations, and experiment rounds are stored as structured
+    records or serialized documents. This supports later inspection and
+    comparison of pipeline outcomes.
+
+    \item \textbf{Scalability and responsiveness:}
+    Independent frontend and backend deployment, asynchronous backend
+    operations, serverless database infrastructure, and browser-side
+    optimization provide a modular basis for scaling. These architectural
+    choices do not by themselves demonstrate a particular throughput or
+    concurrent-user capacity; such claims require load evaluation.
+
+    \item \textbf{Security and containment:}
+    Docker execution controls, isolated pytest configuration, path validation,
+    API-key redaction, and locked-test integrity reduce several execution and
+    tampering risks. Nevertheless, the local Python fallback is not a strong
+    security boundary, browser WebAssembly execution is not presented as a
+    complete hostile-code sandbox, and the current authentication and secret
+    storage mechanisms require further hardening before production deployment.
+\end{itemize}
+
+\subsection{Determine the Crosscutting Concerns}
+
+Crosscutting concerns affect several architectural layers and are therefore
+handled through shared mechanisms rather than isolated within a single screen
+or controller.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+    \item \textbf{Authentication and session handling:}
+    The prototype supports local email/password accounts, Google Identity
+    Services, GitHub OAuth, and six-digit email or SMS one-time passwords.
+    Sessions are retained through \texttt{vf.session} in browser storage.
+    The current local-password construction uses salted SHA-256 rather than an
+    adaptive password-hashing function, and the application does not issue a
+    JWT-based authorization session. Consequently, these mechanisms are
+    documented as prototype functionality, not production-ready security.
+
+    \item \textbf{Authorization and resource ownership:}
+    Provider configuration and nullable user identifiers are available in the
+    current design, but authentication and resource-ownership checks are not
+    uniformly enforced across generation, verification, repair, and snapshot
+    endpoints. Server-side authorization and per-user resource isolation remain
+    necessary deployment requirements.
+
+    \item \textbf{Logging, timeouts, and error handling:}
+    Backend services use structured logging and HTTP error responses. Frontend
+    API calls apply request timeouts and map communication failures to typed
+    errors. UI error boundaries isolate rendering failures. Verification and
+    optimization outcomes preserve unresolved states rather than converting
+    tool failures into successful results.
+
+    \item \textbf{Input and contract validation:}
+    Interface extraction precedes freeform test and code generation. Candidate
+    tests undergo syntax, collection, and stub-based validation before locking.
+    Verification and repair requests use the locked-test reference, while file
+    writing includes path and temporary-directory checks.
+
+    \item \textbf{Sensitive configuration:}
+    User-supplied provider credentials are used for LLM API access and are
+    redacted from applicable error messages. Their presence in browser storage
+    and persisted provider settings nevertheless requires stronger secret
+    management, encryption, access control, and retention policies before the
+    system is exposed to untrusted users.
+
+    \item \textbf{Database initialization and health monitoring:}
+    Backend startup applies the configured Entity Framework initialization and
+    idempotent schema-evolution statements. Health endpoints expose application
+    and Python-tool status for deployment diagnostics.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.99\textwidth]
+    {figures/chapter4/software_architecture.png}
+    \caption{Software architecture of MACI/VeriFlow, showing the client,
+    application, execution, persistence, and external-service tiers}
+    \label{fig:software_architecture}
+\end{figure}
+
+\section{Data Modeling}
+
+Data modeling defines how system information is structured, stored, related,
+and retrieved. MACI/VeriFlow uses a hybrid approach: relational tables store
+stable identifiers, account information, summary metrics, and experimental
+relationships, while serialized JSON documents store variable-length pipeline
+state, verification techniques, and repair iterations. This combination avoids
+forcing highly nested execution artifacts into a large number of relational
+tables while retaining relational constraints where they are most useful.
+
+\subsection{Relational Databases}
+
+The principal web persistence mechanism is Neon Serverless PostgreSQL, accessed
+through Entity Framework Core and Npgsql. Four core tables are used:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+    \item \textbf{\texttt{users}:}
+    Stores user identifiers, names, unique email addresses, optional phone
+    numbers, password-hash values, OAuth provider information, LLM-provider
+    preferences, serialized provider settings, and account timestamps.
+
+    \item \textbf{\texttt{audit\_generations}:}
+    Stores prompts, model and provider names, generated files, processing time,
+    pipeline stage, and serialized pipeline state. The table supports both
+    generation auditing and pipeline-snapshot restoration. Its nullable
+    \texttt{UserId} is a logical user association in the current schema.
+
+    \item \textbf{\texttt{verification\_runs}:}
+    Stores the overall verdict, Passing Rate, aggregate result counts,
+    execution duration, serialized technique outcomes, and metrics for
+    verification executions.
+
+    \item \textbf{\texttt{optimization\_runs}:}
+    Stores the original prompt, serialized repair iterations, and the recorded
+    repair-success summary. Despite the table name, its present contents
+    primarily concern the repair/optimization service's iterative audit data.
+\end{enumerate}
+
+The \texttt{verification\_runs} and \texttt{optimization\_runs} tables are
+independent audit logs in the current Entity Framework model; they are not
+shown as having enforced foreign-key relationships to the user or generation
+tables. Likewise, the logical \texttt{audit\_generations.UserId} association
+should not be described as a strict database-enforced foreign key unless that
+constraint is added to the deployed schema.
+
+The headless experiment runner uses a separate SQLite database with three
+related tables:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \texttt{experiment\_runs}, containing experiment configuration,
+    model, mode, iteration budget, and seed;
+    \item \texttt{problem\_runs}, containing per-problem outcomes, benchmark
+    identifiers, taxonomy classifications, and aggregate durations; and
+    \item \texttt{problem\_rounds}, containing round-level prompts, responses,
+    code snapshots, feedback, taxonomy labels, token counts, and timings.
+\end{itemize}
+
+These tables form the relationships
+\texttt{experiment\_runs} $\rightarrow$ \texttt{problem\_runs}
+$\rightarrow$ \texttt{problem\_rounds}.
+
+\subsubsection*{Entity Relationship Diagram}
+
+Figure~\ref{fig:entity_relationship_diagram} shows the web persistence entities
+and the experimental storage entities in one logical view. The upper group
+corresponds to PostgreSQL, while the lower group corresponds to the independent
+SQLite experiment store. The diagram does not imply that the two databases are
+physically connected.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.99\textwidth]
+    {figures/chapter4/entity_relationship_diagram.png}
+    \caption{Entity relationship diagram for the PostgreSQL web store and the
+    independent SQLite experiment store}
+    \label{fig:entity_relationship_diagram}
+\end{figure}
+
+\subsubsection*{Database Schema}
+
+The physical schema contains primary keys, typed attributes, default values,
+and a unique constraint on the user email address. JSON payloads are currently
+stored in PostgreSQL \texttt{text} columns rather than being represented as a
+separate document database.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/chapter4/database_schema.png}
+    \caption{Logical database schema of the PostgreSQL web persistence layer}
+    \label{fig:database_schema}
+\end{figure}
+
+Listing~\ref{lst:postgresql_schema} presents the logical DDL corresponding to
+the supplied entities. Entity Framework initialization and subsequent startup
+alterations remain the operational source of the deployed schema; therefore,
+this listing should be checked against the production database before being
+used as a stand-alone migration script.
+
+\begin{lstlisting}[
+    language=SQL,
+    caption={Logical PostgreSQL schema for the web application},
+    label={lst:postgresql_schema}
+]
+CREATE TABLE users (
+    "Id"               uuid PRIMARY KEY,
+    "Name"             varchar(255) NOT NULL,
+    "Email"            varchar(255) NOT NULL UNIQUE,
+    "Phone"            varchar(50),
+    "PasswordHash"     text NOT NULL,
+    "Provider"         varchar(50),
+    "ProviderId"       varchar(255),
+    "LlmProvider"      varchar(50),
+    "LlmApiKey"        varchar(500),
+    "LlmModel"         varchar(100),
+    "ApiSettingsJson"  text,
+    "CreatedAt"        timestamp with time zone NOT NULL,
+    "UpdatedAt"        timestamp with time zone NOT NULL
+);
+
+CREATE TABLE audit_generations (
+    "Id"                 uuid PRIMARY KEY,
+    "Prompt"             text NOT NULL,
+    "ModelUsed"          varchar(100) NOT NULL DEFAULT '',
+    "Provider"           varchar(50) NOT NULL DEFAULT '',
+    "GeneratedFilesJson" text NOT NULL DEFAULT '[]',
+    "PipelineStateJson"  text NOT NULL DEFAULT '{}',
+    "PipelineStage"      varchar(30) NOT NULL DEFAULT 'prompt',
+    "ProcessingTimeMs"   integer NOT NULL DEFAULT 0,
+    "UserId"             uuid,
+    "CreatedAt"          timestamp with time zone NOT NULL
+);
+
+CREATE TABLE verification_runs (
+    "Id"              uuid PRIMARY KEY,
+    "OverallVerdict"  varchar(50) NOT NULL DEFAULT 'UNKNOWN',
+    "PassRate"        double precision NOT NULL,
+    "TotalPassed"     integer NOT NULL,
+    "TotalFailed"     integer NOT NULL,
+    "TotalSkipped"    integer NOT NULL,
+    "TotalDurationMs" bigint NOT NULL,
+    "TechniquesJson"  text NOT NULL DEFAULT '[]',
+    "MetricsJson"     text NOT NULL DEFAULT '{}',
+    "CreatedAt"       timestamp with time zone NOT NULL
+);
+
+CREATE TABLE optimization_runs (
+    "Id"                uuid PRIMARY KEY,
+    "OriginalPrompt"    text,
+    "IterationsJson"    text NOT NULL DEFAULT '[]',
+    "RepairSuccessRate" double precision NOT NULL,
+    "CreatedAt"         timestamp with time zone NOT NULL
+);
+\end{lstlisting}
+
+\subsubsection*{Sequence Diagrams}
+
+Sequence diagrams describe the runtime interaction among users, interface
+components, controllers, services, execution environments, and persistence
+components. The following diagrams correspond to the principal operational
+epics identified in Chapter 3.
+
+\noindent\textbf{User authentication, OAuth 2.0, and OTP verification.}
+The social-login branch obtains a Google access token or GitHub authorization
+code and synchronizes the resulting identity with the backend user store. The
+registration branch validates user details, dispatches a six-digit OTP, checks
+its validity and expiry, and creates the applicable local and backend account
+records. Browser session creation follows the successful authentication flow.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/seq01_authentication.png}
+    \caption{Sequence diagram for user authentication, OAuth 2.0, and OTP
+    verification}
+    \label{fig:seq_authentication}
+\end{figure}
+
+\noindent\textbf{Task specification and interface-contract extraction.}
+Benchmark mode retrieves a configured problem and its pre-locked evaluation
+suite. Freeform mode sends the prompt to the interface-extraction service,
+parses the returned contract, and allows the developer to review and edit it
+before confirmation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/seq02_task_contract.png}
+    \caption{Sequence diagram for task specification, benchmark selection, and
+    interface-contract extraction}
+    \label{fig:seq_task_contract}
+\end{figure}
+
+\noindent\textbf{Independent test generation, stub validation, and locking.}
+For freeform tasks, candidate pytest tests are generated without solution code.
+The backend then checks syntax and test collection and executes the tests
+against a non-implemented stub. After successful validation and user
+confirmation, the normalized test suite and its SHA-256 digest are stored for
+subsequent read-only use.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/seq03_test_lock.png}
+    \caption{Sequence diagram for isolated test generation, stub validation,
+    and SHA-256 test locking}
+    \label{fig:seq_test_lock}
+\end{figure}
+
+\noindent\textbf{Code synthesis and verification.}
+Code generation receives the prompt and confirmed interface but not the locked
+evaluation tests. The generated files are displayed in the code explorer and
+submitted for verification. The backend reapplies the server-side locked suite,
+executes the core and supplementary checks, recomputes the verdict, records the
+run, and returns the diagnostic response.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/seq04_generation_verification.png}
+    \caption{Sequence diagram for code synthesis and the 12-check verification
+    pipeline}
+    \label{fig:seq_generation_verification}
+\end{figure}
+
+\noindent\textbf{Taxonomy-guided bounded repair.}
+Each repair request begins by restoring the applicable locked-test context and
+verifying the baseline. Confirmed failures are mapped to taxonomy categories
+and incorporated into a critique prompt. The returned candidate is parsed,
+protected against test-file modification, and re-verified before its iteration
+and bug-evolution evidence are returned.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/seq05_repair.png}
+    \caption{Sequence diagram for taxonomy-guided bounded iterative repair}
+    \label{fig:seq_repair}
+\end{figure}
+
+\noindent\textbf{Performance optimization and locked re-verification.}
+The browser worker performs AST analysis, growth evaluation, transformation,
+and differential testing. A candidate that satisfies the worker-side gates is
+then submitted to locked backend verification. Only a candidate receiving the
+required verified outcome is applied; otherwise, the pre-optimization code is
+retained.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/seq06_optimization.png}
+    \caption{Sequence diagram for Pyodide performance optimization and locked
+    backend re-verification}
+    \label{fig:seq_optimization}
+\end{figure}
+
+\noindent\textbf{Pipeline persistence, history restoration, and export.}
+Active pipeline state is written to browser storage and can also be persisted
+as a backend snapshot. History restoration retrieves the serialized state,
+while the results stage renders the available Original, Repair~1, and Repair~2
+snapshots. Reports are generated through browser download and print facilities.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/seq07_history_results.png}
+    \caption{Sequence diagram for pipeline persistence, history restoration,
+    and report export}
+    \label{fig:seq_history_results}
+\end{figure}
+
+\subsection{NoSQL Databases}
+
+No stand-alone NoSQL database server, such as MongoDB or Firestore, is deployed
+in MACI/VeriFlow. Instead, the system uses NoSQL-style, semi-structured JSON
+documents inside relational text fields, browser storage, shared JSON resources,
+and JSON Lines benchmark files. This distinction is important: JSON
+serialization provides document-like flexibility but does not turn PostgreSQL
+or browser storage into a separate NoSQL database service.
+
+The principal semi-structured models are:
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+    \item \textbf{Pipeline-state documents:}
+    \texttt{PipelineStateJson} stores the confirmed interface, locked-test
+    metadata, generated files, verification outcomes, repair snapshots,
+    optimization state, and current stage.
+
+    \item \textbf{Verification and repair documents:}
+    \texttt{TechniquesJson} and \texttt{MetricsJson} contain variable-length
+    technique results and metrics, while \texttt{IterationsJson} stores repair
+    prompts, responses, candidate snapshots, and bug-evolution information.
+
+    \item \textbf{Shared taxonomy resources:}
+    \texttt{shared/taxonomy.v1.json} defines taxonomy identifiers,
+    classification rules, prompt material, and related checklist information
+    shared across the C\# and Python implementations.
+
+    \item \textbf{Benchmark corpora:}
+    JSON Lines files store the configured HumanEval+, MBPP+, and selected
+    APPS+ task records. The construction and provenance of the 600-task APPS+
+    selection must be documented in the evaluation chapter.
+
+    \item \textbf{Browser documents:}
+    \texttt{vf.session}, \texttt{vf.users},
+    \texttt{veriflow\_active\_pipeline\_v1}, and provider-setting records
+    support local account state, work recovery, and client configuration.
+    These records are user-modifiable browser data and are not substitutes for
+    server-side authorization or secure credential storage.
+\end{itemize}
+
+The following is a simplified illustrative pipeline-state document. Angle
+brackets denote placeholders, and the property layout should not be interpreted
+as a versioned public JSON schema.
+
+\begin{lstlisting}[
+    caption={Illustrative semi-structured pipeline-state document},
+    label={lst:pipeline_state_json}
+]
+{
+  "prompt": "Write a function that checks palindromes while ignoring
+             punctuation and letter case.",
+  "confirmedInterface": {
+    "name": "is_palindrome",
+    "signature": "def is_palindrome(s: str) -> bool:",
+    "docstring": "Return whether s is a palindrome after normalization.",
+    "isStdinStdout": false
+  },
+  "lockedTestSuite": {
+    "hash": "<64-character-SHA-256-digest>",
+    "testCount": 6,
+    "isLocked": true
+  },
+  "currentStep": 6,
+  "backendVerification": {
+    "overallVerdict": "FAIL",
+    "totalPassed": 8,
+    "totalFailed": 2,
+    "totalSkipped": 2,
+    "metrics": {
+      "passRate": 66.67,
+      "totalTests": 6,
+      "passedTests": 4,
+      "failedTests": 2,
+      "syntaxBugCount": 0,
+      "runtimeBugCount": 1,
+      "functionalBugCount": 1
+    }
+  },
+  "automaticOptimizer": {
+    "status": "skipped",
+    "message": "Optimization was not applied to the failed baseline."
+  }
+}
+\end{lstlisting}
+
+The technique-level totals and unit-test metrics in this example refer to
+different result populations. The unit-test \texttt{passRate} is not a
+probability that the program is correct and must not be conflated with the
+pipeline-defined Verification Score.
+
+\section{Workflow Diagrams}
+
+A workflow describes the activities and decision points required to complete a
+system process. Whereas the sequence diagrams emphasize component-to-component
+messages, the following workflows emphasize user choices, validation branches,
+and the conditions under which the pipeline advances, retries, or retains a
+previous code snapshot.
+
+\subsection{User Registration, OAuth 2.0, and OTP Workflow}
+
+The user begins by opening VeriFlow. If an existing browser session is found,
+the application attempts to restore the workbench; otherwise, the
+authentication page is displayed. Social authentication follows the Google or
+GitHub authorization flow and synchronizes the resulting identity with the
+backend. Local registration validates the supplied account information,
+selects email or SMS delivery, dispatches a six-digit OTP, and checks its
+validity, expiry, and attempt budget. Invalid email login attempts produce an
+error or password-recovery option rather than an authenticated session.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.84\textheight,
+        keepaspectratio
+    ]{figures/chapter4/wf01_authentication.png}
+    \caption{User registration, OAuth 2.0, login, and OTP verification workflow}
+    \label{fig:wf_authentication}
+\end{figure}
+
+\subsection{Task Input, Benchmark Selection, and Interface-Contract Workflow}
+
+The developer either selects a benchmark problem or enters a freeform task.
+Benchmark selection loads the task, interface, preview information, and
+pre-locked test reference before advancing to the test-review stage. A freeform
+prompt is submitted for interface extraction. The developer reviews or edits
+the extracted function or CLI contract and confirms it before independent test
+generation. Invalid or incomplete input remains at the applicable input or
+contract-review stage.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/wf02_task_contract.png}
+    \caption{Task input, benchmark selection, and interface-contract workflow}
+    \label{fig:wf_task_contract}
+\end{figure}
+
+\subsection{Test Generation, Stub Validation, and SHA-256 Locking Workflow}
+
+For freeform tasks, the system generates candidate pytest tests from the prompt
+and confirmed interface without access to solution code. The developer reviews
+or edits the tests and requests validation. Syntax and collection errors return
+the suite to review. Valid tests are executed against a
+\texttt{NotImplementedError} stub to identify vacuous passes and related
+validation problems. Once the suite satisfies the configured locking policy,
+the backend normalizes it, computes its SHA-256 digest, and stores the locked
+suite. Benchmark tasks instead display their pre-locked evaluation
+configuration.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/wf03_test_lock.png}
+    \caption{Independent test generation, stub validation, and SHA-256 locking
+    workflow}
+    \label{fig:wf_test_lock}
+\end{figure}
+
+\subsection{Code Synthesis and Verification Workflow}
+
+Code synthesis uses the confirmed prompt and interface without supplying the
+locked evaluation tests. The resulting files are parsed and displayed in the
+file-tree and source views. Verification then reapplies the locked suite and
+executes the configured AST, import, pytest, resource, runtime, Mypy, Radon,
+Semgrep, Hypothesis, overfitting, specification-gap, and metamorphic checks.
+Independent prompt-example checks provide additional evidence. The resulting
+verdict may be \texttt{VERIFIED}, \texttt{FAIL}, \texttt{NOT\_VERIFIED}, or
+\texttt{ERROR}. An eligible candidate can proceed to optimization, whereas an
+unresolved candidate is presented for repair or further inspection. Tool
+failure or incomplete evidence is not treated as successful verification.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/wf04_generation_verification.png}
+    \caption{Code synthesis and multi-technique verification workflow}
+    \label{fig:wf_generation_verification}
+\end{figure}
+
+\subsection{Taxonomy-Guided Bounded Repair Workflow}
+
+The developer explicitly initiates Repair Iteration~1. The backend verifies the
+current baseline, classifies the confirmed findings, and constructs a critique
+containing editable code, taxonomy-oriented guidance, and read-only failure
+evidence. The repaired response is parsed and checked to prevent modification
+of protected tests before being re-verified. If unresolved findings remain and
+the iteration budget permits, the developer may initiate Iteration~2. No third
+iteration is offered within the same configured run. The user can compare the
+available snapshots, inspect bug evolution, and select the candidate to carry
+forward.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/wf05_repair.png}
+    \caption{Taxonomy-guided bounded repair workflow with $k=2$}
+    \label{fig:wf_repair}
+\end{figure}
+
+\subsection{Performance Optimization and Re-Verification Workflow}
+
+Optimization may be initiated for an eligible verified baseline or manually
+from the optimizer interface. The browser worker parses the code, analyses
+complexity and input growth, applies rule-based AST transformations and
+cost-guided candidate search, and performs differential and timing checks.
+Cancellation terminates the worker and retains the baseline. If no trustworthy
+candidate is produced, the original code remains active. Otherwise, the
+candidate undergoes locked backend re-verification and is applied only when the
+required verified verdict is obtained. The user can revert to the exact
+pre-optimization snapshot.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/wf06_optimization.png}
+    \caption{Pyodide performance optimization and re-verification workflow}
+    \label{fig:wf_optimization}
+\end{figure}
+
+\subsection{Results, History Persistence, and Report Export Workflow}
+
+Throughout the pipeline, the active draft is retained in browser storage and
+can be persisted as a backend snapshot. The history interface allows a saved
+session to be loaded back into the workbench with its available stage and
+evidence. The results screen compares Original, Repair~1, and Repair~2
+snapshots where available. The user can export a Markdown session dossier or a
+print-ready PDF. The optimization stage additionally provides JSON snapshot
+and print/PDF export options. Incomplete, failed, or unresolved stages remain
+identifiable in the restored or exported session.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/chapter4/wf07_results_history.png}
+    \caption{Results comparison, pipeline history, and report-export workflow}
+    \label{fig:wf_results_history}
+\end{figure}
+
+\section{Third-Party Dependencies}
+
+Third-party dependencies provide LLM inference, identity services, communication
+gateways, persistence, program analysis, browser-based Python execution,
+visualization, testing, and cloud hosting. Their integration reduces the need
+to reimplement specialized infrastructure but also introduces external
+availability, configuration, privacy, and versioning considerations.
+
+\subsection{Multi-Provider LLM Inference APIs}
+
+The system supports six provider integrations: OpenRouter, OpenAI, DeepSeek,
+Groq, Anthropic, and Google Gemini. A provider-abstraction layer allows the
+configured provider to be used for interface extraction, independent test
+generation, code synthesis, and bounded repair. Support for six providers does
+not mean that all providers are invoked during a single run; the active provider
+and model are determined by the user's configuration.
+
+Provider credentials are user-supplied and must be excluded from generated
+reports and diagnostic logs. Backend error redaction reduces accidental key
+disclosure, but production deployment additionally requires encrypted secret
+storage, suitable retention policies, and server-side access control.
+
+\subsection{OAuth 2.0 and OTP Delivery Services}
+
+Google Identity Services and the Google UserInfo API support Google-based
+authentication. GitHub OAuth uses an authorization-code flow, with backend
+exchange of the code and retrieval of the applicable profile and email
+information. These identities are mapped to persistent user records using the
+provider and provider identifier.
+
+Gmail SMTP on port~587 provides email OTP delivery using the configured SMTP
+client and STARTTLS. The TextBee SMS gateway provides the corresponding SMS
+delivery channel. OTP handling includes a six-digit code, a five-minute time
+to live, resend controls, and an invalid-attempt limit. External delivery
+failure must remain visible to the user and must not be interpreted as
+successful verification.
+
+\subsection{Neon PostgreSQL, Npgsql, and SQLite}
+
+Neon Serverless PostgreSQL provides the web application's cloud persistence.
+Entity Framework Core and Npgsql map backend entities to relational tables and
+manage queries and schema initialization. SQLite is used independently by the
+experiment runner to persist experiment runs, problem runs, and problem rounds.
+The two stores serve different purposes and are not presented as a single
+distributed database.
+
+\subsection{Docker and the Python Verification Toolchain}
+
+Docker provides the preferred containment configuration for untrusted test
+validation and related Python execution. The Python analysis toolchain includes:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{pytest 8.3.5} for isolated unit-test collection and execution;
+    \item \textbf{\texttt{tracemalloc}} for Python memory-allocation measurement;
+    \item \textbf{Mypy 1.15.0} for static type analysis;
+    \item \textbf{Radon 6.0.1} for cyclomatic-complexity and maintainability
+    metrics;
+    \item \textbf{Semgrep 1.185.0} for rule-based static security analysis;
+    \item \textbf{Hypothesis} for property-based input generation;
+    \item \textbf{NumPy and SciPy} for numerical and statistical support; and
+    \item \textbf{python-dotenv} for environment configuration.
+\end{itemize}
+
+Pytest is invoked with isolated Python settings, plugin auto-loading disabled,
+and project \texttt{conftest.py} interference restricted. These controls reduce
+test-collection manipulation but do not make arbitrary generated code safe in
+every deployment environment.
+
+\subsection{Pyodide WebAssembly Runtime}
+
+Pyodide~0.26.4, loaded through the configured CDN, supplies a CPython runtime
+compiled to WebAssembly. It executes the optimization engine within a browser
+Web Worker. The engine performs AST analysis, empirical growth evaluation,
+rule-based transformations, cost-guided candidate search, and differential
+checks. Browser execution reduces backend load and permits worker termination
+on cancellation; backend locked re-verification remains mandatory before an
+optimized candidate is adopted.
+
+\subsection{Frontend, Visualization, Testing, and Documentation Libraries}
+
+React, TypeScript, Vite, Tailwind CSS, and Lucide icons support the workbench
+interface. Recharts and custom SVG components render bug-evolution,
+verification, and optimization-related visualizations. Vitest and fast-check
+support frontend unit and property-based testing, while xUnit supports backend
+tests. Swashbuckle exposes Swagger/OpenAPI documentation for inspecting the
+backend API.
+
+\subsection{Native Browser Report Export}
+
+Reports are produced using browser blob downloads, Markdown generation, JSON
+serialization, and \texttt{window.print()}. The results stage provides Markdown
+and print/PDF reports, while the optimization export dialog provides JSON and
+print/PDF outputs. The system does not depend on jsPDF, ReportLab, WeasyPrint,
+or Cloudinary for these functions.
+
+\subsection{Cloud Deployment Infrastructure}
+
+Vercel hosts the compiled frontend assets, and Render hosts the containerized
+ASP.NET Core backend and its Python analysis dependencies. Environment variables
+configure backend URLs, database connections, and deployment-specific settings.
+Health checks and the keep-alive service support operational monitoring and
+reduce hosting-tier idleness, but production readiness additionally requires
+secret management, authorization hardening, backup policies, and appropriate
+execution isolation.
+
+\setcounter{chapter}{4}
