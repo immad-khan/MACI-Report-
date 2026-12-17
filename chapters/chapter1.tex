@@ -1,0 +1,526 @@
+% ============================================================
+% chapter1.tex  (include from main.tex with \input{chapter1})
+%
+% Required packages (load these in the PREAMBLE of main.tex,
+% NOT in this file):
+%   \usepackage{graphicx}   % \includegraphics
+%   \usepackage{float}      % [H] float placement
+%   \usepackage{enumitem}   % enumerate [label=\roman*.]
+%   \usepackage{adjustbox}  % shrink the Gantt chart to fit the page
+%   \usepackage{tikz}
+%   \usepackage{pgfgantt}   % Gantt charts
+% The document class must be report or book (needs \chapter).
+% ============================================================
+
+\chapter{Introduction}
+\label{chap:introduction}
+
+This chapter introduces the proposed Python code verification, bug detection,
+repair, and optimization system. It describes the motivation for the project,
+reviews relevant commercial tools and research approaches, identifies the
+project's potential beneficiaries and business scope, and presents the
+technologies selected for implementation. The chapter also provides the work
+breakdown structure, responsibility allocation, and timeline for completing the
+project.
+
+\section{Project Introduction}
+
+Large Language Models (LLMs) have demonstrated strong capabilities in
+generating program code from natural-language descriptions. AI-assisted
+programming tools such as GitHub Copilot, ChatGPT, and Cursor illustrate the
+growing use of LLMs in software development
+\cite{ai_assisted_development,llm_code_generation}. However, LLM-generated code
+is not guaranteed to be correct, secure, or efficient. A generated program may
+contain syntax errors, runtime failures, incorrect logic, omitted requirements,
+references to invalid APIs, or inefficient implementation choices. Consequently,
+LLM-generated code should be treated as a candidate solution that requires
+systematic validation before it is accepted for use.
+
+Existing research has investigated several techniques for improving generated
+code, including execution-guided debugging, iterative self-repair,
+taxonomy-guided feedback, and the generation and selection of multiple
+candidates. Nevertheless, among the approaches reviewed in this project,
+structured verification feedback, iterative repair, and post-repair optimization
+are not consistently integrated into a single workflow. In addition, execution
+feedback alone may provide limited diagnostic information when a program runs
+successfully but produces an incorrect result. This project therefore
+investigates whether explicit programmatic verification and structured feedback
+can improve the reliability of LLM-based Python code generation and repair.
+
+The goal of this project is to develop and evaluate an integrated framework that
+generates Python code, verifies it using deterministic checks, classifies
+observed failures, repairs defective programs, and applies controlled
+optimization without knowingly sacrificing functional behaviour. The proposed
+framework consists of the following four stages:
+
+\begin{enumerate}
+    \item \textbf{Code generation:} An LLM generates an initial Python solution
+    from a natural-language problem statement. The model, prompt template, and
+    decoding parameters are recorded to support reproducible experimentation.
+
+    \item \textbf{Code verification and bug detection:} A verification module
+    performs Python syntax checks, applies selected static-analysis rules, and
+    executes the program against the available tests in a restricted execution
+    environment. The resulting evidence is mapped to a predefined bug taxonomy.
+    Syntax failures, runtime exceptions, test failures, and static-analysis
+    findings are recorded in a structured verification report.
+
+    \item \textbf{Code repair:} Deterministic corrections are applied only to
+    explicitly supported cases, such as permitted formatting transformations.
+    Repairs requiring changes to program logic are delegated to the LLM together
+    with the original problem statement, defective code, and structured
+    verification feedback. The repaired program is then returned to the verifier.
+
+    \item \textbf{Code optimization and revalidation:} After a candidate passes
+    the available correctness checks, predefined optimization transformations
+    may be applied to improve selected readability, maintainability, or
+    performance measures. The optimized program is tested again, and a
+    transformation is retained only when it satisfies the defined acceptance
+    criteria.
+\end{enumerate}
+
+The verification--repair process terminates when the candidate passes the
+selected checks or when a predefined iteration limit is reached. If the limit is
+reached, the remaining failures are reported rather than presenting the program
+as verified. In this project, the term \emph{verification} refers to syntax
+checking, static analysis, and test-based validation. It does not refer to a
+formal mathematical proof of program correctness. Similarly, a reduction in
+cyclomatic complexity is not automatically interpreted as an improvement in
+execution performance; these properties are measured separately.
+
+A single LLM is retained for generation and model-based repair so that the
+experimental evaluation can focus on the contribution of external verification,
+structured feedback, and controlled optimization. The primary baseline is raw
+LLM generation without the proposed pipeline. Where one candidate is generated
+per problem, generation accuracy will be reported using pass@1. The pass@$k$
+metric will be used only when multiple candidates are sampled according to an
+appropriate evaluation procedure. Repair success will be measured as the
+proportion of initially incorrect programs that pass the designated evaluation
+tests after repair. Tests used to guide repair and tests reserved for final
+evaluation will be clearly identified to limit test leakage and make the
+evaluation procedure transparent.
+
+The primary beneficiaries of the project are software developers and researchers.
+Developers may benefit from generated programs accompanied by test results,
+static-analysis findings, bug classifications, and a record of attempted repairs.
+Researchers may benefit from a modular framework for studying verification-guided
+repair, bug distributions, and the effects of individual pipeline components.
+Software engineering educators and students are secondary beneficiaries, since
+the framework may support teaching and demonstration activities related to
+software testing and AI-assisted programming. Development teams considering
+continuous integration use are also secondary beneficiaries, as discussed in
+the Business Scope section. The framework is intended as a research prototype
+and decision-support tool, not as a replacement for human review or a guarantee
+that generated software is safe for production use.
+
+\section{Existing Examples / Solutions}
+
+\subsection{Commercial Tools}
+
+GitHub Copilot provides AI-assisted code completion and generation within
+supported development environments. It uses contextual information such as the
+current file, nearby code, and developer comments to produce suggestions. Its
+main strength is its close integration with the programming workflow. However,
+suggestions still require developer review, and the quality of a suggestion can
+vary according to the available context and the complexity of the task. For this
+project, Copilot is relevant primarily as an example of interactive code
+generation rather than as a controlled implementation of the proposed
+verification and repair pipeline.
+
+ChatGPT can generate functions, classes, and scripts through conversational
+prompts and can also assist with explanation and debugging. A developer can
+provide an error message or failing output and request a revised solution.
+Nevertheless, an entirely manual prompting process does not necessarily produce
+a consistent bug taxonomy, a reproducible verification record, or a controlled
+comparison between unrepaired and repaired programs. The proposed project
+therefore focuses on automating and documenting these steps for experimental
+evaluation.
+
+Cursor integrates LLM-based assistance into a code editor and supports activities
+such as code generation, editing, and codebase-aware interaction. Its capabilities
+demonstrate the value of combining AI assistance with development tools. However,
+commercial editors and research prototypes have different objectives: the former
+emphasize broad developer productivity, whereas this project emphasizes a
+restricted Python workflow, structured verification feedback, and reproducible
+benchmark-based measurement.
+
+Because commercial products are updated frequently, their features are not
+treated as fixed experimental baselines. The comparison in this project is
+limited to the workflows examined during the literature and product review; it
+does not claim that these products universally lack execution, debugging, or
+code-improvement functionality.
+
+\subsection{Research Approaches}
+
+Self-Debug investigates iterative improvement of generated programs using
+feedback and model-guided debugging \cite{self_debug}. Depending on the
+experimental setting, the feedback can include execution results, unit-test
+information, or explanations of the generated code. The approach demonstrates
+that an LLM can improve some initially incorrect programs without requiring a
+separate supervised repair model. However, the available feedback may not always
+identify the underlying cause of a functional failure, and repeated repairs can
+remain dependent on the model's own interpretation of the problem.
+
+INTERVENOR separates parts of the repair process into different roles, including
+a teacher role that provides repair guidance and a learner role that modifies the
+code \cite{intervenor}. This separation illustrates the benefit of structured
+interaction during iterative repair. Its reported effectiveness nevertheless
+depends on the model, benchmark, feedback, and evaluation configuration. The
+results therefore cannot be compared directly with those of unrelated systems
+unless the experimental conditions are equivalent.
+
+Dou et al. study bugs in LLM-generated code and investigate the use of a bug
+taxonomy and model-guided critique for repair \cite{dou_et_al}. A taxonomy can
+make failure descriptions more systematic than returning only a raw exception
+or assertion message. However, assigning a precise root-cause subtype remains
+difficult when the available evidence consists only of a failed test. In the
+proposed project, taxonomy-guided feedback is therefore combined with explicit
+verification evidence, and the reliability of the classification is examined
+during evaluation.
+
+AnnCoder explores an optimization-based approach to code generation and candidate
+improvement \cite{anncoder}. It is relevant because it considers objectives
+beyond simply producing an initial program. Nevertheless, candidate generation,
+repair, and optimization represent different research challenges. The present
+project concentrates on detecting failures in an initial candidate, providing
+structured feedback for repair, and revalidating any subsequent optimization.
+
+Collectively, these approaches demonstrate the value of feedback, iterative
+repair, structured bug descriptions, and candidate optimization. The gap
+addressed by this project is not that every existing system lacks all of these
+features. Instead, the project investigates a particular combination of
+programmatic verification, taxonomy-guided feedback, iterative LLM repair, and
+revalidated optimization within one Python workflow. Numerical results reported
+by the reviewed studies will be interpreted in their original experimental
+contexts and will not be treated as directly comparable when their models,
+datasets, or evaluation procedures differ.
+
+\section{Business Scope}
+
+The proposed system addresses a practical need for greater transparency and
+validation in AI-assisted programming. Its immediate scope is an academic and
+open-source research prototype for Python function-level code generation and
+repair. The potential user groups are:
+
+\begin{itemize}
+    \item Developers who use AI coding assistants and require structured test
+    and analysis results before accepting generated code.
+
+    \item Researchers studying LLM code generation, automated program repair,
+    bug classification, and code optimization.
+
+    \item Software engineering educators and students requiring a demonstrable
+    example of verification-guided code generation.
+
+    \item Development teams investigating whether similar checks could be
+    incorporated into continuous integration workflows, subject to additional
+    security and scalability work.
+\end{itemize}
+
+The main value of the prototype lies in combining generated code with a
+traceable record of verification results, detected failures, repair attempts,
+and post-change measurements. It does not claim to ensure that every generated
+program is correct or optimal. Its usefulness will instead be assessed through
+measurable outcomes, including benchmark pass rate, repair success rate,
+unresolved failure categories, execution performance where applicable, and
+selected code-quality metrics.
+
+A future commercial version could be offered as a continuous integration
+service, an application programming interface, or an on-premises component for
+organizations with private-code requirements. Possible business models include
+usage-based access, team subscriptions, or enterprise deployment and support.
+These are future possibilities rather than revenue assumed by the academic
+project.
+
+The principal development and operating costs are LLM API usage, computation
+and storage for benchmark execution, database and application hosting, and the
+engineering effort required to maintain prompts, analysis rules, and benchmark
+adapters. Production deployment would additionally require stronger tenant
+isolation, access control, protection of proprietary source code, resource
+limits, cost monitoring, and auditing. These requirements are acknowledged but
+are outside the full implementation scope of the present prototype.
+
+\section{Useful Tools and Technologies}
+
+The following technologies have been selected according to the implementation
+and evaluation requirements of the project.
+
+\begin{enumerate}[label=\roman*.]
+    \item \textbf{Programming languages and frameworks:}
+    Python 3.11 will be used for the benchmark adapters, LLM client,
+    verification module, repair orchestration, optimization module, and code
+    execution worker. Python provides direct support for parsing and executing
+    Python programs and has a mature ecosystem for testing and static analysis.
+    Python 3.11 is selected to maintain a consistent experimental environment;
+    it is not claimed to be an inherent requirement of every benchmark.
+
+    FastAPI will provide the backend REST interface and coordinate requests
+    between the user interface and the core pipeline. The OpenAI API will be
+    used for LLM-based generation and repair. The exact model identifier,
+    prompt versions, temperature, and other available decoding settings will be
+    recorded for each experiment. Low-temperature decoding may reduce output
+    variability, but it will not be described as guaranteeing deterministic or
+    fully reproducible responses.
+
+    React with TypeScript will be used for the demonstration interface.
+    TypeScript provides static type checking for frontend development, while
+    React supports reusable components for problem input, verification reports,
+    generated code, repair history, and experimental metrics. The frontend is a
+    supporting component and is not part of the core repair algorithm.
+
+    \item \textbf{Development environment and supporting tools:}
+    Visual Studio Code will be used as the primary development environment
+    because it supports Python and TypeScript, integrated debugging, source
+    control, linting, and formatting. Git and GitHub will be used for version
+    control, experiment tracking, and collaboration.
+
+    CodeQL and Semgrep will provide complementary static-analysis capabilities
+    for the selected Python rules. Their findings will be recorded separately
+    from syntax errors and test failures. Radon will be used to calculate
+    supported metrics such as cyclomatic complexity and maintainability-related
+    measures. Radon performs measurement rather than optimization. The
+    \texttt{autopep8} tool will be restricted to applicable PEP 8 formatting
+    changes; it will not be described as a general mechanism for repairing
+    invalid Python syntax or incorrect program logic.
+
+    \item \textbf{Database:}
+    PostgreSQL, accessed through Supabase, will store experiment configurations,
+    generated candidates, verification reports, bug classifications, repair
+    attempts, and evaluation metrics. PostgreSQL supports structured queries as
+    well as JSON data, making it suitable for both tabular experiment results
+    and variable-length execution or interaction records. Benchmark code and
+    sensitive configuration values will not be exposed through the frontend.
+
+    \item \textbf{Operating systems and execution environment:}
+    Ubuntu Linux will be the primary operating system for backend development,
+    deployment, and benchmark execution. The React interface will be accessible
+    through a modern web browser. Generated programs will be executed with a
+    ten-second timeout and appropriate process and resource restrictions.
+    A subprocess with a timeout alone will not be treated as a secure sandbox.
+    Where untrusted code execution is supported, additional isolation will be
+    used to restrict filesystem access, network access, memory consumption, and
+    process creation according to the deployment environment.
+
+    \item \textbf{Network protocols:}
+    The frontend and FastAPI backend will communicate through a REST interface
+    using JSON messages. HTTPS will be used in deployed environments to protect
+    data in transit, while HTTP may be used for local development. HTTPS will
+    also be used for communication with the hosted LLM and Supabase services.
+    No custom network protocol is required for the project.
+\end{enumerate}
+
+\section{Project Work Break Down}
+
+The project is divided into five phases. For scheduling purposes, Phase~2 is
+split into system design and backend development, and Phase~3 into frontend
+development and integration testing, which gives the seven schedule rows shown
+in Table~\ref{tab:project_timeline} and Figure~\ref{fig:ex4}. The greatest
+implementation risks are the reliable classification of failures, safe and
+repeatable code execution, and optimization without changing required program
+behaviour. Accordingly, more time is allocated to backend development and
+experimental evaluation than to the supporting user interface. A small pilot
+experiment is included before full evaluation so that dataset, execution, and
+metric-collection problems can be identified early. The resulting work
+breakdown structure is shown in Figure~\ref{fig:ex3}.
+
+\begin{enumerate}
+    \item \textbf{Research and planning --- Weeks 1--3:}
+    Review the selected literature, define the system requirements and bug
+    taxonomy, obtain the benchmark datasets, document the evaluation protocol,
+    and prepare the initial generation and repair prompts.
+
+    \item \textbf{System design and backend development --- Weeks 4--8:}
+    Design the pipeline interfaces and implement the benchmark adapters, LLM
+    client, execution worker, verifier, bug-classification procedure, repair
+    module, optimization transformations, metric collection, and backend API.
+    Conduct a pilot run on a small benchmark subset.
+
+    \item \textbf{Frontend development and integration --- Weeks 9--11:}
+    Implement the problem-input view, code-output view, verification and bug
+    report, repair history, and metrics display. Integrate the frontend with
+    the backend and perform end-to-end testing.
+
+    \item \textbf{Evaluation and experimentation --- Weeks 12--14:}
+    Run the raw-generation baseline and complete pipeline under controlled
+    conditions. Measure generation pass rate, repair success, unresolved bug
+    categories, and selected optimization metrics. Perform ablation experiments
+    by removing individual verification, repair, or optimization components.
+    Examine classification reliability and document failed cases and limitations.
+
+    \item \textbf{Documentation and presentation --- Weeks 15--16:}
+    Finalize the analysis, prepare comparison tables and visualizations,
+    complete the project report, and prepare the presentation and demonstration.
+    Experimental configurations and intermediate notes will be documented
+    throughout the project rather than being left entirely to this phase.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/wbs.png}
+    \caption{Work breakdown structure of the proposed project}
+    \label{fig:ex3}
+\end{figure}
+
+The responsibilities are organized by technical work area rather than by individual. The generation and infrastructure area covers the LLM client, prompt management, benchmark adapters, the FastAPI backend and database integration, and the baseline experiments. The verification and repair area covers the execution environment, verifier, static-analysis integration, bug-classification procedure, and the repair orchestration loop. The optimization and interface area covers the optimization transformations, metric collection, and the frontend. System integration, ablation studies, result validation, and report preparation are shared by the whole team, and the higher-risk verification and evaluation tasks receive joint review.
+
+\section{Project Time Line}
+
+The project is scheduled over sixteen weeks, as summarized in
+Table~\ref{tab:project_timeline}. Backend development must reach a sufficient
+level of stability before frontend integration can be completed, and the full
+benchmark evaluation will begin only after end-to-end integration and pilot
+testing. The evaluation period includes time for repeated runs, ablation
+experiments, failed-case analysis, and resolution of unexpected execution
+problems.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{0.12\textwidth}|p{0.27\textwidth}|p{0.47\textwidth}|}
+        \hline
+        \textbf{Weeks} & \textbf{Phase} & \textbf{Main deliverables} \\
+        \hline
+        1--3 &
+        Research and planning &
+        Literature review, requirements, bug taxonomy, benchmark setup,
+        evaluation protocol, and initial prompts \\
+        \hline
+        4--5 &
+        System design &
+        Pipeline architecture, module interfaces, data structures, and
+        experiment configuration format \\
+        \hline
+        6--8 &
+        Backend development &
+        Generation, verification, repair, optimization, execution, storage,
+        API implementation, and pilot experiment \\
+        \hline
+        9--10 &
+        Frontend development &
+        Input and output views, verification report, repair history, and
+        metrics display \\
+        \hline
+        11 &
+        Integration and testing &
+        End-to-end integrated system and resolution of integration defects \\
+        \hline
+        12--14 &
+        Evaluation &
+        Baseline and full-pipeline experiments, ablation studies, metric
+        calculation, and failed-case analysis \\
+        \hline
+        15--16 &
+        Documentation and presentation &
+        Final report, visualizations, presentation, and demonstration \\
+        \hline
+    \end{tabular}
+    \caption{Summary of the sixteen-week project timeline}
+    \label{tab:project_timeline}
+\end{table}
+
+The detailed schedule for completing the project is illustrated in
+Figure~\ref{fig:ex4}.
+
+\begin{figure}[H]
+    \centering
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{ganttchart}[
+        x unit=0.64cm,
+        y unit title=0.62cm,
+        y unit chart=0.72cm,
+        hgrid,
+        vgrid,
+        hgrid style/.style={
+            draw=gray!25,
+            very thin
+        },
+        vgrid style/.style={
+            draw=gray!25,
+            very thin
+        },
+        canvas/.append style={
+            draw=black!65,
+            line width=0.4pt
+        },
+        title/.append style={
+            fill=blue!8,
+            draw=black!55
+        },
+        title label font=\footnotesize\bfseries,
+        bar label font=\footnotesize,
+        bar label node/.append style={
+            anchor=east,
+            align=right
+        },
+        bar height=0.55,
+        bar/.append style={
+            draw=black!60,
+            line width=0.4pt,
+            rounded corners=1pt
+        }
+    ]{1}{16}
+
+        % Timeline headings
+        \gantttitle{Project Schedule (Weeks)}{16} \\
+        \gantttitlelist{1,...,16}{1} \\
+
+        % Research and planning: Weeks 1--3
+        \ganttbar[
+            bar/.append style={
+                fill=green!35,
+                draw=green!50!black
+            }
+        ]{Research \& Planning}{1}{3} \\
+
+        % System design: Weeks 4--5
+        \ganttbar[
+            bar/.append style={
+                fill=teal!25,
+                draw=teal!55!black
+            }
+        ]{System Design}{4}{5} \\
+
+        % Backend development: Weeks 6--8
+        \ganttbar[
+            bar/.append style={
+                fill=teal!45,
+                draw=teal!65!black
+            }
+        ]{Backend Development}{6}{8} \\
+
+        % Frontend development: Weeks 9--10
+        \ganttbar[
+            bar/.append style={
+                fill=orange!35,
+                draw=orange!65!black
+            }
+        ]{Frontend Development}{9}{10} \\
+
+        % Integration and testing: Week 11
+        \ganttbar[
+            bar/.append style={
+                fill=red!30,
+                draw=red!55!black
+            }
+        ]{Integration \& Testing}{11}{11} \\
+
+        % Evaluation: Weeks 12--14
+        \ganttbar[
+            bar/.append style={
+                fill=cyan!30,
+                draw=cyan!55!black
+            }
+        ]{Evaluation \& Experimentation}{12}{14} \\
+
+        % Documentation: Weeks 15--16
+        \ganttbar[
+            bar/.append style={
+                fill=violet!25,
+                draw=violet!55!black
+            }
+        ]{Documentation \& Presentation}{15}{16}
+
+    \end{ganttchart}
+    \end{adjustbox}
+    \caption{Gantt chart for the sixteen-week project schedule}
+    \label{fig:ex4}
+\end{figure}
