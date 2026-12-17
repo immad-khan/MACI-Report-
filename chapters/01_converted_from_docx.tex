@@ -1,87 +1,230 @@
- Chapter 6
-\chapter*{Chapter 6}              % Only shows "Chapter 6"
-\addcontentsline{toc}{chapter}{Chapter 6}  
-\markboth{Software Testing}{Software Testing}  % header text
-\section{Software Testing}
-
-Software Testing is the most crucial part of Software Development Process. It is the investigation or evaluation of a software component, improving them, and finding bugs and defects. Testing is usually done by executing a system in such a way that it identifies any gaps, errors, or missing requirements in contrary to the actual requirements.
-
-\subsection{Testing Methodology}
-It is essential to have a testing plan in place to ensure that the product delivered is robust and stable, and is delivered on a predictable timeline.
-
-
-In this section you will discuss the reason of various testing techniques that you have used to test the software you have created such as integration testing, component testing and system testing etc.
-
-\subsection{Testing Environment}
-Describe and discuss the reason to use the selected testing environment.
-
-\subsection{Test Cases}
-You should describe how you demonstrated that the system works as intended (or not, as the case may be). Include comprehensible summaries of the results of all critical tests that were carried out. You might not have had the time to carry out any full rigorous tests you may not even got as far as producing a testable system. However, you should try to indicate how confident you are about whatever you have produced, and also suggest what tests would be required to gain further confidence
-
-\subsubsection{Test Case 1}
-
-\begin{enumerate}[label=\roman*.]
-    \item Test case description
-    \item How test case was generated
-    \item Expected result of the test case
-    \item Actual result of the test case
-\end{enumerate}
-
-
-\begin{table}[h!]
-\centering
-\begin{tabular}{|p{7cm}|p{7cm}|}
-\hline
-Date: 06 June 2017 & \\ \hline
-System: Menu Drive & \\ \hline
-Objective: View location of delivery boy & \textit{Test ID: 1} \\ \hline
-Version: 1 & \textit{Test Type: Unit testing} \\ \hline
-\multicolumn{2}{|p{14cm}|}{Input: \newline Longitude = 33.7294 \newline Latitude = 73.0931} \\ \hline
-\multicolumn{2}{|p{14cm}|}{Expected Result: return Islamabad location.} \\ \hline
-\multicolumn{2}{|p{14cm}|}{Actual Result: passed} \\ \hline
-\end{tabular}
-\end{table}
-
-
-
-
-
-\setcounter{chapter}{6}           % Ensures this will be Chapter 7
-\chapter*{Chapter 7}              % Only shows "Chapter 7"
-\addcontentsline{toc}{chapter}{Chapter 7}  
-
-\section{Software Deployment}
-\subsection{Installation / Deployment Process Description}
-In this section you have to provide step-by-step guide for the installation of the software produced with the help of screen shots.
-
-
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}
-
-All the documents, papers, articles, and WebPages that you have taken help from must be cited in the references section.
-\\
-\textbf{Book} \\
-Author(s), Book Title. Place of publication: Publisher, year, volume, page number(s).
-
-Example: [1] W.K. Chen, Linear Networks and Systems. Belmont, CA: Wadsworth, 1993, pp. 123-35.
-\\
-\textbf{Webpage} \\
-Author(s) and/or organization, date of publish or date the page was last updated, title of web page document, website address that provides a direct link to the document, and the date you last accessed the document
-
-Example: Winston, J 1999, A look at referencing,  AAA Educational Services, accessed 20 October 2015, <http://www.aaa.edu.au/aaa.html>. United Nations Web Services 2006,
-\\
-\textbf{Research Paper} \\
-Author(s), "Article title, Journal Title, vol., no., page number(s), Month year.
-
-Example: [2] G. Pevere, "Infrared Nation, International Journal of Infrared Design, vol. 33, pp. 56-99, Jan. 1979.
+% Requires \usepackage{url} or \usepackage{hyperref}.
+% Add your actual access dates to online references if required by
+% the department's citation style.
 
 
 
-If you need to reference any item that is not the the list, you should consult IEEE citation format available at the following link http://library.queensu.ca/book/export/html/5846
+% =========================================================
+% SLR methodology and research background
+% =========================================================
 
-\chapter*{Plagiarism Report}
-\addcontentsline{toc}{chapter}{Plagiarism Report}
-Attached plagiarism report here that can be obtained from the library.
+\bibitem{R56}
+B. Kitchenham,
+``Procedures for performing systematic reviews,''
+Keele University, Keele, U.K.,
+Technical Report TR/SE-0401, 2004.
+
+\bibitem{Hou2024LLM4SE}
+X. Hou, Y. Zhao, Y. Liu, Z. Yang, K. Wang, L. Li, X. Luo,
+D. Lo, J. Grundy, and H. Wang,
+``Large language models for software engineering: A systematic
+literature review,''
+\emph{ACM Transactions on Software Engineering and Methodology},
+vol. 33, no. 8, Art. no. 124, 2024.
+
+\bibitem{Zan2023NL2Code}
+D. Zan, B. Chen, F. Zhang, D. Lu, B. Wu, B. Guan, Y. Wang,
+and J.-G. Lou,
+``Large language models meet NL2Code: A survey,''
+in \emph{Proceedings of the 61st Annual Meeting of the Association
+for Computational Linguistics}, 2023, pp. 7443--7464.
+
+\bibitem{Liu2024ChatGPTQuality}
+Z. Liu, Y. Tang, X. Luo, Y. Zhou, and L. F. Zhang,
+``No need to lift a finger anymore? Assessing the quality of code
+generation by ChatGPT,''
+\emph{IEEE Transactions on Software Engineering},
+vol. 50, pp. 1548--1584, Jun. 2024.
+
+% =========================================================
+% Bug taxonomy, repair, and generated-test research
+% =========================================================
+
+\bibitem{R01}
+S. Dou, H. Jia, S. Wu, H. Zheng, M. Wu, \emph{et al.},
+``What is wrong with your code generated by large language models?
+An extensive study,''
+\emph{Science China Information Sciences},
+vol. 69, no. 1, Art. no. 112107, 2026.
+
+\bibitem{R10}
+X. Chen, M. Lin, N. Sch{\"a}rli, and D. Zhou,
+``Teaching large language models to self-debug,''
+arXiv preprint arXiv:2304.05128, 2023.
+
+\bibitem{R11}
+H. Wang, Z. Liu, S. Wang, \emph{et al.},
+``INTERVENOR: Prompting the coding ability of large language models
+with the interactive chain of repair,''
+arXiv preprint arXiv:2311.09868, 2024.
+% Verify the final venue, year, and complete author list before submission.
+
+\bibitem{R31}
+T. X. Olausson, J. P. Inala, C. Wang, J. Gao,
+and A. Solar-Lezama,
+``Is self-repair a silver bullet for code generation?''
+in \emph{Proceedings of the International Conference on Learning
+Representations}, 2024.
+
+\bibitem{R32}
+B. Chen, F. Zhang, A. Nguyen, D. Zan, Z. Lin, J.-G. Lou,
+and W. Chen,
+``CodeT: Code generation with generated tests,''
+in \emph{Proceedings of the International Conference on Learning
+Representations}, 2023.
+
+\bibitem{Xia2023APR}
+C. S. Xia, Y. Wei, and L. Zhang,
+``Automated program repair in the era of large pre-trained language
+models,''
+in \emph{Proceedings of the 45th International Conference on Software
+Engineering}, 2023, pp. 1482--1494.
+
+% =========================================================
+% Benchmarks and evaluation
+% =========================================================
+
+\bibitem{R02}
+M. Chen, J. Tworek, H. Jun, Q. Yuan, \emph{et al.},
+``Evaluating large language models trained on code,''
+arXiv preprint arXiv:2107.03374, 2021.
+
+\bibitem{R03}
+J. Austin, A. Odena, M. Nye, M. Bosma, \emph{et al.},
+``Program synthesis with large language models,''
+arXiv preprint arXiv:2108.07732, 2021.
+
+\bibitem{R04}
+D. Hendrycks, S. Basart, S. Kadavath, M. Mazeika, \emph{et al.},
+``Measuring coding challenge competence with APPS,''
+arXiv preprint arXiv:2105.09938, 2021.
+
+\bibitem{R35}
+J. Liu, C. S. Xia, Y. Wang, and L. Zhang,
+``Is your code generated by ChatGPT really correct? Rigorous
+evaluation of large language models for code generation,''
+in \emph{Advances in Neural Information Processing Systems},
+vol. 36, 2023.
+
+\bibitem{R05}
+C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press,
+and K. Narasimhan,
+``SWE-bench: Can language models resolve real-world GitHub issues?''
+in \emph{Proceedings of the International Conference on Learning
+Representations}, 2024.
+
+\bibitem{R46}
+N. Jain \emph{et al.},
+``LiveCodeBench: Holistic and contamination-free evaluation of large
+language models for code,''
+arXiv preprint arXiv:2403.07974, 2024.
+
+% =========================================================
+% Prompting and generation strategies
+% =========================================================
+
+\bibitem{R54}
+J. Wei, X. Wang, D. Schuurmans, M. Bosma, \emph{et al.},
+``Chain-of-thought prompting elicits reasoning in large language
+models,''
+\emph{Advances in Neural Information Processing Systems},
+vol. 35, pp. 24824--24837, 2022.
+
+\bibitem{R06}
+J. Li, G. Li, Y. Li, and Z. Jin,
+``Structured chain-of-thought prompting for code generation,''
+\emph{ACM Transactions on Software Engineering and Methodology},
+vol. 34, no. 2, Art. no. 37, 2025.
+
+\bibitem{R07}
+X. Jiang, Y. Dong, L. Wang, Z. Fang, Q. Shang, G. Li, Z. Jin,
+and W. Jiao,
+``Self-planning code generation with large language models,''
+\emph{ACM Transactions on Software Engineering and Methodology},
+vol. 33, pp. 1--30, 2024.
+% Verify the issue/article number and final page range before submission.
+
+% =========================================================
+% Official documentation for implementation and deployment
+% =========================================================
+
+\bibitem{DockerMultiStageDocs}
+Docker Inc.,
+``Multi-stage builds,''
+\emph{Docker Documentation}.
+[Online]. Available:
+\url{https://docs.docker.com/build/building/multi-stage/}
+
+\bibitem{AspNetCoreDocs}
+Microsoft,
+``ASP.NET Core documentation,''
+\emph{Microsoft Learn}.
+[Online]. Available:
+\url{https://learn.microsoft.com/en-us/aspnet/core/}
+
+\bibitem{VercelDocs}
+Vercel,
+``Vercel documentation.''
+[Online]. Available:
+\url{https://vercel.com/docs}
+
+\bibitem{ViteEnvDocs}
+Vite,
+``Env variables and modes,''
+\emph{Vite Guide}.
+[Online]. Available:
+\url{https://vite.dev/guide/env-and-mode}
+
+\bibitem{RenderDocs}
+Render,
+``Render documentation: Web services, Docker deployments, environment
+variables, and health checks.''
+[Online]. Available:
+\url{https://render.com/docs}
+
+\bibitem{NeonDocs}
+Neon,
+``Neon Serverless Postgres documentation.''
+[Online]. Available:
+\url{https://neon.tech/docs/introduction}
+
+\bibitem{NpgsqlDocs}
+Npgsql,
+``Connection string parameters,''
+\emph{Npgsql Documentation}.
+[Online]. Available:
+\url{https://www.npgsql.org/doc/connection-string-parameters.html}
+
+\bibitem{PyodideWorkerDocs}
+Pyodide,
+``Using Pyodide in a web worker,''
+\emph{Pyodide Documentation}.
+[Online]. Available:
+\url{https://pyodide.org/en/stable/usage/webworker.html}
+
+\bibitem{GitHubActionsDocs}
+GitHub,
+``GitHub Actions documentation.''
+[Online]. Available:
+\url{https://docs.github.com/en/actions}
+
+\bibitem{GoogleIdentityDocs}
+Google,
+``Sign in with Google for Web: Overview,''
+\emph{Google Identity Services Documentation}.
+[Online]. Available:
+\url{https://developers.google.com/identity/gsi/web/guides/overview}
+
+\bibitem{GitHubOAuthDocs}
+GitHub,
+``Authorizing OAuth apps,''
+\emph{GitHub Documentation}.
+[Online]. Available:
+\url{https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps}
+
+\end{thebibliography}
 \chapter*{Project Evaluation Report}
 \thispagestyle{plain}
 
