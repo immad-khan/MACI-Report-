@@ -1,0 +1,110 @@
+
+\usepackage[a4paper, left=1.25in, right=1in, top=1in, bottom=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing   % sets 1.5 line spacing
+
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{listings}
+
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}        % for \includegraphics
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\usepackage[table]{xcolor}   % for \cellcolor / \columncolor
+\usepackage{array}           % for >{...} column spec
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
+%\renewcommand{\baselinestretch}{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\usepackage{titlesec}
+
+\titleformat{\chapter}[block]
+  {\normalfont\LARGE\bfseries}
+  {Chapter \thechapter}
+  {1em}
+  {}
+
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}  % spacing before/after chapter title
+
+\titleformat{\section}[hang]{\normalfont\Large\bfseries}{\thesection}{1pc}{}
+\titleformat{\subsection}[hang]{\normalfont\large\bfseries}{\thesubsection}{1pc}{}
+\titleformat{\subsubsection}[hang]{\normalfont\normalsize\bfseries}{\thesubsubsection}{1pc}{}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{secnumdepth}{3}   % allows numbering for subsubsections
+\setcounter{tocdepth}{3}      % optional: include subsubsections in ToC
+\usepackage{enumitem}
+\usepackage{colortbl}
+
+% Given--When--Then acceptance criteria
+\newcommand{\Acceptance}[3]{%
+    \noindent\textbf{Acceptance Criteria:}\par
+    \noindent\textbf{Given:} #1\par
+    \noindent\textbf{When:} #2\par
+    \noindent\textbf{Then:} #3\par
+}
+
+% Test-case table formatted consistently with the supplied example
+\newcommand{\TestCase}[6]{%
+\begin{table}[h!]
+    \centering
+    \caption{#3}
+    \label{tab:#1}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|p{0.465\textwidth}|p{0.465\textwidth}|}
+        \hline
+        \textbf{Test ID:} #1 &
+        \textbf{US ID:} #2 \\
+        \hline
+
+        \multicolumn{2}{|p{0.955\textwidth}|}{%
+            \textbf{Test Case Description:} #4
+        } \\
+        \hline
+
+        \multicolumn{2}{|p{0.955\textwidth}|}{%
+            \textbf{Inputs:} #5
+        } \\
+        \hline
+
+        \rowcolor{gray!25}
+        \multicolumn{2}{|p{0.955\textwidth}|}{%
+            \textbf{Expected Result:} #6
+        } \\
+        \hline
+    \end{tabular}
+\end{table}
+}
+
+%------------ Fancy Header/Footer for All Pages ------------
+\usepackage{fancyhdr}     
+\pagestyle{fancy}          
+\fancyhf{}                 
+
+% Header content
+\fancyhead[L]{\leftmark}   % chapter name on left
+\fancyhead[R]{\thepage}    % page number on right
+
+\renewcommand{\headrulewidth}{0.4pt}  % horizontal line thickness
+
+% Footer content (optional)
+\fancyfoot{}                % empty footer
+
+\fancypagestyle{plain}{
+    \fancyhf{}                    % clear all header/footer
+    \fancyhead[R]{\thepage}       % page number on top right
+    \renewcommand{\headrulewidth}{0.4pt} % horizontal line at top
+}
