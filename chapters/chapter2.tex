@@ -1,0 +1,964 @@
+\chapter*{Chapter 2}
+\markboth{Background Study}{Background Study}
+
+% Retain these commands if your template uses unnumbered chapter headings
+% but requires explicit chapter, section, figure, and table numbering.
+\setcounter{chapter}{2}
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\section{Overview}
+
+Large Language Models (LLMs) have substantially changed automated software
+engineering by enabling program generation, completion, explanation, testing,
+and repair through natural-language interaction. Models such as GPT-4,
+DeepSeek, Code Llama, and StarCoder have demonstrated strong performance on
+programming benchmarks. Nevertheless, benchmark performance does not guarantee
+that every generated program is correct, secure, efficient, or suitable for
+its intended deployment environment. Empirical studies have identified syntax
+errors, runtime failures, incorrect program logic, missing corner-case
+handling, inefficient implementations, and security vulnerabilities in
+LLM-generated code \cite{R01,R20,R43,R44}.
+
+Research addressing these problems can be broadly divided into code generation,
+bug detection and classification, verification and test generation, iterative
+repair, optimization, and security assurance. These activities are closely
+related but are often evaluated using different models, feedback mechanisms,
+benchmarks, and oracle assumptions. For example, a method may use generated
+tests to select a correct candidate without performing any repair, whereas
+another method may repeatedly modify a program using compiler diagnostics or
+runtime traces. Treating these approaches as equivalent would obscure important
+differences in their functionality and evaluation.
+
+This chapter synthesizes the systematic literature review conducted for the
+project. The review focuses on a \emph{single-agent generate--verify--repair
+pipeline}, in which one LLM-based generation and repair workflow is supported
+by explicit verification tools rather than by communication among multiple
+autonomous agents. Particular attention is given to bug taxonomies, verification
+signals, test-oracle assumptions, feedback quality, and iteration budgets.
+Multi-agent systems are discussed only as contrast literature because they
+have different architectural and cost characteristics.
+
+The chapter first describes the review methodology and reports the completed
+search and title/abstract-screening results. It then examines representative
+studies and tools, critically compares approaches relevant to the proposed
+system, and identifies the research gaps addressed by the project. Finally,
+it presents measurable research objectives for developing and evaluating the
+proposed Python code verification, bug detection, repair, and optimization
+framework.
+
+\section{Literature Review}
+
+\subsection{Research Methodology}
+
+The review was conducted using systematic literature review principles for
+software engineering, following the guidelines of Kitchenham and their
+operational application by Rashid et al. \cite{R56,R57}. The methodology
+comprised category definition, protocol development, database searching,
+selection and rejection, quality assessment, data extraction, and evidence
+synthesis. The purpose of the protocol was to make the review decisions
+explicit and to distinguish completed screening results from synthesis that
+depends on the final eligible-study set.
+
+\subsubsection{Research Questions}
+
+The review was guided by the following research questions:
+
+\begin{enumerate}[label=\textbf{RQ\arabic*:},leftmargin=1.5cm]
+    \item What significant studies reported within the review window have
+    applied LLM-based approaches to code generation, bug detection and
+    classification, verification and test generation, iterative self-repair,
+    efficiency optimization, and security assurance?
+
+    \item Which prompting and reasoning techniques---including zero-shot and
+    few-shot prompting, Chain-of-Thought, Structured Chain-of-Thought,
+    Self-Planning, self-critique, and retrieval-augmented prompting---are used
+    in the eligible studies?
+
+    \item Which verification and self-repair mechanisms are used, what feedback
+    and test-oracle assumptions do they require, and what iteration budgets
+    are applied?
+
+    \item Which tools, frameworks, datasets, and benchmarks are used to
+    evaluate generation, verification, repair, optimization, and security,
+    and how can they be compared according to their feedback source,
+    verification signal, oracle assumption, supported language, and
+    computational cost?
+\end{enumerate}
+
+These questions are answered through study classification and qualitative and
+quantitative synthesis. Aggregate technique frequencies and category
+percentages are calculated only from the final eligible-study set; they are not
+inferred from preliminary candidate-study counts.
+
+\subsubsection{Category Definitions}
+
+Six complementary categories were defined to organize the reviewed research.
+A study addressing at least three activities as part of a comprehensive
+pipeline may be assigned to the General category. Studies with a narrower
+principal contribution are assigned to the appropriate specialized category.
+Where necessary, secondary techniques are recorded during data extraction
+without double-counting the study as a distinct publication.
+
+\begin{enumerate}
+    \item \textbf{General:}
+    End-to-end or cross-activity approaches combining several activities, such
+    as generation, execution-based verification, repair, and evaluation.
+    Repository-level pipelines are included when their architecture is relevant
+    to the single-agent perspective.
+
+    \item \textbf{Code Generation:}
+    Approaches whose principal contribution is generating code from a
+    natural-language specification through prompting, structured reasoning,
+    planning, in-context learning, or retrieval augmentation.
+
+    \item \textbf{Bug Detection and Classification:}
+    Empirical studies, taxonomies, and classification schemes that characterize
+    defects in LLM-generated or LLM-translated code. Observational taxonomy
+    studies are distinguished from tools that automatically operationalize a
+    taxonomy during repair.
+
+    \item \textbf{Verification and Test Generation:}
+    Approaches that establish or estimate program correctness before, or
+    independently of, repair. These include generated tests, execution-based
+    candidate selection, learned verifiers, runtime instrumentation,
+    constraint checking, formal consistency checking, and benchmark test-suite
+    augmentation.
+
+    \item \textbf{Iterative Self-Repair:}
+    Methods in which faulty code is revised using feedback such as compiler
+    diagnostics, failing tests, execution traces, static-analysis findings,
+    natural-language critique, or previously generated candidates. Critical
+    empirical evaluations of self-repair are also included because they
+    identify conditions under which repair may be ineffective.
+
+    \item \textbf{Optimization and Security:}
+    Methods addressing execution efficiency, maintainability, code smells,
+    vulnerability detection, secure prompting, security-oriented model
+    adaptation, and mitigation of Common Weakness Enumerations (CWEs).
+\end{enumerate}
+
+\subsubsection{Review Protocol and Search Strategy}
+
+The search covered IEEE Xplore, ACM Digital Library, SpringerLink, and Elsevier
+ScienceDirect. Searches were conducted on 20 August 2026, while the publication
+window for study selection was 2021--2025. Search strings combined terms
+related to large language models, code generation, self-repair, self-debugging,
+iterative refinement, execution feedback, bug taxonomies, automated program
+repair, test generation, secure code generation, efficiency optimization, and
+benchmark evaluation.
+
+Title, abstract, and keyword fields were searched where supported. The ACM
+search used an abstract-only field restriction because the available search
+interface did not expose an equivalent combined field. Consequently, database
+counts reflect database-specific query capabilities rather than perfectly
+identical searches. The complete query strings and filters are retained in the
+review protocol to support audit and replication.
+
+\begin{table}[H]
+    \centering
+    \caption{Gross database-search results before deduplication}
+    \label{tab:database_search_results}
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Database} & \textbf{Gross retrievals} \\
+        \midrule
+        IEEE Xplore & 1,403 \\
+        SpringerLink & 2,224 \\
+        Elsevier ScienceDirect & 94 \\
+        ACM Digital Library & 268 \\
+        \midrule
+        \textbf{Total} & \textbf{3,989} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+This was a project-specific scope decision made in accordance with supervisory
+guidance; it should not be interpreted as a universal rule that systematic
+reviews must exclude all preprints. Preprint-only publications may still be
+cited as foundational background, benchmark descriptions, or contrast
+literature, but they are clearly distinguished from peer-reviewed primary
+studies.
+
+Two date-related exceptions were documented explicitly. Dou et al. were accepted
+within the review window but appeared formally in a 2026 journal issue
+\cite{R01}. SemOpt had a 2025 public version followed by formal publication in
+2026 \cite{R13}. These exceptions do not extend the general inclusion window
+to all 2026 publications.
+
+The study identification and selection procedure is summarized in
+Figure~\ref{fig:prisma_flow}. The diagram distinguishes database retrieval,
+export and import into the screening tool, title/abstract screening, and
+full-text eligibility assessment. This distinction is necessary because records
+that could not be imported with the required metadata were not excluded on
+the basis of their title or abstract.
+
+\begin{figure}[htbp]
+    \centering
+
+    \resizebox{0.98\textwidth}{!}{%
+    \begin{tikzpicture}[
+        mainbox/.style={
+            rectangle,
+            rounded corners=2pt,
+            draw=PrismaNavy!80,
+            fill=PrismaBlue,
+            text width=8.4cm,
+            align=left,
+            inner sep=7pt,
+            font=\footnotesize,
+            line width=0.55pt
+        },
+        sidebox/.style={
+            mainbox,
+            text width=5.25cm,
+            draw=PrismaRust!75,
+            fill=PrismaRose,
+            dashed
+        },
+        pendingbox/.style={
+            mainbox,
+            draw=PrismaGrey!75,
+            fill=PrismaAmber,
+            dash pattern=on 4pt off 2pt
+        },
+        includedbox/.style={
+            mainbox,
+            draw=PrismaTeal!45!black,
+            fill=PrismaGreen,
+            line width=0.75pt
+        },
+        flow/.style={
+            -{Latex[length=2.3mm,width=1.7mm]},
+            draw=PrismaNavy!80,
+            line width=0.65pt
+        },
+        sideflow/.style={
+            -{Latex[length=2.1mm,width=1.5mm]},
+            draw=PrismaRust!75,
+            line width=0.55pt
+        },
+        stagelabel/.style={
+            font=\scriptsize\bfseries,
+            text=PrismaNavy,
+            align=center
+        }
+    ]
+
+    % ---------------------------------------------------------
+    % Main PRISMA flow
+    % ---------------------------------------------------------
+
+    \node[mainbox] (identified) {
+        \textbf{Records identified through database searching}\\[2pt]
+        IEEE Xplore ($n=1{,}403$);
+        SpringerLink ($n=2{,}224$);\\
+        Elsevier ScienceDirect ($n=94$);
+        ACM Digital Library ($n=268$)\\[3pt]
+        \textbf{Total gross retrievals: $n=3{,}989$}
+    };
+
+    \node[mainbox, below=0.72cm of identified] (imported) {
+        \textbf{Records imported into Rayyan and retained after
+        deduplication}\\[2pt]
+        $n=3{,}009$ unique records; duplicate detection did not change
+        the reported total
+    };
+
+    \node[mainbox, below=0.72cm of imported] (screened) {
+        \textbf{Records screened by title and abstract}\\[2pt]
+        $n=3{,}009$\\
+        Single-reviewer, AI-assisted pre-screening with human verification;
+        uncertain records were conservatively advanced
+    };
+
+    \node[mainbox, below=0.72cm of screened] (sought) {
+        \textbf{Full-text reports sought for retrieval and eligibility
+        assessment}\\[2pt]
+        $n=1{,}578$
+    };
+
+    \node[pendingbox, below=0.72cm of sought] (assessed) {
+        \textbf{Full-text reports assessed for eligibility}\\[2pt]
+        $n$ = \PrismaFullTextAssessed
+    };
+
+    \node[includedbox, below=0.72cm of assessed] (included) {
+        \textbf{Studies included in the systematic literature review}\\[2pt]
+        $n$ = \PrismaStudiesIncluded\\
+        Final category assignments and aggregate technique frequencies
+        are calculated from this eligible-study set
+    };
+
+    % ---------------------------------------------------------
+    % Exclusion and pending side branches
+    % ---------------------------------------------------------
+
+    \node[sidebox, right=1.15cm of imported] (notimported) {
+        \textbf{Records not imported into Rayyan}\\[2pt]
+        $n=980$\\
+        Reported as unavailable for import because required title or
+        abstract metadata were missing
+    };
+
+    \node[sidebox, right=1.15cm of screened] (screenexcluded) {
+        \textbf{Records excluded at title/abstract screening}\\[2pt]
+        $n=1{,}431$\\[2pt]
+        {\scriptsize
+        Off-topic: 1,009; surveys/reviews/position papers: 297;
+        multi-agent orchestration: 97; other protocol exclusions: 28.}
+    };
+
+    \node[sidebox, right=1.15cm of sought] (notretrieved) {
+        \textbf{Full-text reports not retrieved}\\[2pt]
+        $n$ = \PrismaReportsNotRetrieved
+    };
+
+    \node[sidebox, right=1.15cm of assessed] (ftexcluded) {
+        \textbf{Full-text reports excluded, with reasons}\\[2pt]
+        $n$ = \PrismaFullTextExcluded\\[2pt]
+        Insert the final exclusion-reason breakdown after eligibility
+        assessment
+    };
+
+    % ---------------------------------------------------------
+    % Connecting arrows
+    % ---------------------------------------------------------
+
+    \draw[flow] (identified) -- (imported);
+    \draw[flow] (imported) -- (screened);
+    \draw[flow] (screened) -- (sought);
+    \draw[flow] (sought) -- (assessed);
+    \draw[flow] (assessed) -- (included);
+
+    \draw[sideflow] (imported.east) -- (notimported.west);
+    \draw[sideflow] (screened.east) -- (screenexcluded.west);
+    \draw[sideflow] (sought.east) -- (notretrieved.west);
+    \draw[sideflow] (assessed.east) -- (ftexcluded.west);
+
+    % ---------------------------------------------------------
+    % PRISMA stage labels
+    % ---------------------------------------------------------
+
+    \node[stagelabel, rotate=90]
+        at ($ (identified.west)!0.5!(imported.west) + (-0.95cm,0) $)
+        {IDENTIFICATION};
+
+    \node[stagelabel, rotate=90]
+        at ($(screened.west)+(-0.95cm,0)$)
+        {SCREENING};
+
+    \node[stagelabel, rotate=90]
+        at ($ (sought.west)!0.5!(assessed.west) + (-0.95cm,0) $)
+        {ELIGIBILITY};
+
+    \node[stagelabel, rotate=90]
+        at ($(included.west)+(-0.95cm,0)$)
+        {INCLUDED};
+
+    \end{tikzpicture}%
+    }
+
+    \caption{PRISMA 2020-inspired flow diagram for study identification and
+    selection. Solid boxes represent retained records, while dashed boxes
+    represent exclusions or eligibility values pending final reconciliation.}
+    \label{fig:prisma_flow}
+\end{figure}
+
+The identification totals reconcile as $3{,}989=3{,}009+980$, where 980
+represents the reported export/import difference rather than a screening
+exclusion. The completed title/abstract-screening totals reconcile as
+$3{,}009=1{,}578+1{,}431$. arXiv was not used as a source database under the
+review protocol and is therefore not drawn as an additional excluded record
+stream in Figure~\ref{fig:prisma_flow}.
+
+\subsubsection{Selection and Rejection Criteria}
+
+Study selection was based on the following six criteria:
+
+\begin{enumerate}
+    \item \textbf{Subject relevance:}
+    The study had to address at least one review category and contribute to one
+    or more research questions. Studies whose principal contribution was
+    multi-agent orchestration were retained only as contrast literature.
+
+    \item \textbf{Publication period:}
+    The publication had to fall within 2021--2025, apart from the two
+    explicitly documented exceptions described above.
+
+    \item \textbf{Source and publication status:}
+    The publication source and venue had to be traceable, and peer-review
+    status had to be checked for studies included in the primary-study set.
+
+    \item \textbf{Substantive contribution:}
+    The study had to provide a clearly identifiable technical, empirical, or
+    theoretical contribution. Negative results and critical evaluations were
+    eligible because they are important for understanding the limitations of
+    verification and self-repair.
+
+    \item \textbf{Strength of evaluation:}
+    Empirical claims had to be supported by an identifiable evaluation method,
+    such as benchmark experiments, human assessment, case studies, or ablation
+    analysis. Relevant metrics included pass@$k$, repair success, coverage,
+    vulnerability counts, execution efficiency, and cost.
+
+    \item \textbf{Duplicate or superseded reports:}
+    Duplicate records and multiple reports of the same study were consolidated,
+    with the most complete applicable version retained. Distinct studies were
+    not treated as duplicates merely because they investigated similar
+    techniques.
+\end{enumerate}
+
+Quality assessment examined whether claims were supported by evidence, whether
+validation procedures were appropriate, whether models and datasets were
+reported, whether oracle assumptions were visible, and whether sufficient
+information was provided to interpret or reproduce the results.
+
+\subsubsection{Data Extraction and Synthesis}
+
+The extraction form recorded bibliographic information, study objectives,
+principal results, data sources, assumptions, validation methods, category,
+techniques, verification and repair mechanisms, tools, and benchmarks. For
+verification and repair studies, the following additional fields were
+especially important:
+
+\begin{itemize}
+    \item the source of feedback, such as a compiler, visible tests, generated
+    tests, runtime traces, static analysis, or model-generated critique;
+
+    \item the oracle assumption, including whether ground-truth tests, a
+    reference implementation, formal annotations, or human fault localization
+    were required;
+
+    \item whether the approach performed candidate selection, one-shot repair,
+    or iterative feedback-conditioned repair;
+
+    \item the maximum iteration or sampling budget; and
+
+    \item the supported programming languages, models, evaluation metrics,
+    token usage, execution cost, and artifact availability where reported.
+\end{itemize}
+
+This structure prevents generated-test candidate selection from being
+incorrectly classified as iterative repair and prevents benchmark scores from
+being compared without considering their experimental conditions.
+
+\subsection{Search and Screening Results}
+
+The four database searches produced 3,989 gross retrievals before
+deduplication. Of these, 3,009 records were imported into Rayyan, and 3,009
+unique records remained following duplicate detection. The 980-record
+difference between gross retrieval and import totals belongs to the
+export/import stage and is not counted as a title/abstract exclusion. According
+to the review record, it was associated with records that could not be imported
+with the required metadata; the database export and import logs remain
+necessary for final reconciliation.
+
+Title/abstract screening excluded 1,431 records and advanced 1,578 records to
+full-text eligibility assessment. The completed title/abstract-screening
+results are summarized in Table~\ref{tab:screening_results}.
+
+\begin{table}[H]
+    \centering
+    \caption{Completed search and title/abstract-screening results}
+    \label{tab:screening_results}
+    \begin{tabular}{p{0.67\textwidth}r}
+        \toprule
+        \textbf{Review stage} & \textbf{Records} \\
+        \midrule
+        Gross records retrieved from four databases & 3,989 \\
+        Records imported into Rayyan & 3,009 \\
+        Unique records remaining after deduplication & 3,009 \\
+        Records excluded during title/abstract screening & 1,431 \\
+        Records advanced to full-text eligibility assessment & 1,578 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The most frequent title/abstract exclusion reason was the absence of a relevant
+LLM-code contribution, accounting for 1,009 records. Other exclusions comprised
+297 surveys, reviews, or position papers; 97 multi-agent orchestration studies;
+22 traditional software-engineering studies without an LLM component; five
+non-English publications; and one record excluded after re-examination of an
+initially ambiguous abstract.
+
+Screening was conducted by one reviewer using AI-assisted pre-screening with
+human verification of decisions. Records marked as uncertain were conservatively
+advanced to reduce false exclusions. Nevertheless, single-reviewer screening
+remains a threat to validity because inter-rater agreement could not be
+calculated. Full-text eligibility decisions determine the final primary-study
+set; therefore, the candidate studies discussed below provide evidence for the
+background synthesis but are not used to claim final category frequencies.
+
+\subsection{Synthesis of Relevant Research}
+
+\subsubsection{Code Generation and Evaluation Benchmarks}
+
+HumanEval, MBPP, and APPS established widely used evaluation settings for Python
+code generation \cite{R02,R03,R04}. HumanEval contains 164 hand-written problems,
+MBPP contains 974 crowd-sourced introductory problems, and APPS contains 10,000
+competitive-programming problems. Although these benchmarks enable controlled
+comparison, they differ in difficulty, test adequacy, contamination risk, and
+similarity to real software repositories.
+
+Prompting research has attempted to improve generation by exposing intermediate
+structure. Chain-of-Thought prompting elicits intermediate reasoning steps
+\cite{R54}, while Structured Chain-of-Thought incorporates program-oriented
+structure into the reasoning process and reports improvements over conventional
+Chain-of-Thought under its evaluated settings \cite{R06}. Self-Planning first
+constructs a high-level plan and then generates an implementation
+\cite{R07}. These studies demonstrate the potential value of structured
+generation, but their results do not remove the need for subsequent verification.
+
+Benchmark research also shows why reported correctness must be interpreted
+carefully. EvalPlus augmented the original tests and demonstrated that weak
+test suites can overestimate functional correctness \cite{R35}. DevEval and
+ClassEval further showed that performance can decrease considerably when code
+must satisfy repository-level or class-level dependencies rather than implement
+an isolated function \cite{R26,R27}. LiveCodeBench, SWE-bench, RWPB, and related
+benchmarks provide complementary evaluation settings with stronger attention to
+contamination, real-world issues, or repository context
+\cite{R01,R05,R46}.
+
+\subsubsection{Bug Detection and Classification}
+
+Dou et al. conducted an extensive study of defects in LLM-generated code and
+developed a repair-oriented taxonomy with three primary categories and ten
+secondary types \cite{R01}. Their work is particularly relevant because it
+connects empirical bug characterization with a repair method using taxonomy
+information and compiler feedback. It therefore serves as a close conceptual
+baseline for the present project rather than merely as an unrelated taxonomy
+study.
+
+Other studies demonstrate that LLM defects are diverse and task-dependent.
+Wang et al. identified semantic and syntactic error patterns in incorrect
+HumanEval solutions and found that many defects require block-level or
+multi-location changes rather than isolated token corrections \cite{R20}.
+Tambon et al. analysed bugs produced on real-world CoderEval tasks and identified
+patterns such as requirement misinterpretation, missing corner cases, and
+hallucinated objects \cite{R43}. Pan et al. showed that code-translation defects
+include language-specific type, dependency, API, and data-handling problems,
+indicating that a taxonomy developed for one task cannot automatically be
+assumed to cover another \cite{R22}.
+
+Together, these studies support the use of structured bug descriptions. However,
+a failed test generally establishes incorrect observed behaviour, not a unique
+root cause. Automated classification must therefore distinguish observable
+failure categories from inferred semantic subtypes and should record uncertainty
+where the available evidence is insufficient.
+
+\subsubsection{Verification and Test Generation}
+
+The reviewed literature provides several distinct verification paradigms.
+CodeT generates both programs and tests, executes candidates, and uses agreement
+among executions to select promising solutions \cite{R32}. It is primarily a
+generate-many-and-select method, not an iterative repair technique. LEVER uses
+execution information and a learned verifier to rerank generated candidates
+\cite{R38}, while Coder--Reviewer reranking estimates candidate quality using a
+reviewer model \cite{R41}.
+
+CODAMOSA combines search-based software testing with LLM-generated test cases
+to escape coverage plateaus \cite{R24}. ALGO generates a brute-force reference
+oracle and compares candidate outputs against it, thereby replacing the
+assumption that hidden ground-truth tests are available with the assumption
+that a sufficiently reliable reference oracle can be generated \cite{R28}.
+Clover takes a more formal approach by checking consistency among code,
+documentation, and formal annotations, supported by deductive verification
+\cite{R40}. Its applicability depends on the availability of suitable formal
+specifications and annotations.
+
+These approaches illustrate that verification is not a single binary mechanism.
+A verification result may originate from a compiler, a visible developer test,
+a generated test, a reference implementation, a learned model, or a formal
+proof. Each source has different failure modes. Generated tests may contain
+weak or incorrect assertions, reference implementations may be wrong, and test
+execution cannot establish correctness for untested inputs. Consequently, the
+proposed project uses the term \emph{verification} for test- and analysis-based
+evidence, not for a universal proof of correctness.
+
+\subsubsection{Iterative Self-Repair}
+
+Self-Debug demonstrated that LLMs can revise generated programs using several
+feedback configurations, including execution information and code explanation
+\cite{R10}. INTERVENOR introduced role-separated repair guidance through an
+interactive Chain-of-Repair process \cite{R11}. Dou et al. added taxonomy
+information to feedback-guided repair and reported a 29.2\% repair success rate
+after two iterations in their GPT-4 experimental setting \cite{R01}. This value
+is specific to the study's dataset, model, prompts, and evaluation procedure.
+
+Other methods use richer feedback. Self-Edit incorporates execution results
+into fault-aware editing \cite{R34}; ChatRepair uses conversational test and
+compilation feedback \cite{R36}; CYCLE learns self-refinement from faulty
+generations and execution feedback \cite{R37}; and LDB exposes block-level
+runtime values so that the model can inspect intermediate program behaviour
+\cite{R33}. Reflexion combines self-generated tests with verbal reflection, but
+its results vary across benchmarks and models, illustrating that self-generated
+verification can produce misleading feedback \cite{R30}.
+
+Olausson et al. provide an important critical evaluation of the self-repair
+paradigm \cite{R31}. Their findings show that repair gains are not guaranteed
+and may be constrained by the model's ability to produce useful feedback about
+its own faulty output. They also show that, under some fixed sampling budgets,
+generating diverse initial candidates can be more beneficial than spending the
+budget on additional repair rounds. This evidence motivates explicit feedback
+design, controlled iteration budgets, and comparison against a no-repair
+baseline.
+
+Repository-level systems provide complementary evidence. InferFix combines
+static-analysis bug types, localization information, and retrieved historical
+fixes for one-shot patch generation \cite{R23}. Agentless uses localization,
+candidate-patch sampling, and test-based selection without inter-agent dialogue
+\cite{R21}. AutoCodeRover combines structured context retrieval with patch
+generation and validation \cite{R25}. These systems address a broader and more
+complex task than function-level generation, so their benchmark results should
+not be directly compared with HumanEval-style repair scores.
+
+\subsubsection{Optimization and Security}
+
+Optimization research addresses objectives beyond functional correctness.
+SemOpt combines rule-based analysis with LLM-driven transformation for
+efficiency optimization \cite{R13}. Top Pass improves candidate ranking rather
+than rewriting a selected program \cite{R15}, while Copilot-in-the-Loop
+investigates prompt-guided correction of code smells \cite{R16}. These studies
+show that optimization may refer to runtime efficiency, memory use,
+maintainability, or readability; these dimensions should not be treated as
+interchangeable.
+
+Security studies evaluate vulnerable-code generation and mitigation using
+static analysis and security-oriented prompting or model adaptation
+\cite{R17,R18,R19,R44,R45}. Their findings are model- and dataset-dependent.
+In particular, a prompt that reduces vulnerabilities for one model cannot be
+assumed to have the same effect for another. Security is therefore relevant to
+the proposed static-analysis stage, but the present project does not claim to
+provide comprehensive vulnerability detection or proof of secure code.
+
+\subsection{Tools and Benchmarks Investigation}
+
+The review examined tools according to general characteristics, including
+license, artifact availability, customizability, supported models, and
+programming languages. Activity-specific characteristics included verification
+signal, oracle assumption, feedback source, iteration budget, taxonomy usage,
+optimization dimension, and vulnerability-detection method. These attributes
+are more informative than a comparison based only on a headline accuracy value.
+
+Benchmarks were similarly classified according to their intended task.
+Function-level correctness benchmarks, repository-level repair benchmarks,
+efficiency datasets, and security datasets answer different research questions.
+Table~\ref{tab:benchmark_summary} summarizes the benchmarks most relevant to
+the project.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Representative benchmarks and their evaluation roles}
+    \label{tab:benchmark_summary}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{0.22\textwidth}
+        >{\raggedright\arraybackslash}p{0.18\textwidth}
+        >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Benchmark} & \textbf{Principal role} &
+        \textbf{Interpretation and limitation} \\
+        \midrule
+        HumanEval/HumanEval+ &
+        Function-level correctness &
+        Controlled and widely used, but limited in repository context;
+        augmented tests improve evaluation strictness. \\
+
+        MBPP/MBPP+ &
+        Introductory Python correctness &
+        Useful for generalization beyond HumanEval, with task difficulty and
+        test-suite characteristics differing from HumanEval. \\
+
+        APPS &
+        Competitive programming &
+        Provides more challenging algorithmic tasks and multiple difficulty
+        levels; evaluation cost and test availability require consideration. \\
+
+        RWPB &
+        Real-world correctness and repair &
+        Provides a smaller real-world Python evaluation setting used by Dou et
+        al.; suitable for comparison only when experimental conditions are
+        documented. \\
+
+        SWE-bench &
+        Repository-level issue resolution &
+        Evaluates localization, repository context, patching, and regression
+        behaviour rather than isolated function generation. \\
+
+        LiveCodeBench &
+        Contamination-aware holistic evaluation &
+        Uses time-segmented problems and supports several code-related tasks;
+        results depend on the selected snapshot. \\
+
+        EffiBench &
+        Execution efficiency &
+        Appropriate for efficiency evaluation, but measurements remain
+        dependent on hardware and execution configuration. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Comparison of Previous Studies}
+
+Table~\ref{tab:study_comparison} compares the approaches most closely related
+to the proposed framework. The comparison concerns architecture and feedback,
+not a universal ranking based on scores obtained under incompatible conditions.
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \caption{Critical comparison of representative approaches}
+    \label{tab:study_comparison}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{0.16\textwidth}
+        >{\raggedright\arraybackslash}p{0.25\textwidth}
+        >{\raggedright\arraybackslash}p{0.24\textwidth}
+        >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Approach} & \textbf{Main contribution} &
+        \textbf{Feedback and iteration} &
+        \textbf{Relevance or limitation for this project} \\
+        \midrule
+
+        Self-Debug \cite{R10} &
+        Model-guided debugging of generated programs &
+        Several feedback configurations; iterative model revision &
+        Demonstrates the value of execution-guided repair, but does not
+        provide the proposed deterministic verification and optimization
+        workflow. \\
+
+        INTERVENOR \cite{R11} &
+        Role-separated coding guidance and repair &
+        Compiler-grounded Chain-of-Repair with a bounded conversation &
+        Shows that structured interaction can assist repair; its architecture
+        and results differ from the proposed single-model/tool pipeline. \\
+
+        Dou et al. \cite{R01} &
+        Bug taxonomy and taxonomy-informed self-critique &
+        Compiler feedback and taxonomy information; two repair iterations &
+        Closest conceptual baseline. Taxonomy-guided bounded repair itself
+        cannot therefore be claimed as a new contribution. \\
+
+        CodeT \cite{R32} &
+        Generated tests and execution-based candidate selection &
+        Dual execution agreement; no feedback-conditioned iterative repair &
+        Provides a useful verification paradigm, but candidate selection is
+        fundamentally different from modifying a faulty candidate. \\
+
+        LDB \cite{R33} &
+        Block-level runtime-trace debugging &
+        Profiling, debugging, and regeneration; typically up to ten rounds &
+        Offers richer feedback than an exception message but requires visible
+        tests and a substantially different iteration and token budget. \\
+
+        Reflexion \cite{R30} &
+        Verbal reflection supported by generated tests &
+        Self-generated tests and episodic reflection &
+        Demonstrates both the value and unreliability of self-generated
+        verification; results vary by model and benchmark. \\
+
+        Clover \cite{R40} &
+        Formal consistency checking for code and annotations &
+        Deductive checks and reconstruction-based consistency tests &
+        Strong verification setting, but dependent on formal annotations and
+        not an implementation of iterative repair. \\
+
+        InferFix \cite{R23} &
+        Retrieval-augmented repair using static-analysis bug types &
+        One-shot generation using analyzer and localization information &
+        Shows the value of bug-type annotations, but does not examine
+        iterative repair of LLM-generated Python functions. \\
+
+        Agentless and AutoCodeRover \cite{R21,R25} &
+        Structured repository-level localization and patching &
+        Candidate sampling or context retrieval with test-based validation &
+        Demonstrate disciplined single-agent workflows, but address a broader
+        repository task without the proposed taxonomy-oriented function-level
+        repair loop. \\
+
+        SemOpt \cite{R13} &
+        Rule-guided efficiency optimization &
+        Static rule identification and program transformation &
+        Relevant to post-repair optimization, but not a substitute for
+        correctness verification and defect repair. \\
+
+        Proposed framework &
+        Integrated Python generation, verification, repair, and revalidated
+        optimization &
+        Deterministic verification evidence, structured repair feedback, and
+        a planned maximum of two repair cycles &
+        Its contribution and effectiveness must be established through raw
+        generation baselines, component ablations, held-out evaluation, and
+        token/cost measurement. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The comparison leads to four main observations. First, execution feedback is
+useful but does not necessarily explain the underlying semantic defect.
+Second, richer feedback may improve repair but can increase token usage,
+execution cost, and dependence on visible tests. Third, candidate ranking,
+one-shot repair, and iterative repair should be evaluated as different
+mechanisms. Finally, optimization cannot be accepted solely because a program
+becomes shorter or has lower cyclomatic complexity; optimized code must be
+revalidated, and performance must be measured separately.
+
+\section{Research Gaps and Framework Justification}
+
+\subsection{Structured Verification Beyond Compiler-Only Feedback}
+
+Dou et al. already integrate a bug taxonomy, compiler feedback, and two repair
+iterations \cite{R01}. The research opportunity is therefore not the invention
+of taxonomy-guided repair. The narrower question investigated by this project
+is whether explicit, multi-source verification evidence and structured
+failure-to-taxonomy mapping can provide more useful repair feedback than a
+coarse execution-only configuration under the same experimental budget.
+
+The proposed verifier combines syntax checking, available unit-test execution,
+and selected static-analysis rules. Its output is a structured report
+containing observed failures, execution evidence, analysis findings, and the
+feedback supplied to the repair model. Static-analysis findings are reported
+separately from functional test failures so that security or quality warnings
+are not incorrectly treated as proof of a functional defect.
+
+\subsection{Feedback Quality and Oracle Dependence}
+
+The literature identifies feedback quality as an important limitation of
+self-repair \cite{R30,R31}. However, stronger feedback is not automatically
+reliable: generated tests can contain false assertions, visible tests can be
+incomplete, and a failed assertion does not uniquely identify its root cause.
+The project therefore treats taxonomy output as structured guidance for repair,
+not as an infallible diagnosis. Evaluation must record unresolved failures and
+incorrect or uncertain classifications rather than reporting only successful
+repairs.
+
+Tests used to guide repair must also be distinguished from tests reserved for
+final evaluation wherever the benchmark design permits. Otherwise, a system
+could overfit its repairs to the same tests used to report success.
+
+\subsection{Bounded Repair and Component Contribution}
+
+Repair studies use widely varying budgets, ranging from one correction to ten
+or more iterations, while other methods sample many candidates before selection.
+A two-iteration limit is adopted for the proposed core repair configuration to
+provide a bounded and interpretable experimental setting. This choice facilitates
+comparison with Dou et al. only where model, dataset, and evaluation conditions
+are equivalent; it does not by itself establish a direct head-to-head
+comparison.
+
+Ablation experiments are required to determine whether any improvement comes
+from additional model calls, execution feedback, taxonomy-oriented prompts, or
+static analysis. Comparing only raw generation with the complete pipeline would
+not isolate these effects.
+
+\subsection{Correctness-Preserving Optimization}
+
+Generation, repair, and optimization are frequently investigated separately.
+The proposed framework applies optimization only after the available correctness
+checks pass and then executes those checks again. Optimization is evaluated
+using separately defined measures, such as execution time, cyclomatic
+complexity, and maintainability-related metrics. Formatting changes are not
+described as algorithmic optimization, and reduced complexity is not assumed to
+imply reduced execution time.
+
+\subsection{Evaluation Scope and External Validity}
+
+HumanEval and MBPP support controlled evaluation but do not represent all
+real-world software development. Test-suite augmentation, contamination-aware
+datasets, and real-world benchmarks provide complementary evidence
+\cite{R01,R26,R27,R35,R46}. The project therefore uses benchmark-specific
+results, documents dataset versions and visible-test assumptions, and avoids
+claiming that improvement on one benchmark establishes general superiority.
+
+The defensible contribution of the project is consequently the design and
+empirical assessment of a modular combination of:
+
+\begin{itemize}
+    \item deterministic, multi-source verification;
+    \item structured taxonomy-oriented repair feedback;
+    \item a fixed two-iteration repair protocol;
+    \item post-repair optimization followed by correctness revalidation; and
+    \item controlled evaluation of effectiveness, failure cases, model calls,
+    token usage, and execution cost.
+\end{itemize}
+
+Whether this combination improves correctness or repair success remains an
+empirical question rather than a guaranteed outcome.
+
+\section{Research Objectives}
+
+The following objectives are derived from the literature review:
+
+\begin{enumerate}
+    \item \textbf{Develop an integrated Python code-processing framework.}
+    Design and implement a modular single-agent pipeline in which an LLM
+    generates and repairs code, while deterministic components perform
+    verification, logging, supported transformations, and experimental
+    orchestration.
+
+    \item \textbf{Implement structured verification and bug reporting.}
+    Develop a verifier that performs syntax checks, executes available tests
+    in a restricted environment, applies selected CodeQL and Semgrep rules,
+    and produces a structured report. Map observable evidence to the adopted
+    bug taxonomy while distinguishing confirmed failure categories from
+    uncertain semantic diagnoses. Test-based verification will not be described
+    as a formal proof of correctness.
+
+    \item \textbf{Implement bounded, feedback-guided repair.}
+    Provide the original requirement, candidate program, and structured
+    verification report to the repair model for a maximum of two repair cycles.
+    Preserve each intermediate candidate and record its test results, model
+    calls, token usage, and termination reason. Deterministic formatting or
+    repair rules will be used only for explicitly supported transformations;
+    adding missing program logic will not be claimed as a generic heuristic
+    operation.
+
+    \item \textbf{Implement correctness-revalidated optimization.}
+    Apply predefined formatting or code-improvement transformations only when
+    their behaviour is documented, and revalidate every transformed candidate.
+    Use Radon for supported complexity and maintainability measurements and
+    execution experiments for runtime evaluation. A transformation that causes
+    previously passing checks to fail will not be accepted.
+
+    \item \textbf{Evaluate correctness and repair under controlled conditions.}
+    Evaluate the framework on documented versions of HumanEval+/MBPP+ and RWPB,
+    or explicitly justify any necessary benchmark substitution. Report raw
+    generation pass@1, final pipeline pass@1, repair success among initially
+    incorrect candidates, unresolved failure categories, and termination due
+    to budget exhaustion. The pass@$k$ metric will be used only when multiple
+    candidates are sampled using an appropriate evaluation procedure.
+
+    \item \textbf{Evaluate component contributions and computational cost.}
+    Compare raw generation, execution-only repair, taxonomy-oriented repair,
+    and the complete pipeline under equivalent model and execution settings
+    where feasible. Conduct ablations of verification, feedback, and
+    optimization components and report model calls, token usage, runtime, and
+    estimated API cost. Published results from Self-Debug, INTERVENOR, Dou et
+    al., and other systems will be treated as contextual evidence unless they
+    are reproduced under directly comparable conditions.
+\end{enumerate}
+
+These objectives emphasize measurable outcomes and permit negative as well as
+positive findings. In particular, the project does not assume that static
+analysis, taxonomy-oriented prompting, additional repair iterations, or
+optimization will necessarily improve every benchmark or bug category.
+
+\section{Chapter Summary}
+
+This chapter presented the background and review methodology underpinning the
+proposed framework. The completed database search produced 3,989 gross
+retrievals, of which 3,009 records were screened at title/abstract level;
+1,578 records advanced to full-text eligibility assessment. The research
+synthesis distinguished bug characterization, verification, candidate selection,
+iterative repair, optimization, and security, with particular attention to
+oracle assumptions and iteration budgets.
+
+The literature supports structured verification and feedback but also shows
+that self-repair is not universally effective. Accordingly, the proposed
+project focuses on a bounded and auditable pipeline whose components are
+evaluated through baselines, ablation experiments, correctness revalidation,
+and cost measurement rather than unsupported claims of guaranteed improvement.
+
+\setcounter{chapter}{2}
