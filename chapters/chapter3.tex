@@ -1,0 +1,1215 @@
+\setcounter{chapter}{3}
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\chapter*{Chapter 3}
+\addcontentsline{toc}{chapter}{Chapter 3}
+\markboth{Requirements Specification and Analysis}
+{Requirements Specification and Analysis}
+
+\section*{Requirements Specification and Analysis}
+
+This chapter specifies the requirements of the MACI/VeriFlow system from the
+user's perspective. The system is a contract-first Python code generation,
+verification, repair, and optimization workbench. It supports custom
+natural-language programming tasks and benchmark-based evaluation. Its main
+workflow consists of task specification, interface-contract confirmation,
+test generation and locking, code generation, verification, bounded repair,
+guarded performance optimization, and final reporting.
+
+The requirements are organized into epics and user stories. Each user story
+contains acceptance criteria expressed using the Given--When--Then format.
+Test cases are then derived from the user stories, followed by the relevant
+user-interface designs and a traceability matrix. The test cases define the
+expected behaviour to be validated; they are not presented as evidence that
+all tests have already been executed or passed.
+
+The documented prototype uses a light dashboard-style React interface, an
+ASP.NET Core backend, external LLM providers, PostgreSQL persistence, and
+Python verification through a Docker-based sandbox with a controlled local
+development fallback. Terms such as \emph{verified}, \emph{verification score},
+and \emph{repair success} retain their specific system meanings. Test-based
+verification does not constitute a formal proof of program correctness.
+
+\section{Epics}
+
+Epics represent the major functional areas of the MACI/VeriFlow platform.
+They describe high-level capabilities from the user's perspective and are
+subsequently divided into smaller user stories and test cases. Together, the
+epics cover account and provider configuration, the contract-first generation
+pipeline, deterministic verification, bounded iterative repair, guarded
+optimization, and session reporting.
+
+\subsection{E1 -- User Authentication, Profile, and Provider Configuration}
+
+\textbf{Epic:} User Authentication, Profile, and Provider Configuration
+
+\textbf{Description:}
+As a system user, I want to access the workbench, manage my profile, recover
+my account, and configure an LLM provider so that I can use the generation
+pipeline with my preferred authentication and model settings.
+
+\subsection{E2 -- Task Specification and Interface-Contract Management}
+
+\textbf{Epic:} Task Specification and Interface-Contract Management
+
+\textbf{Description:}
+As a developer or researcher, I want to enter a custom programming task or
+select a benchmark problem and confirm its target interface so that generated
+tests and code are based on an explicit and reviewable specification.
+
+\subsection{E3 -- Test Generation, Validation, and Locking}
+
+\textbf{Epic:} Test Generation, Validation, and Locking
+
+\textbf{Description:}
+As a developer or researcher, I want tests to be generated independently,
+checked for obvious weaknesses, and locked before solution generation so that
+subsequent verification and repair use a stable evaluation basis.
+
+\subsection{E4 -- Code Generation and Review}
+
+\textbf{Epic:} Code Generation and Review
+
+\textbf{Description:}
+As a developer, I want to generate Python code from the confirmed task and
+interface, inspect the generated files, and regenerate the candidate when
+necessary so that I can review the solution before examining its verification
+results.
+
+\subsection{E5 -- Code Verification and Diagnostic Review}
+
+\textbf{Epic:} Code Verification and Diagnostic Review
+
+\textbf{Description:}
+As a developer or researcher, I want the generated code to be checked using
+static and dynamic techniques and presented through structured verdicts,
+scores, test results, and diagnostic evidence so that I can understand its
+correctness and quality limitations.
+
+\subsection{E6 -- Bounded Taxonomy-Guided Repair}
+
+\textbf{Epic:} Bounded Taxonomy-Guided Repair
+
+\textbf{Description:}
+As a developer or researcher, I want to request up to two feedback-guided
+repair iterations and compare the resulting candidates so that incorrect code
+can be improved without an unbounded or unauditable repair loop.
+
+\subsection{E7 -- Guarded Performance Optimization}
+
+\textbf{Epic:} Guarded Performance Optimization
+
+\textbf{Description:}
+As a developer, I want to optimize an eligible code snapshot using automatic
+program transformations while preserving its required behaviour so that
+performance improvements do not silently introduce functional defects.
+
+\subsection{E8 -- Results, Export, and Pipeline History}
+
+\textbf{Epic:} Results, Export, and Pipeline History
+
+\textbf{Description:}
+As a developer or researcher, I want to compare code snapshots, export session
+reports, and resume saved pipelines so that I can retain an auditable record
+of the generation, verification, repair, and optimization process.
+
+\section{User Stories}
+
+User stories describe the required system functionality in concise,
+user-focused terms. Each story is derived from one of the preceding epics and
+includes acceptance criteria that provide the basis for its corresponding test
+cases.
+
+\subsection{E1-US1 -- Email Registration and Login}
+
+\textbf{Description:}
+As a user, I want to register and sign in using my email and password so that
+I can access the workbench and my available account information.
+
+\Acceptance
+{The registration or login form is displayed.}
+{The user submits valid registration details or valid existing credentials.}
+{The system validates the information, creates or loads the account, and
+opens the workbench; invalid input does not create an authenticated session.}
+
+\subsection{E1-US2 -- Google and GitHub Authentication}
+
+\textbf{Description:}
+As a user, I want to sign in through Google or GitHub so that I can access the
+system without creating a separate social-login password.
+
+\Acceptance
+{The user selects a supported social-authentication provider.}
+{The provider returns a successful authorization response.}
+{The system maps the provider identity to a unique persistent user record and
+loads the corresponding workbench session.}
+
+\subsection{E1-US3 -- OTP Verification and Password Recovery}
+
+\textbf{Description:}
+As a user, I want to complete six-digit email or SMS verification and recover
+my password so that I can regain access when required.
+
+\Acceptance
+{An OTP-supported registration or password-recovery flow is available.}
+{The user requests a code and submits a valid, unexpired OTP within the
+permitted attempt limit.}
+{The system accepts the verification and allows the applicable registration
+or password-reset operation to continue.}
+
+\subsection{E1-US4 -- Profile Management and Session Restoration}
+
+\textbf{Description:}
+As a registered user, I want to manage my profile and retain my available
+session across page refreshes so that I do not have to repeat profile setup
+and login unnecessarily.
+
+\Acceptance
+{The user has an available account session.}
+{The user updates supported profile information or refreshes the browser.}
+{The system retains the updated information and restores the available user
+session and profile state.}
+
+\subsection{E1-US5 -- LLM Provider Configuration}
+
+\textbf{Description:}
+As a user, I want to configure and test an LLM provider so that generation and
+repair requests use a working model connection.
+
+\Acceptance
+{The provider-settings dialog is open.}
+{The user selects one of the supported providers, enters the required
+configuration, and tests the connection.}
+{The system reports the connection outcome and retains the usable provider
+selection without exposing secret credentials in reports or activity logs.}
+
+\subsection{E2-US1 -- Enter a Custom Programming Task}
+
+\textbf{Description:}
+As a developer, I want to enter a natural-language programming task or use a
+prompt preset so that I can specify the code I want the system to generate.
+
+\Acceptance
+{The prompt-input screen is displayed.}
+{The user enters a non-empty task, optionally selects a preset, and proceeds.}
+{The system validates and stores the task specification for interface
+extraction.}
+
+\subsection{E2-US2 -- Select a Benchmark Problem}
+
+\textbf{Description:}
+As a researcher, I want to search and select a benchmark problem so that I can
+evaluate the pipeline using a controlled programming task.
+
+\Acceptance
+{The benchmark picker contains the configured HumanEval+, MBPP+, and APPS+
+collections.}
+{The user searches for and selects a problem.}
+{The system loads the corresponding task and benchmark configuration without
+exposing withheld expected outputs to the generation stage.}
+
+\subsection{E2-US3 -- Extract and Edit the Interface Contract}
+
+\textbf{Description:}
+As a developer, I want to inspect and edit the proposed target interface so
+that the generated tests and code follow the intended function or CLI
+contract.
+
+\Acceptance
+{A custom or benchmark task has been selected.}
+{The system extracts a function name, signature, and documentation, or a
+standard-input/standard-output contract, and the user edits it if necessary.}
+{The interface displays the updated contract for confirmation.}
+
+\subsection{E2-US4 -- Confirm a Valid Contract}
+
+\textbf{Description:}
+As a developer, I want incomplete contracts to be identified before proceeding
+so that downstream stages do not use an ambiguous target interface.
+
+\Acceptance
+{The contract-review screen is open.}
+{The user confirms a complete contract or attempts to proceed with required
+information missing.}
+{The system accepts a valid contract and otherwise displays a validation
+message without advancing to test generation.}
+
+\subsection{E3-US1 -- Generate Tests Independently}
+
+\textbf{Description:}
+As a researcher, I want pytest tests to be generated separately from solution
+code so that test creation does not depend on an already generated answer.
+
+\Acceptance
+{A valid task and confirmed interface contract are available.}
+{The user requests test generation.}
+{The system produces candidate tests from the permitted task and contract
+information and displays them for review.}
+
+\subsection{E3-US2 -- Validate Tests Against a Stub}
+
+\textbf{Description:}
+As a researcher, I want generated tests to be checked against a
+non-implemented stub so that vacuously passing tests can be identified before
+locking.
+
+\Acceptance
+{Candidate pytest tests have been generated.}
+{The system executes the tests against the appropriate stub in the configured
+validation environment.}
+{The system reports the stub-check outcome and identifies tests that pass
+without a real implementation or otherwise require review.}
+
+\subsection{E3-US3 -- Lock Tests Using SHA-256}
+
+\textbf{Description:}
+As a researcher, I want the confirmed test content to be hashed and locked so
+that later verification and repair results refer to the same test suite.
+
+\Acceptance
+{The candidate tests have completed the applicable review and validation.}
+{The user confirms the test lock.}
+{The system calculates and stores a SHA-256 digest, marks the tests as locked,
+and associates the digest with subsequent verification runs.}
+
+\subsection{E3-US4 -- Preserve Locked and Benchmark Test Integrity}
+
+\textbf{Description:}
+As a researcher, I want locked tests and benchmark evaluation data to remain
+unchanged during repair and optimization so that the system cannot improve
+its result by modifying the oracle.
+
+\Acceptance
+{A locked or pre-locked benchmark test configuration is active.}
+{Generation, repair, or optimization is attempted.}
+{The system preserves the applicable test configuration and does not expose
+withheld benchmark information or accept an unapproved test modification.}
+
+\subsection{E4-US1 -- Generate Code from the Confirmed Specification}
+
+\textbf{Description:}
+As a developer, I want the system to generate code from the confirmed prompt
+and interface so that the candidate addresses the intended task.
+
+\Acceptance
+{The task, contract, test setup, and provider configuration are available.}
+{The code-generation stage is started.}
+{The system generates candidate files without supplying locked evaluation
+tests as generation input and stores the original code snapshot.}
+
+\subsection{E4-US2 -- Inspect Generated Files}
+
+\textbf{Description:}
+As a developer, I want to browse the generated file tree and source view so
+that I can inspect the project structure and individual files.
+
+\Acceptance
+{At least one generated file is available.}
+{The user selects a file in the file-tree or source view.}
+{The system highlights the selection and displays its path, metadata,
+description where available, and monospaced source content.}
+
+\subsection{E4-US3 -- View File Statistics and File Actions}
+
+\textbf{Description:}
+As a developer, I want to see the generated file count and copy or download
+available code so that I can reuse the output outside the workbench.
+
+\Acceptance
+{Generated files are displayed in the code explorer.}
+{The user reviews the file count or selects an available copy/download
+action.}
+{The displayed count matches the generated file collection and the selected
+action applies to the correct file content.}
+
+\subsection{E4-US4 -- Regenerate Code}
+
+\textbf{Description:}
+As a developer, I want to regenerate code using the same confirmed prompt and
+interface so that I can request a new candidate when the current one is
+unsatisfactory.
+
+\Acceptance
+{An original candidate and its downstream results are available.}
+{The user selects \emph{Regenerate}.}
+{The system requests a new candidate using the same confirmed inputs and
+clears or replaces dependent downstream state so that stale results are not
+attributed to the new code.}
+
+\subsection{E4-US5 -- Proceed to Verification}
+
+\textbf{Description:}
+As a developer, I want to open the verification stage after code generation
+so that I can inspect the candidate's diagnostic results.
+
+\Acceptance
+{Code generation has completed and initial verification has started or a
+verification result is available.}
+{The user selects \emph{View Verification}.}
+{The system opens the verification screen and displays the available running,
+completed, failed, or retry state for the current candidate.}
+
+\subsection{E5-US1 -- Execute Backend Verification Checks}
+
+\textbf{Description:}
+As a researcher, I want generated code to be evaluated using the configured
+verification pipeline so that correctness and quality evidence is collected
+systematically.
+
+\Acceptance
+{A code snapshot and applicable locked-test configuration are available.}
+{Verification is executed.}
+{The system records outcomes for the configured AST, import, pytest, runtime,
+Mypy, Radon, Semgrep, resource-gate, Hypothesis, overfitting, specification-gap,
+and metamorphic checks, or explicitly records an unavailable/error state.}
+
+\subsection{E5-US2 -- View Verification Summary}
+
+\textbf{Description:}
+As a developer, I want to see the overall verdict, verification score, and
+unit-test passing rate so that I can understand the verification outcome.
+
+\Acceptance
+{A verification run has produced a summary.}
+{The user opens the verification screen.}
+{The system displays the applicable verdict and keeps the pipeline-defined
+verification score distinct from the percentage of unit tests that passed.}
+
+\subsection{E5-US3 -- Inspect Logs and Root-Cause Diagnostics}
+
+\textbf{Description:}
+As a developer, I want to inspect test logs, independent checks, issue
+explanations, and offending code excerpts so that I can understand why a
+candidate failed.
+
+\Acceptance
+{Verification evidence contains test results or detected issues.}
+{The user expands the relevant result or diagnostic panel.}
+{The system displays the applicable pytest logs, prompt-example and Hypothesis
+checks, technique-level outcomes, issue explanations, and source excerpts.}
+
+\subsection{E5-US4 -- Retry Verification and Select the Next Stage}
+
+\textbf{Description:}
+As a developer, I want to retry failed verification and proceed according to
+the resulting verdict so that unresolved code is repaired and eligible code
+can be optimized.
+
+\Acceptance
+{A verification run is complete, failed, or unresolved.}
+{The user retries verification or selects the available next-stage action.}
+{The system performs the requested retry and routes an unverified candidate
+to repair or an eligible verified candidate to optimization without treating
+an execution error as a pass.}
+
+\subsection{E6-US1 -- Run Repair Iteration 1}
+
+\textbf{Description:}
+As a developer, I want to request the first taxonomy-guided repair iteration
+so that the LLM can revise faulty code using structured verification evidence.
+
+\Acceptance
+{An unresolved candidate and its verification evidence are available.}
+{The user selects \emph{Run Iteration 1}.}
+{The system constructs the repair request, stores the returned candidate as a
+separate snapshot, and re-verifies it before displaying its outcome.}
+
+\subsection{E6-US2 -- Run Repair Iteration 2 Within the Budget}
+
+\textbf{Description:}
+As a researcher, I want the option of a second repair iteration but no third
+iteration under the configured budget so that repair remains bounded and
+comparable.
+
+\Acceptance
+{Repair Iteration 1 has completed and the candidate remains eligible for
+another repair attempt.}
+{The user selects \emph{Run Iteration 2}.}
+{The system performs and re-verifies the second repair, updates the budget to
+$2/2$, and does not offer a third repair iteration in the same pipeline run.}
+
+\subsection{E6-US3 -- Compare Repair Snapshots and Feedback}
+
+\textbf{Description:}
+As a researcher, I want to compare original and repaired code and inspect the
+applicable critique or repair prompt so that the repair process remains
+reviewable.
+
+\Acceptance
+{At least one repair snapshot is available.}
+{The user selects a comparison or prompt-inspection control.}
+{The system displays the applicable original, Repair 1, and Repair 2 views,
+code differences or repaired-only content, and available repair-feedback
+information.}
+
+\subsection{E6-US4 -- Review Bug Evolution and Apply a Snapshot}
+
+\textbf{Description:}
+As a developer, I want to inspect finding reductions and select a repaired
+snapshot for optimization so that subsequent processing uses the intended
+code version.
+
+\Acceptance
+{Verification outcomes are available for the original and selected repair
+snapshots.}
+{The user reviews bug evolution and selects \emph{Apply \& Optimize}.}
+{The system displays the applicable syntax, runtime, and functional finding
+changes and passes the selected snapshot to the optimization stage.}
+
+\subsection{E7-US1 -- Start the Performance Optimizer}
+
+\textbf{Description:}
+As a developer, I want to run the AST-based performance optimizer with optional
+standard input and hints so that I can explore efficiency improvements without
+an additional LLM optimization call.
+
+\Acceptance
+{An eligible original or repaired snapshot is available.}
+{The user supplies the applicable execution information and starts
+optimization.}
+{The system starts the AST transformation and cost-guided beam-search process
+in the browser-based Pyodide/WebAssembly worker and displays its running
+state.}
+
+\subsection{E7-US2 -- Monitor Optimization Progress and Transformations}
+
+\textbf{Description:}
+As a researcher, I want to inspect progress, transformation evidence, and
+complexity-related visualizations so that I can understand how the optimized
+candidate was produced.
+
+\Acceptance
+{The optimizer is running or has completed.}
+{The user opens the progress and transformation views.}
+{The system displays the available execution log, transformation information,
+transformation graph, and Big-O/growth-related visualization without treating
+these displays as proof of correctness.}
+
+\subsection{E7-US3 -- Revalidate Optimized Candidates}
+
+\textbf{Description:}
+As a developer, I want optimized candidates to undergo differential checks and
+locked backend re-verification so that an incorrect transformation is not
+accepted as a validated improvement.
+
+\Acceptance
+{The optimizer proposes a transformed candidate.}
+{The configured differential and locked-verification checks are executed.}
+{The system accepts a candidate only when it satisfies the applicable gates
+and otherwise rejects it or marks the outcome unresolved while preserving
+diagnostic evidence.}
+
+\subsection{E7-US4 -- Cancel or Revert Optimization}
+
+\textbf{Description:}
+As a developer, I want to cancel a running optimizer or revert its output so
+that I can retain control over the code version being used.
+
+\Acceptance
+{Optimization is running or an optimization result is available.}
+{The user selects \emph{Cancel Run} or \emph{Revert to Pre-Optimized Code}.}
+{Cancellation terminates the worker and remains on the optimization stage,
+while reversion restores the exact pre-optimization snapshot; neither action
+is reported as successful optimization.}
+
+\subsection{E8-US1 -- Compare Final Code Snapshots}
+
+\textbf{Description:}
+As a researcher, I want to compare the original and available repair snapshots
+so that I can assess how the pipeline changed correctness and quality outcomes.
+
+\Acceptance
+{The pipeline has reached the results stage.}
+{The user opens the final comparison.}
+{The system displays Original, Repair 1, and Repair 2 columns where available,
+including the applicable verdict, verification score, passing rate, tests,
+metrics, and source files.}
+
+\subsection{E8-US2 -- Export the Final Session Report}
+
+\textbf{Description:}
+As a user, I want to export the session dossier as Markdown or PDF so that I
+can retain or share the results.
+
+\Acceptance
+{The results screen contains at least one reportable snapshot.}
+{The user selects the Markdown or PDF export action.}
+{The system produces the corresponding report with the available snapshots,
+metrics, unresolved outcomes, and session information without inventing
+corpus-level accuracy from a single task.}
+
+\subsection{E8-US3 -- Export Optimization Results}
+
+\textbf{Description:}
+As a researcher, I want to export an optimization snapshot or printable report
+from the optimization stage so that I can preserve the transformation and
+verification evidence.
+
+\Acceptance
+{The optimization screen contains exportable session data.}
+{The user opens the export dialog and selects JSON snapshot or Print/Save PDF.}
+{The system exports the applicable data without including provider secrets or
+representing incomplete optimization as completed.}
+
+\subsection{E8-US4 -- Save, Search, and Resume Pipeline History}
+
+\textbf{Description:}
+As a user, I want to leave a pipeline, find it in history, and resume its saved
+state so that I can continue multi-stage work later.
+
+\Acceptance
+{A pipeline session has progressed beyond its initial input.}
+{The user leaves the pipeline, opens history, searches for the session, and
+selects resume.}
+{The system restores the available prompt, contract, test-lock, code,
+verification, repair, and optimization state while identifying unfinished or
+failed stages.}
+
+\section{Test Cases}
+
+Test cases define the inputs, execution conditions, and expected outcomes used
+to validate the user stories. Each identifier contains its epic and user-story
+reference, ensuring direct coverage in the traceability matrix. Both normal
+and selected exceptional behaviours are included.
+
+\subsection{Test Case Specifications}
+
+\TestCase
+{E1-US1-TC1}{E1-US1}{Valid Email Registration and Login}
+{Confirm that valid account information allows a user to register or sign in.}
+{Open the authentication page $\rightarrow$ enter valid registration details
+or existing credentials $\rightarrow$ submit the form.}
+{The system validates the information, creates or loads the account, and opens
+the workbench with the corresponding user state.}
+
+\TestCase
+{E1-US1-TC2}{E1-US1}{Invalid Registration or Login Input}
+{Confirm that invalid details do not create an authenticated session.}
+{Submit missing registration fields, an invalid email format, or incorrect
+login credentials.}
+{The system displays an appropriate validation or authentication error and
+does not open an authenticated workbench session.}
+
+\TestCase
+{E1-US2-TC3}{E1-US2}{Google or GitHub Social Authentication}
+{Confirm that a successful provider response maps to a persistent user
+identity.}
+{Select Google or GitHub $\rightarrow$ complete provider authorization
+$\rightarrow$ return to the application.}
+{The system creates or retrieves the matching user record using the provider
+identity and loads the associated session.}
+
+\TestCase
+{E1-US3-TC4}{E1-US3}{Valid OTP and Password Recovery}
+{Confirm that a valid OTP permits the applicable verification or password
+recovery operation.}
+{Request an email or SMS OTP $\rightarrow$ enter the correct unexpired
+six-digit code $\rightarrow$ submit the new password where applicable.}
+{The system accepts the OTP and completes the requested verification or
+password-reset stage.}
+
+\TestCase
+{E1-US3-TC5}{E1-US3}{Expired or Repeatedly Invalid OTP}
+{Confirm that expired or repeatedly incorrect OTPs cannot be used to reset an
+account.}
+{Submit an expired OTP or exceed the permitted invalid-attempt limit.}
+{The system rejects the code, applies the configured resend/attempt policy,
+and does not authorize the password change.}
+
+\TestCase
+{E1-US4-TC6}{E1-US4}{Profile Update and Session Restoration}
+{Confirm that supported profile changes and the available session survive a
+page refresh.}
+{Update the supported profile information $\rightarrow$ save $\rightarrow$
+refresh the browser.}
+{The updated profile and available authenticated user state are restored
+without requiring the information to be entered again.}
+
+\TestCase
+{E1-US5-TC7}{E1-US5}{Valid LLM Provider Configuration}
+{Confirm that a supported provider can be configured and connection-tested.}
+{Select a provider $\rightarrow$ enter valid configuration $\rightarrow$ save
+$\rightarrow$ select Test Connection.}
+{The system reports a successful connection and makes the provider available
+for generation and repair requests.}
+
+\TestCase
+{E1-US5-TC8}{E1-US5}{Invalid Provider Configuration}
+{Confirm that provider connection failures are visible and do not expose
+credentials.}
+{Enter an invalid credential or simulate a provider/network failure
+$\rightarrow$ select Test Connection.}
+{The system reports that the connection failed and does not print the secret
+credential in the interface, exported report, or activity log.}
+
+\TestCase
+{E2-US1-TC9}{E2-US1}{Valid Custom Prompt}
+{Confirm that a valid programming task can be submitted for contract
+extraction.}
+{Enter a non-empty Python programming task or select a preset $\rightarrow$
+proceed to the next stage.}
+{The system stores the task and opens the interface-contract stage.}
+
+\TestCase
+{E2-US1-TC10}{E2-US1}{Empty Prompt Submission}
+{Confirm that the pipeline cannot proceed without a task specification.}
+{Clear the prompt field $\rightarrow$ attempt to proceed without selecting a
+benchmark problem.}
+{The system displays a task-required validation message and remains on the
+prompt screen.}
+
+\TestCase
+{E2-US2-TC11}{E2-US2}{Benchmark Search and Selection}
+{Confirm that benchmark tasks load with the appropriate evaluation
+configuration.}
+{Open the benchmark picker $\rightarrow$ search the configured datasets
+$\rightarrow$ select a problem.}
+{The selected task and benchmark metadata are loaded, while withheld expected
+outputs are not exposed to the generation interface.}
+
+\TestCase
+{E2-US3-TC12}{E2-US3}{Extract and Edit Interface Contract}
+{Confirm that function-level and CLI contracts can be reviewed and edited.}
+{Select a task $\rightarrow$ extract the interface $\rightarrow$ modify the
+permitted name, signature, documentation, or I/O contract fields.}
+{The screen displays the edited contract and preserves it for confirmation.}
+
+\TestCase
+{E2-US4-TC13}{E2-US4}{Incomplete Contract Rejection}
+{Confirm that an ambiguous target interface cannot be confirmed.}
+{Remove required interface information $\rightarrow$ attempt to confirm the
+contract.}
+{The system identifies the missing information and does not advance to test
+generation.}
+
+\TestCase
+{E3-US1-TC14}{E3-US1}{Independent Pytest Generation}
+{Confirm that test generation occurs independently of solution-code
+generation.}
+{Confirm a valid contract $\rightarrow$ request test generation before any
+solution exists $\rightarrow$ inspect the generated tests.}
+{Candidate pytest tests are produced from the permitted task and contract
+information and are available for review.}
+
+\TestCase
+{E3-US2-TC15}{E3-US2}{Vacuous Test Detection Using a Stub}
+{Confirm that tests passing against a non-implemented stub are identified.}
+{Provide generated tests $\rightarrow$ execute them against the applicable
+\texttt{NotImplementedError} stub.}
+{The system reports the stub-validation outcome and flags tests that pass
+vacuously or otherwise require correction before locking.}
+
+\TestCase
+{E3-US3-TC16}{E3-US3}{SHA-256 Test Locking}
+{Confirm that confirmed tests receive a stable digest and locked state.}
+{Review valid tests $\rightarrow$ select the lock action $\rightarrow$ start
+verification.}
+{The system records the SHA-256 digest, displays the locked state, and
+associates the same test configuration with the verification run.}
+
+\TestCase
+{E3-US4-TC17}{E3-US4}{Locked Test Integrity During Repair}
+{Confirm that repair cannot silently alter the evaluation tests.}
+{Lock a test suite $\rightarrow$ run repair or optimization $\rightarrow$
+compare the test content and digest before and after the operation.}
+{The original locked tests and digest remain active, and withheld benchmark
+outputs remain unavailable to generation and repair.}
+
+\TestCase
+{E4-US1-TC18}{E4-US1}{Code Generation Using the Confirmed Contract}
+{Confirm that code generation uses the intended task and interface without
+receiving locked evaluation tests.}
+{Complete task, contract, and test setup $\rightarrow$ start code generation
+$\rightarrow$ inspect the request context and generated files.}
+{The system stores an original candidate generated from the permitted prompt
+and interface information and starts or schedules initial verification.}
+
+\TestCase
+{E4-US2-TC19}{E4-US2}{Inspect Generated File Content}
+{Confirm that selecting different files updates the code viewer correctly.}
+{Open the file-tree view $\rightarrow$ select one file and then another
+$\rightarrow$ open the source view.}
+{The current file is highlighted and its path, metadata, description where
+available, and monospaced source content are displayed.}
+
+\TestCase
+{E4-US3-TC20}{E4-US3}{File Count, Copy, and Download Actions}
+{Confirm that file statistics and file actions apply to the generated output.}
+{Compare the displayed file count with the generated files $\rightarrow$ copy
+or download a selected file.}
+{The file count is correct and the copied or downloaded content corresponds
+to the selected file.}
+
+\TestCase
+{E4-US4-TC21}{E4-US4}{Regeneration Resets Downstream State}
+{Confirm that stale verification and repair results are not retained for a
+newly generated candidate.}
+{Generate and verify a candidate $\rightarrow$ select Regenerate using the
+same prompt and contract.}
+{A new generation request is made, the new candidate becomes active, and
+previous verification/repair results are cleared or retained only as clearly
+separate historical snapshots.}
+
+\TestCase
+{E4-US5-TC22}{E4-US5}{Open Verification from the Code Explorer}
+{Confirm that the View Verification action opens results for the current
+candidate.}
+{Complete code generation $\rightarrow$ allow initial verification to start
+$\rightarrow$ select View Verification.}
+{The verification stage opens and displays the current running, completed,
+failed, or retry state without confusing it with an older candidate.}
+
+\TestCase
+{E5-US1-TC23}{E5-US1}{Execution of the Verification Pipeline}
+{Confirm that the backend produces evidence for the configured verification
+techniques.}
+{Submit a candidate with locked tests $\rightarrow$ run verification
+$\rightarrow$ expand the technique-level pipeline log.}
+{Each applicable check has a recorded outcome, and unavailable or failed
+checks are identified rather than silently counted as successful.}
+
+\TestCase
+{E5-US2-TC24}{E5-US2}{Verification Score and Passing Rate Are Distinct}
+{Confirm that the summary does not use one metric as a substitute for another.}
+{Use a candidate for which the pipeline score and pytest passing rate differ
+$\rightarrow$ open the verification summary.}
+{The verdict, verification score, and unit-test passing rate are displayed as
+separate values with their appropriate labels.}
+
+\TestCase
+{E5-US3-TC25}{E5-US3}{Diagnostic and Independent-Check Inspection}
+{Confirm that users can inspect supporting evidence for a detected issue.}
+{Open a verification result containing failures $\rightarrow$ expand the
+independent checks, issue diagnostics, and technique log.}
+{The applicable prompt-example results, Hypothesis results, logs, issue
+explanation, and offending source excerpt are displayed.}
+
+\TestCase
+{E5-US4-TC26}{E5-US4}{Verdict-Based Navigation}
+{Confirm that the next-stage action corresponds to the verification outcome.}
+{Inspect an unverified candidate and then an eligible verified candidate
+$\rightarrow$ select the available next-stage action.}
+{The unverified candidate is routed to repair, while the eligible verified
+candidate is routed to optimization.}
+
+\TestCase
+{E5-US4-TC27}{E5-US4}{Verification Tool Failure Is Not a Pass}
+{Confirm that sandbox or verification-tool failure cannot produce a false
+successful result.}
+{Simulate an unavailable tool, sandbox failure, or execution timeout
+$\rightarrow$ run verification.}
+{The system records an error, unavailable, or not-verified state according to
+its policy and does not display the candidate as successfully verified.}
+
+\TestCase
+{E6-US1-TC28}{E6-US1}{First Repair Iteration and Re-Verification}
+{Confirm that Repair 1 creates and verifies a separate candidate.}
+{Open an unresolved verification result $\rightarrow$ proceed to repair
+$\rightarrow$ select Run Iteration 1.}
+{The system uses the applicable verification and taxonomy-oriented feedback,
+stores Repair 1, and displays its new verification outcome.}
+
+\TestCase
+{E6-US2-TC29}{E6-US2}{Two-Iteration Repair Budget}
+{Confirm that the configured repair budget cannot be exceeded.}
+{Run Iteration 1 $\rightarrow$ run Iteration 2 $\rightarrow$ inspect the
+available repair controls and iteration counter.}
+{The counter reaches $2/2$, both snapshots are retained, and no third repair
+iteration is offered in the same run.}
+
+\TestCase
+{E6-US3-TC30}{E6-US3}{Repair Comparison and Prompt Inspection}
+{Confirm that the user can inspect repair evidence and code changes.}
+{Generate at least one repair snapshot $\rightarrow$ open the comparison and
+critique/prompt views.}
+{The applicable original/repaired code views and available repair-feedback
+information are displayed for the selected snapshot.}
+
+\TestCase
+{E6-US4-TC31}{E6-US4}{Bug Evolution and Snapshot Application}
+{Confirm that the selected repaired snapshot is passed to optimization.}
+{Open bug-evolution metrics $\rightarrow$ select a repair snapshot
+$\rightarrow$ select Apply \& Optimize.}
+{Finding reductions are shown for the selected comparison, and the optimizer
+receives the selected code rather than an unrelated snapshot.}
+
+\TestCase
+{E7-US1-TC32}{E7-US1}{Start the Worker-Based Optimizer}
+{Confirm that optimization starts without an additional LLM optimization
+call.}
+{Select an eligible candidate $\rightarrow$ enter applicable standard input
+or hints $\rightarrow$ start optimization.}
+{The Pyodide/WebAssembly worker starts, progress becomes visible, and the AST
+and cost-guided optimization process begins.}
+
+\TestCase
+{E7-US2-TC33}{E7-US2}{Optimization Progress and Transformation Evidence}
+{Confirm that optimization evidence is available to the user.}
+{Run the optimizer $\rightarrow$ inspect its progress log and transformation
+and growth-related views.}
+{The available transformations, progress messages, graph, and complexity or
+performance evidence are displayed for the current run.}
+
+\TestCase
+{E7-US3-TC34}{E7-US3}{Differential-Check Failure Rejects a Candidate}
+{Confirm that a behaviour-changing transformation is not accepted.}
+{Arrange for an optimized candidate to disagree with its reference behaviour
+$\rightarrow$ execute differential checks.}
+{The candidate is rejected or marked unresolved, and the pre-optimization
+code remains available as the valid fallback.}
+
+\TestCase
+{E7-US3-TC35}{E7-US3}{Locked Re-Verification Failure}
+{Confirm that a candidate failing locked backend verification is not
+presented as a validated improvement.}
+{Produce an optimized candidate that fails the applicable locked tests
+$\rightarrow$ perform mandatory backend re-verification.}
+{The failed result is recorded and the candidate is not assigned a successful
+validated-optimization status.}
+
+\TestCase
+{E7-US4-TC36}{E7-US4}{Cancel a Running Optimization}
+{Confirm that cancellation terminates the worker without implying successful
+completion.}
+{Start optimization $\rightarrow$ select Cancel Run while the worker is
+active.}
+{The worker is terminated, the pre-optimization code is retained, and the
+user remains on the optimization stage.}
+
+\TestCase
+{E7-US4-TC37}{E7-US4}{Revert to Pre-Optimized Code}
+{Confirm that reversion restores the correct earlier snapshot.}
+{Complete an optimization attempt $\rightarrow$ select Revert to
+Pre-Optimized Code $\rightarrow$ compare the restored source with the saved
+snapshot.}
+{The exact pre-optimization code becomes active, and the optimization result
+is not represented as the current code.}
+
+\TestCase
+{E8-US1-TC38}{E8-US1}{Final Three-Snapshot Comparison}
+{Confirm that the results screen presents all available repair snapshots.}
+{Complete generation and zero, one, or two repairs $\rightarrow$ open the
+results screen.}
+{Original, Repair 1, and Repair 2 columns appear where available, with their
+applicable verdicts, scores, passing rates, tests, metrics, and source files.}
+
+\TestCase
+{E8-US2-TC39}{E8-US2}{Markdown and PDF Session Export}
+{Confirm that final export preserves unresolved and incomplete outcomes.}
+{Open a completed or partially unresolved session $\rightarrow$ export
+Markdown and then PDF.}
+{The generated reports contain the applicable snapshots and metrics and do
+not claim that unresolved code was verified or repaired successfully.}
+
+\TestCase
+{E8-US3-TC40}{E8-US3}{Optimization JSON and PDF Export}
+{Confirm that optimization-stage exports contain the selected session
+evidence without provider secrets.}
+{Open the optimization export dialog $\rightarrow$ download a JSON snapshot
+$\rightarrow$ use Print/Save PDF.}
+{The exports contain the applicable optimization and verification information
+and exclude secret provider credentials.}
+
+\TestCase
+{E8-US4-TC41}{E8-US4}{Save, Search, and Resume Pipeline History}
+{Confirm that a saved pipeline can be found and restored.}
+{Progress through several stages $\rightarrow$ leave the pipeline
+$\rightarrow$ open History $\rightarrow$ search for the session
+$\rightarrow$ select Resume.}
+{The saved session is found and its available contract, test, code,
+verification, repair, and optimization state is restored.}
+
+\TestCase
+{E8-US4-TC42}{E8-US4}{Resume an Incomplete Pipeline}
+{Confirm that restoring an unfinished session does not fabricate successful
+results.}
+{Save a session with an unfinished verification, repair, or optimization
+stage $\rightarrow$ resume it from history.}
+{The system restores the available evidence, identifies the unfinished or
+failed stage, and does not mark the pipeline as verified or complete.}
+
+\section{User Interface Design}
+
+The user interface uses a consistent light dashboard theme with pipeline
+navigation, cards, status indicators, code panels, and diagnostic views. The
+main workbench contains eight sequential stages. Supporting screens provide
+authentication, provider configuration, history, and profile management.
+
+\subsection{UI1 -- Authentication, OTP, and Account Recovery}
+
+This interface supports email-based registration and login, Google and GitHub
+authentication, OTP verification, and password recovery. It displays the
+relevant validation, OTP-expiry, resend, and provider-error states.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {figures/chapter3/ui01_authentication.png}
+    \caption{Authentication and account recovery
+    (E1-US1--E1-US3; UI1)}
+    \label{fig:ui01_authentication}
+\end{figure}
+
+\subsection{UI2 -- Profile and Provider Settings}
+
+This interface provides supported profile and security functions together
+with LLM-provider configuration. The provider dialog supports connection
+testing and provider selection without exposing secret values in reports.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui02_profile_provider_settings.png}
+    \caption{Profile and LLM-provider settings
+    (E1-US4--E1-US5; UI2)}
+    \label{fig:ui02_provider}
+\end{figure}
+
+\subsection{UI3 -- Prompt and Benchmark Selection}
+
+This screen contains the prompt editor, available presets, generation controls,
+and benchmark picker. Users can enter a custom task or search the configured
+benchmark collections before proceeding to contract extraction.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui03_prompt_benchmark.png}
+    \caption{Prompt input and benchmark selection
+    (E2-US1--E2-US2; UI3)}
+    \label{fig:ui03_prompt}
+\end{figure}
+
+\subsection{UI4 -- Interface-Contract Review}
+
+This screen presents the extracted function name, signature, and documentation,
+or the applicable standard-input/standard-output contract. Users can edit and
+confirm the contract before test generation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui04_interface_contract.png}
+    \caption{Interface-contract extraction and confirmation
+    (E2-US3--E2-US4; UI4)}
+    \label{fig:ui04_contract}
+\end{figure}
+
+\subsection{UI5 -- Test Review, Stub Validation, and Locking}
+
+This interface displays candidate tests, stub-validation results, and lock
+status. It allows users to review the applicable test evidence before the
+SHA-256 digest is locked for downstream processing.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui05_test_lock.png}
+    \caption{Test review, stub validation, and SHA-256 locking
+    (E3-US1--E3-US4; UI5)}
+    \label{fig:ui05_tests}
+\end{figure}
+
+\subsection{UI6 -- Generated Code Explorer}
+
+This interface provides file-tree and source tabs, file metadata, the generated
+file count, and available copy/download actions. Its primary navigation actions
+are Regenerate and View Verification.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui06_code_explorer.png}
+    \caption{Generated-code explorer and review
+    (E4-US1--E4-US5; UI6)}
+    \label{fig:ui06_code}
+\end{figure}
+
+\subsection{UI7 -- Verification and Diagnostics}
+
+This screen displays the overall verdict, verification score, passing rate,
+pytest evidence, independent checks, root-cause diagnostics, and the expandable
+technique-level pipeline log. It also provides retry and verdict-based
+navigation controls.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui07_verification.png}
+    \caption{Verification results and diagnostic review
+    (E5-US1--E5-US4; UI7)}
+    \label{fig:ui07_verification}
+\end{figure}
+
+\subsection{UI8 -- Bounded Repair Workspace}
+
+This interface displays the $k=2$ repair budget, original and repaired code
+views, critique or repair-prompt evidence, finding reductions, and bug
+evolution. Each repair iteration is explicitly initiated by the user.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui08_repair.png}
+    \caption{Bounded taxonomy-guided repair workspace
+    (E6-US1--E6-US4; UI8)}
+    \label{fig:ui08_repair}
+\end{figure}
+
+\subsection{UI9 -- Guarded Performance Optimization}
+
+This screen provides optimizer inputs, progress logs, transformation evidence,
+growth-related visualizations, differential-check results, and locked
+re-verification status. It also contains Cancel Run, Revert, and export
+controls.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui09_optimization.png}
+    \caption{Guarded performance optimization
+    (E7-US1--E7-US4 and E8-US3; UI9)}
+    \label{fig:ui09_optimization}
+\end{figure}
+
+\subsection{UI10 -- Final Results and Session Export}
+
+This screen compares Original, Repair 1, and Repair 2 snapshots where available.
+It displays snapshot-level verification information and provides Markdown and
+PDF session-report exports.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui10_results.png}
+    \caption{Final snapshot comparison and report export
+    (E8-US1--E8-US2; UI10)}
+    \label{fig:ui10_results}
+\end{figure}
+
+\subsection{UI11 -- Pipeline History and Resume}
+
+This interface lists saved sessions and provides search and resume controls.
+Restored sessions identify their completed, unfinished, and failed stages
+rather than displaying only the original prompt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {figures/chapter3/ui11_history.png}
+    \caption{Pipeline history and session recovery
+    (E8-US4; UI11)}
+    \label{fig:ui11_history}
+\end{figure}
+
+\section{Traceability Matrix}
+
+The traceability matrix maps every user story to its test cases and associated
+user interface. Shared UI numbers indicate that several stories are supported
+by different parts of the same screen. This matrix provides requirements
+coverage; it does not by itself demonstrate that the tests have been executed
+or passed.
+
+{
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{
+|p{0.07\textwidth}
+|p{0.16\textwidth}
+|p{0.43\textwidth}
+|p{0.22\textwidth}|}
+
+\caption{Traceability matrix linking epics, user stories, test cases, and UIs}
+\label{tab:requirements_traceability} \\
+\hline
+\textbf{Epic} & \textbf{User Story} & \textbf{Test Case} & \textbf{UI} \\
+\hline
+\endfirsthead
+
+\multicolumn{4}{c}{\tablename\ \thetable\ -- continued from previous page} \\
+\hline
+\textbf{Epic} & \textbf{User Story} & \textbf{Test Case} & \textbf{UI} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+E1 & E1-US1 & E1-US1-TC1,\newline E1-US1-TC2 & E1-US1-UI1 \\ \hline
+E1 & E1-US2 & E1-US2-TC3 & E1-US2-UI1 \\ \hline
+E1 & E1-US3 & E1-US3-TC4,\newline E1-US3-TC5 & E1-US3-UI1 \\ \hline
+E1 & E1-US4 & E1-US4-TC6 & E1-US4-UI2 \\ \hline
+E1 & E1-US5 & E1-US5-TC7,\newline E1-US5-TC8 & E1-US5-UI2 \\ \hline
+
+E2 & E2-US1 & E2-US1-TC9,\newline E2-US1-TC10 & E2-US1-UI3 \\ \hline
+E2 & E2-US2 & E2-US2-TC11 & E2-US2-UI3 \\ \hline
+E2 & E2-US3 & E2-US3-TC12 & E2-US3-UI4 \\ \hline
+E2 & E2-US4 & E2-US4-TC13 & E2-US4-UI4 \\ \hline
+
+E3 & E3-US1 & E3-US1-TC14 & E3-US1-UI5 \\ \hline
+E3 & E3-US2 & E3-US2-TC15 & E3-US2-UI5 \\ \hline
+E3 & E3-US3 & E3-US3-TC16 & E3-US3-UI5 \\ \hline
+E3 & E3-US4 & E3-US4-TC17 & E3-US4-UI5 \\ \hline
+
+E4 & E4-US1 & E4-US1-TC18 & E4-US1-UI6 \\ \hline
+E4 & E4-US2 & E4-US2-TC19 & E4-US2-UI6 \\ \hline
+E4 & E4-US3 & E4-US3-TC20 & E4-US3-UI6 \\ \hline
+E4 & E4-US4 & E4-US4-TC21 & E4-US4-UI6 \\ \hline
+E4 & E4-US5 & E4-US5-TC22 & E4-US5-UI6 \\ \hline
+
+E5 & E5-US1 & E5-US1-TC23 & E5-US1-UI7 \\ \hline
+E5 & E5-US2 & E5-US2-TC24 & E5-US2-UI7 \\ \hline
+E5 & E5-US3 & E5-US3-TC25 & E5-US3-UI7 \\ \hline
+E5 & E5-US4 & E5-US4-TC26,\newline E5-US4-TC27 & E5-US4-UI7 \\ \hline
+
+E6 & E6-US1 & E6-US1-TC28 & E6-US1-UI8 \\ \hline
+E6 & E6-US2 & E6-US2-TC29 & E6-US2-UI8 \\ \hline
+E6 & E6-US3 & E6-US3-TC30 & E6-US3-UI8 \\ \hline
+E6 & E6-US4 & E6-US4-TC31 & E6-US4-UI8 \\ \hline
+
+E7 & E7-US1 & E7-US1-TC32 & E7-US1-UI9 \\ \hline
+E7 & E7-US2 & E7-US2-TC33 & E7-US2-UI9 \\ \hline
+E7 & E7-US3 & E7-US3-TC34,\newline E7-US3-TC35 & E7-US3-UI9 \\ \hline
+E7 & E7-US4 & E7-US4-TC36,\newline E7-US4-TC37 & E7-US4-UI9 \\ \hline
+
+E8 & E8-US1 & E8-US1-TC38 & E8-US1-UI10 \\ \hline
+E8 & E8-US2 & E8-US2-TC39 & E8-US2-UI10 \\ \hline
+E8 & E8-US3 & E8-US3-TC40 & E8-US3-UI9 \\ \hline
+E8 & E8-US4 & E8-US4-TC41,\newline E8-US4-TC42 & E8-US4-UI11 \\ \hline
+
+\end{longtable}
+}
+
+\section{Summary}
+
+This chapter organized the system requirements into eight epics covering
+authentication and provider configuration, task and contract specification,
+test generation and locking, code generation and review, verification,
+bounded repair, guarded optimization, and results and history management.
+The epics were decomposed into 34 user stories, and 42 test-case specifications
+were defined to cover normal behaviour and important exceptional conditions.
+
+The UI designs represent the actual eight-stage contract-first pipeline and its
+supporting account, provider, and history screens. The traceability matrix
+links every user story to at least one test case and an associated interface,
+ensuring that the major implemented stages omitted from the earlier chapter
+are now represented.
+
+Two qualifications remain important. First, the prototype's authentication
+and authorization implementation must not be described as production-ready:
+the audited local password mechanism and browser-stored session persistence
+are not substitutes for adaptive password hashing and server-side API
+authorization with resource-ownership checks. Second, the exact provenance and
+construction of the configured APPS+ collection should be documented in the
+implementation and evaluation chapters rather than inferred solely from its
+name. These outstanding issues do not alter the required pipeline workflow,
+but they must be resolved or explicitly acknowledged before final deployment
+and evaluation claims are made.
+
+\setcounter{chapter}{3}
