@@ -1,0 +1,937 @@
+=========================================================
+% Chapter 5: Software Development
+% Requires: listings, xcolor, enumitem, graphicx, array,
+%           tabularx and the Chapter 3 \TestCase command.
+% =========================================================
+
+\lstdefinestyle{implementation}{
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{gray!45},
+    backgroundcolor=\color{gray!5},
+    aboveskip=8pt,
+    belowskip=8pt
+}
+
+\setcounter{chapter}{5}
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\chapter*{Chapter 5}
+\addcontentsline{toc}{chapter}{Chapter 5}
+\markboth{Software Development}{Software Development}
+
+\section*{Software Development}
+
+This chapter describes the implementation of the MACI/VeriFlow system and explains how the architecture, data models, and workflows presented in Chapter 4 were realized in software. The implementation translates the contract-first pipeline into React and TypeScript frontend components, ASP.NET Core backend services, Python verification components, browser-based optimization workers, and relational and semi-structured persistence mechanisms.
+
+The discussion concentrates on implementation logic that is critical to the system's contribution: independent test generation and locking, code synthesis, multi-technique verification, taxonomy-guided bounded repair, guarded optimization, and snapshot-based history and export. Routine styling, repetitive data-transfer objects, import statements, and presentational markup are omitted.
+
+The listings in this chapter are condensed control-flow representations of the audited implementation. They are intended to explain the relevant processing logic without presenting them as line-for-line repository extracts. In addition, the test tables restate development-oriented acceptance specifications; an expected result is not treated as evidence that the test has been executed or passed.
+
+Throughout this chapter, a \texttt{VERIFIED} result means that the configured mandatory verification checks passed for a particular candidate. It does not constitute a formal proof of correctness, security, or optimality.
+
+\section{Coding Standards}
+
+Consistent coding conventions were used to separate interface responsibilities, backend orchestration, verification techniques, and browser-side optimization. These conventions improve readability and make it easier to trace implementation components back to the requirements and test cases in Chapter 3.
+
+\subsection{Indentation}
+
+\subsubsection{Frontend TypeScript and React}
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item Two-space indentation is used for TypeScript, TSX, JSON, and related frontend configuration files.
+    \item Nested JSX elements are indented according to their visual and structural hierarchy.
+    \item Conditional rendering and callback functions are formatted so that state transitions remain visible.
+    \item Long property lists and chained operations are divided into readable multi-line statements.
+\end{itemize}
+
+\subsubsection{Backend C\# and Python}
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item Four-space indentation is used for C\# and Python source files.
+    \item Tabs are avoided in Python verification code to prevent inconsistent indentation.
+    \item C\# controllers, services, and data-transfer objects remain in separate logical blocks and files.
+    \item Python suites, verification techniques, and helper functions use consistent block indentation.
+    \item Nested exception handling is kept explicit so that tool failures are not silently converted into successful verification outcomes.
+\end{itemize}
+
+\subsection{Naming Conventions}
+
+\subsubsection{Frontend Naming Standards}
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item React components use PascalCase, for example \texttt{StepTestsReview}, \texttt{Step3Verification}, and \texttt{ExportModal}.
+    \item Component files use names corresponding to their principal components.
+    \item Variables and functions use camelCase, while React state setters follow names such as \texttt{setPipelineState} and \texttt{setLoading}.
+    \item Custom hooks and reusable state helpers use names that communicate their behavioural responsibility.
+    \item Interfaces and type aliases use PascalCase and describe the structure being represented, such as pipeline state, generated-file, verification, and repair-snapshot types.
+    \item Constants representing stable storage keys or configuration values use descriptive names rather than unexplained literals.
+\end{itemize}
+
+\subsubsection{Backend Naming Standards}
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item C\# classes, methods, properties, and service names use PascalCase, for example \texttt{AuthController}, \texttt{AiService}, \texttt{TestGenerationService}, and \texttt{LockedTestStore}.
+    \item Method parameters and local variables use camelCase.
+    \item Interfaces use the conventional \texttt{I} prefix where interface-based service abstraction is required.
+    \item Backend route and action names describe the operation being performed rather than exposing implementation-specific details.
+    \item Python functions and variables use snake\_case, classes use PascalCase, and constants use upper-case names.
+    \item Verification techniques and taxonomy identifiers retain stable names so that frontend displays, backend reports, and experiment records can be compared consistently.
+\end{itemize}
+
+\subsection{Declarations and Statements}
+
+The following declaration and statement practices were applied across the implementation:
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item TypeScript interfaces and C\# data-transfer objects are used at component and service boundaries to make expected data structures explicit.
+    \item Controllers delegate generation, test preparation, verification, repair, optimization persistence, and reporting responsibilities to appropriate services.
+    \item Asynchronous operations are used for provider requests, backend calls, filesystem operations, and browser-worker communication.
+    \item Pipeline snapshots contain only artefacts that have actually been produced. Empty result objects are not fabricated for stages that have not run.
+    \item Generated code, locked-test identifiers, verification results, repair snapshots, and optimization baselines are represented as distinct state elements.
+    \item Exceptions and unavailable tools are recorded as failures, errors, or skipped checks according to the service's result model. They are not counted as passed techniques.
+    \item Provider credentials and other sensitive configuration values are excluded from report listings and should be supplied through protected configuration mechanisms.
+    \item Comments are used primarily for non-obvious decisions, such as protected-test rejection, mandatory-gate handling, benchmark-test exclusion, and worker cancellation.
+\end{itemize}
+
+These practices support separation of concerns, but they do not by themselves establish production-grade security, availability, or scalability.
+
+\section{Development Environment}
+
+The development environment follows the deployment and technology decisions described in Chapter 4.
+
+\subsection{Frontend}
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{React 19.2.6:} Component-based implementation of the authentication interface, eight-step workbench, history view, and profile controls.
+    \item \textbf{TypeScript 5.9.3:} Static typing for component properties, pipeline artefacts, provider settings, and API responses.
+    \item \textbf{Vite 7.3.2:} Development server, module bundling, environment-variable handling, and production builds.
+    \item \textbf{Tailwind CSS 4.1.17:} Utility-based styling for the light SaaS dashboard and responsive component layouts.
+    \item \textbf{Lucide React and Recharts:} Interface icons and selected visualizations, supplemented by custom SVG components where required.
+    \item \textbf{Vitest and fast-check:} Frontend unit and property-based testing support.
+\end{itemize}
+
+\subsection{Backend}
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{ASP.NET Core targeting \texttt{net10.0}:} Implements authentication, provider integration, test generation and locking, code synthesis, repair orchestration, persistence, and health endpoints.
+    \item \textbf{Entity Framework Core and Npgsql:} Provide object-relational mapping and PostgreSQL connectivity.
+    \item \textbf{Python 3.11 and pytest:} Support generated-test execution and the verification engines.
+    \item \textbf{Mypy, Radon, Semgrep, Hypothesis, SciPy, and NumPy:} Support static analysis, metric collection, security-oriented checks, property-based testing, and numerical processing.
+    \item \textbf{Docker:} Provides the configured verification environment with a read-only mounted working directory, disabled networking, and memory and CPU limits.
+    \item \textbf{Pyodide 0.26.4:} Executes the optimization worker in a WebAssembly environment separate from the browser's main interface thread.
+\end{itemize}
+
+The local \texttt{python -I} temporary-directory mechanism is a development compatibility fallback. It is not equivalent to the configured Docker isolation and must not be described as a secure hostile-code sandbox.
+
+\subsection{Database}
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{Neon Serverless PostgreSQL:} Stores web-application user records, generation audits, verification-run records, and repair or optimization summaries.
+    \item \textbf{SQLite:} Stores experiment runs, problem runs, and problem rounds for \texttt{Maci.ExperimentRunner}.
+    \item \textbf{Browser storage:} Stores session-related data, locally configured users or provider settings where applicable, and the active pipeline draft.
+    \item \textbf{JSON and JSONL artefacts:} Represent taxonomy definitions, benchmark records, generated-file collections, verification techniques, metrics, and serialized pipeline state.
+\end{itemize}
+
+The PostgreSQL and SQLite stores serve different operational and experimental purposes. They are not presented as a single physically integrated database.
+
+\subsection{Third-Party Services}
+
+\begin{itemize}[leftmargin=*,nosep]
+    \item OpenRouter, OpenAI, DeepSeek, Groq, Anthropic, and Google Gemini provider integrations.
+    \item Google Identity Services and the Google UserInfo API for Google authentication.
+    \item GitHub OAuth authorization-code and profile-retrieval endpoints.
+    \item Gmail SMTP for email delivery and TextBee for supported SMS delivery.
+    \item Vercel for frontend hosting, Render for the backend container service, and Neon for PostgreSQL hosting.
+\end{itemize}
+
+Supporting six provider families does not mean that all providers are called during a single run. One run uses the selected provider and model configuration.
+
+\subsection{Environment Setup}
+
+The repository is organized so that frontend development, backend services, Python verification, browser optimization, and experiment execution remain separable. The following commands summarize the principal setup operations; they should be run from the appropriate repository directories and adjusted if local project filenames differ.
+
+\begin{lstlisting}[style=implementation,language=bash]
+# Frontend dependencies and development server
+npm install
+npm run dev
+
+# Backend dependencies and application startup
+dotnet restore
+dotnet run --project Backend
+
+# Python verification dependencies
+python -m pip install -r Backend/requirements.txt
+
+# Configured verification image
+docker build -t veriflow-sandbox:3.11 \
+    -f Docker/sandbox.Dockerfile .
+\end{lstlisting}
+
+Provider credentials, database connection strings, OAuth credentials, SMTP credentials, and gateway settings are supplied through environment-specific configuration. They are not embedded in generated-code prompts or report listings. During development, the frontend and backend can run independently and communicate through HTTP APIs. The production frontend uses the deployed backend URL unless an environment-specific override is supplied.
+
+\section{Software Description}
+
+This section discusses one critical implementation area for each epic. The complete set of user stories and the full Epic--User Story--Test Case--UI traceability matrix remain in Chapter 3. Only test specifications directly related to the selected implementation logic are repeated here.
+
+\subsection{Snippet 1 -- Local Registration and Session Handling (E1-US1/E1-US4)}
+
+\begin{lstlisting}[style=implementation]
+FUNCTION RegisterLocalAccount(request):
+    name   <- Trim(request.name)
+    email  <- Lower(Trim(request.email))
+
+    Require ValidName(name)
+    Require ValidEmail(email)
+    Require ValidPassword(request.password)
+
+    IF AccountExists(email):
+        RETURN DuplicateAccountError
+
+    salt         <- CreateRandomSalt()
+    passwordHash <- SaltedSHA256(salt, "vf::" + request.password)
+
+    user <- CreateUser(
+        Name         = name,
+        Email        = email,
+        PasswordHash = passwordHash,
+        Provider     = "local"
+    )
+
+    PersistUser(user)
+    RETURN PublicUser(user)
+
+
+FUNCTION CreateBrowserSession(user, remember):
+    session <- CreateSessionRecord(user)
+
+    IF remember:
+        Store "vf.session" in localStorage
+    ELSE:
+        Store "vf.session" in sessionStorage
+
+    RETURN session
+\end{lstlisting}
+
+\noindent\textbf{Description:}
+
+The registration logic normalizes the supplied email address, validates required fields, checks for an existing account, and creates a user record without storing the password as plaintext. The current local-password implementation uses salted SHA-256 with the \texttt{vf::} password prefix. It does not use bcrypt, and no JWT is issued by this flow.
+
+Browser sessions use the \texttt{vf.session} key, with local or session storage selected according to the remembered-session behaviour. Google and GitHub authentication are implemented separately through their OAuth modules. Email and SMS verification use six-digit OTPs with a five-minute lifetime, a 30-second resend cooldown, and a five-attempt lockout.
+
+The implementation also has an important integration limitation: frontend \texttt{signIn()} can validate against browser-stored \texttt{vf.users} records rather than consistently invoking backend login. Backend generation, verification, and repair endpoints do not uniformly enforce authentication and resource ownership, and the \texttt{\#app} route can bypass the normal authentication view. These are unresolved hardening requirements, not a Guest Mode feature.
+
+\noindent\textbf{Test Cases: Local Registration}
+
+\TestCase
+{E1-US1-TC1}
+{E1-US1}
+{Valid Local Registration}
+{Confirm that the local registration path accepts valid, previously unused account information.}
+{Open the registration view, enter a valid name, a unique valid email address, and an accepted password, then submit the form.}
+{The registration path creates one account associated with the normalized email address, does not store the plaintext password in the user record, and displays the appropriate success or sign-in state.}
+
+\TestCase
+{E1-US1-TC2}
+{E1-US1}
+{Invalid or Duplicate Registration}
+{Confirm that invalid input and duplicate accounts do not create additional user records.}
+{Submit missing fields, an invalid email address, an unacceptable password, or an email address already registered.}
+{The registration path reports the relevant validation or duplicate-account error and does not create a new account.}
+
+\subsection{Snippet 2 -- Interface-Contract Confirmation (E2-US2/E2-US3/E2-US4)}
+
+\begin{lstlisting}[style=implementation]
+FUNCTION PrepareContract(task):
+    IF task.source == BENCHMARK:
+        statement <- LoadVisibleProblemStatement(task)
+        metadata  <- LoadPublicInterfaceMetadata(task)
+        KeepHiddenEvaluationTestsOutsideGenerationContext()
+    ELSE:
+        statement <- task.customPrompt
+        metadata  <- EmptyMetadata
+
+    IF UsesFunctionContract(statement, metadata):
+        contract <- ExtractOrEdit(
+            NAME      = functionName,
+            SIGNATURE = pythonSignature,
+            DOC       = behaviouralDescription
+        )
+        Require NonEmpty(contract.NAME)
+        Require ValidPythonSignature(contract.SIGNATURE)
+        Require NonEmpty(contract.DOC)
+    ELSE:
+        contract <- ExtractOrEditStandardIOContract(statement)
+        Require ValidInputAndOutputDescription(contract)
+
+    RETURN contract
+
+
+FUNCTION ConfirmContract(contract):
+    IF NOT IsValid(contract):
+        DisplayValidationErrors()
+        RemainOnInterfaceStep()
+        RETURN
+
+    pipeline.interface <- contract
+    InvalidateGeneratedVerificationRepairAndOptimizationArtefacts()
+    AdvanceToTestGeneration()
+\end{lstlisting}
+
+\noindent\textbf{Description:}
+
+The interface step converts the prompt or visible benchmark statement into an explicit generation contract. Function-oriented tasks expose the function name, Python signature, and behavioural documentation for review. Standard-input and standard-output tasks instead retain an input/output-oriented contract.
+
+Confirmation is prevented when the required contract fields are missing or invalid. Editing or reconfirming the contract invalidates downstream artefacts because previously generated code and verification results may no longer correspond to the revised specification.
+
+For benchmark tasks, visible problem information and public interface metadata are separated from withheld evaluation material. Selecting a benchmark problem must not cause private benchmark tests or outputs to be inserted into the code-generation context.
+
+\noindent\textbf{Test Cases: Contract Management}
+
+\TestCase
+{E2-US2-TC11}
+{E2-US2}
+{Benchmark Selection Withholds Evaluation Material}
+{Confirm that benchmark selection exposes only information intended for the generation workflow.}
+{Select a HumanEval+, MBPP+, or APPS+ problem and inspect the visible task state and subsequent generation request.}
+{The visible statement and permitted interface information are available, while withheld evaluation tests and outputs are not inserted into the code-generation request.}
+
+\TestCase
+{E2-US4-TC13}
+{E2-US4}
+{Invalid Interface Contract Is Not Confirmed}
+{Confirm that an incomplete or malformed contract cannot advance the pipeline.}
+{Clear the function name, enter an invalid signature, remove the required behavioural description, or otherwise invalidate the displayed contract, then attempt to continue.}
+{The interface view reports the validation problem, remains on the contract step, and does not create a new downstream generation state.}
+
+\subsection{Snippet 3 -- Independent Test Generation and SHA-256 Locking (E3-US1/E3-US2/E3-US3)}
+
+\begin{lstlisting}[style=implementation]
+FUNCTION GenerateAndLockTests(prompt, contract):
+    # Solution code is not supplied to this generation operation.
+    draft <- TestGenerationService.Generate(prompt, contract)
+    suite <- ParseGeneratedTestSuite(draft)
+
+    stub      <- CreateStubFromContract(contract)
+    stubRun   <- ExecutePytestAgainstStubInDocker(suite, stub)
+
+    IF InfrastructureFailed(stubRun):
+        RETURN VerificationToolError
+
+    vacuityEvidence <- AnalyzeStubOutcome(stubRun)
+    AttachSanityAndVacuityEvidence(suite, vacuityEvidence)
+
+    normalized <- NormalizeTestSuite(suite)
+    digest     <- SHA256(normalized)
+
+    LockedTestStore.Save(
+        LockIdentifier = digest,
+        NormalizedSuite = normalized
+    )
+
+    pipeline.lockedSuite <- {
+        Identifier = digest,
+        TestCount  = CountTests(normalized),
+        Locked     = true
+    }
+
+    RETURN pipeline.lockedSuite
+\end{lstlisting}
+
+\noindent\textbf{Description:}
+
+Test generation is performed independently of solution-code synthesis. The generated suite is parsed and evaluated against a contract-derived stub containing \texttt{NotImplementedError} behaviour. This provides sanity and vacuity evidence: a suite that passes against an unimplemented stub cannot be treated as meaningful evidence of implementation correctness.
+
+An infrastructure failure while performing this check is not interpreted as a successful validation. A suite identified as potentially vacuous is surfaced for correction or review rather than being silently treated as adequate.
+
+After preparation, the suite is normalized and identified using a SHA-256 digest. The normalized suite is stored server-side, and its identifier is retained in the pipeline state. Later verification and repair operations reuse the locked suite. Repair responses that attempt to modify protected test files are rejected.
+
+This mechanism improves test integrity, but hashing and storage alone do not prove that generated code cannot exploit weaknesses in the execution environment or test suite.
+
+\noindent\textbf{Test Cases: Test Validation and Locking}
+
+\TestCase
+{E3-US2-TC15}
+{E3-US2}
+{Stub-Based Vacuity Check}
+{Confirm that the test-preparation process checks generated tests against an unimplemented contract stub.}
+{Generate tests for a contract whose stub methods raise NotImplementedError and inspect the stub-validation outcome.}
+{The system records the stub outcome and identifies suites whose behaviour indicates vacuity or insufficient validation; a tool error is not reported as a successful check.}
+
+\TestCase
+{E3-US3-TC16}
+{E3-US3}
+{Locked-Suite Identifier and Integrity}
+{Confirm that the normalized test suite receives a stable SHA-256 identifier and is reused by later stages.}
+{Prepare and lock a suite, record its normalized content and digest, and then invoke verification or repair using that suite.}
+{The same lock identifier and protected suite are used, and attempts to substitute or edit protected test files are not accepted as valid repair output.}
+
+\subsection{Snippet 4 -- Code Synthesis and Downstream-State Invalidation (E4-US1/E4-US4)}
+
+\begin{lstlisting}[style=implementation]
+FUNCTION GenerateCode(regeneration = false):
+    request <- {
+        Prompt          = pipeline.prompt,
+        Interface       = pipeline.confirmedInterface,
+        ProviderConfig  = currentProviderSettings
+        # Locked evaluation tests are not included.
+    }
+
+    response <- AiService.Generate(request)
+    files    <- ParseGeneratedFiles(response)
+
+    IF regeneration:
+        ClearVerificationResult()
+        ClearRepairSnapshots()
+        ClearOptimizationState()
+        ClearFinalResultSummary()
+
+    pipeline.generatedFiles <- files
+    pipeline.generationMetadata <- {
+        Provider = response.provider,
+        Model    = response.model,
+        Timing   = response.processingTime
+    }
+
+    DisplayFileTreeAndSource(files)
+\end{lstlisting}
+
+\noindent\textbf{Description:}
+
+Code synthesis uses the task statement and confirmed interface contract. Locked evaluation tests are not included in the generation request. The resulting files are displayed through the file-tree and source views, with provider, model, timing, copy, and download information where available.
+
+Regeneration creates a new code baseline and therefore invalidates verification, repair, optimization, and final-result artefacts derived from the previous baseline. Retaining those artefacts would allow the interface to present stale evidence as though it applied to the new code.
+
+The code-output view provides navigation to verification, but it does not itself claim that the generated candidate is correct.
+
+\noindent\textbf{Test Cases: Code Generation}
+
+\TestCase
+{E4-US1-TC18}
+{E4-US1}
+{Generation Uses the Confirmed Specification}
+{Confirm that synthesis receives the prompt and confirmed contract without receiving locked evaluation tests.}
+{Confirm an interface, lock the prepared suite, initiate code generation, and inspect the generation request.}
+{The request contains the intended task and interface information, while the locked evaluation suite is absent from the generation context.}
+
+\TestCase
+{E4-US4-TC21}
+{E4-US4}
+{Regeneration Invalidates Stale Results}
+{Confirm that downstream evidence from an earlier code baseline is not retained after regeneration.}
+{Complete verification or repair, return to the code-output step, and regenerate the implementation.}
+{The new generated files become the active baseline, and previous verification, repair, optimization, and result artefacts are cleared or explicitly marked as belonging to an earlier snapshot.}
+
+\subsection{Snippet 5 -- Multi-Technique Verification (E5-US1/E5-US2)}
+
+\begin{lstlisting}[style=implementation]
+FUNCTION VerifyCandidate(candidate, lockedSuite):
+    techniques <- [
+        ASTSyntax,
+        Imports,
+        Pytest,
+        RuntimeTrace,
+        Mypy,
+        Radon,
+        Semgrep,
+        PytestResourceGate,
+        Hypothesis,
+        OverfittingRules,
+        SpecGapProbes,
+        MetamorphicProperties
+    ]
+
+    results <- EmptyTechniqueCollection()
+
+    FOR EACH technique IN techniques:
+        outcome <- ExecuteTechnique(
+            technique,
+            candidate,
+            lockedSuite
+        )
+        results.Add(RecordStatusDiagnosticsAndMetrics(outcome))
+
+    mandatoryIds <- {1, 2, 3, 4, 8, 9, 10}
+
+    overallVerdict <- ClassifyOverallVerdict(
+        results,
+        mandatoryIds
+        # Skipped, unavailable, and erroneous checks
+        # are never converted into passed checks.
+    )
+
+    RETURN {
+        Verdict          = overallVerdict,
+        Techniques       = results,
+        VerificationScore = SummarizeVerification(results),
+        UnitTestMetrics  = SummarizeUnitTests(results)
+    }
+\end{lstlisting}
+
+\noindent\textbf{Description:}
+
+Verification is implemented as a sequence of independent techniques rather than a single unit-test decision. The supplied backend configuration identifies techniques 1, 2, 3, 4, 8, 9, and 10 as mandatory gates. Additional prompt-example and Hypothesis evidence can be displayed independently where applicable.
+
+Each technique can produce different diagnostic and metric data. Consequently, the overall Verification Score and unit-test Passing Rate are calculated and presented as distinct quantities. Verification Score is a pipeline-defined summary; it is not a probability that the program is correct. Passing Rate describes the relevant unit-test outcomes and must not be confused with the number of verification techniques that passed.
+
+A \texttt{VERIFIED} result is reported only under the configured verdict rules. A failed mandatory check prevents that outcome, while an unavailable or erroneous tool must remain visible as such rather than being silently counted as a pass.
+
+\noindent\textbf{Test Cases: Verification}
+
+\TestCase
+{E5-US1-TC23}
+{E5-US1}
+{Verification Tool Failure Is Not a Pass}
+{Confirm that unavailable or erroneous verification tools cannot silently produce a successful mandatory-gate result.}
+{Run verification with a required tool unavailable or forced to return an execution error.}
+{The affected technique records its unavailable, skipped, or error state as applicable, diagnostic information is retained, and the candidate is not reported as VERIFIED merely because the tool did not return a conventional test failure.}
+
+\TestCase
+{E5-US2-TC24}
+{E5-US2}
+{Verification Score and Passing Rate Remain Distinct}
+{Confirm that the interface does not conflate technique-level evidence with unit-test outcomes.}
+{Use a verification result in which technique outcomes and unit-test totals produce different summary values.}
+{Verification Score and Passing Rate are displayed as separate measures with their respective values and meanings; neither measure is presented as a probability of correctness.}
+
+\TestCase
+{E5-US3-TC25}
+{E5-US3}
+{Verification Diagnostics Remain Inspectable}
+{Confirm that verification retains technique-level outcomes and diagnostic information for subsequent review and repair.}
+{Execute verification on a candidate that produces both successful and unsuccessful technique outcomes, then inspect the verification view.}
+{The interface retains the applicable technique statuses, logs, failure locations or messages, and available root-cause information; an unsuccessful or unavailable technique is not hidden behind the aggregate verdict.}
+
+\subsection{Snippet 6 -- Taxonomy-Guided Bounded Repair (E6-US1/E6-US2/E6-US3/E6-US4)}
+
+\begin{lstlisting}[style=implementation]
+FUNCTION RunRepairIteration(iterationNumber):
+    Require iterationNumber IN {1, 2}
+    Require Count(pipeline.repairSnapshots) < 2
+
+    baseline <- ActiveCodeSnapshot()
+    baselineVerification <- VerificationFor(baseline)
+
+    lockedSuite <- LockedTestStore.Load(
+        pipeline.lockedSuite.Identifier
+    )
+
+    feedback <- SelectActionableFeedback(baselineVerification)
+
+    bug <- TaxonomyMapper.Map(
+        feedback,
+        TaxonomyContract = "shared/taxonomy.v1.json"
+    )
+
+    repairPrompt <- RepairPromptBuilder.Build(
+        Task          = pipeline.prompt,
+        Interface     = pipeline.confirmedInterface,
+        SourceFiles   = baseline.Files,
+        Diagnostics   = feedback,
+        PrimaryBug    = bug.Primary,
+        SecondaryBug  = bug.Secondary,
+        Iteration     = iterationNumber
+    )
+
+    response <- AiService.Repair(
+        repairPrompt,
+        currentProviderSettings
+    )
+
+    candidateFiles <- ParseGeneratedFiles(response)
+
+    IF ModifiesProtectedTestFiles(candidateFiles):
+        RETURN ProtectedTestModificationError
+
+    # Every repair candidate is checked again as a complete candidate.
+    candidateVerification <- VerifyCandidate(
+        candidateFiles,
+        lockedSuite
+    )
+
+    snapshot <- CreateRepairSnapshot(
+        Iteration       = iterationNumber,
+        Baseline        = baseline,
+        CandidateFiles  = candidateFiles,
+        Diagnostics     = feedback,
+        BugClassification = bug,
+        Verification    = candidateVerification,
+        LockIdentifier  = pipeline.lockedSuite.Identifier
+    )
+
+    pipeline.repairSnapshots.Add(snapshot)
+    pipeline.activeSnapshot <- snapshot
+
+    RETURN snapshot
+
+
+FUNCTION ApplyRepairSnapshot(snapshot):
+    Require snapshot BelongsTo CurrentPipelineBaseline
+
+    pipeline.activeSnapshot <- DeepCopy(snapshot)
+    DisplaySnapshotCodeAndActualVerification(snapshot)
+    DisplayBugEvolution(pipeline.repairSnapshots)
+\end{lstlisting}
+
+\noindent\textbf{Description:}
+
+Repair converts verification feedback into a structured correction request rather than repeatedly issuing an unspecified instruction to ``fix the code.'' The \texttt{TaxonomyMapper} maps applicable failure evidence to the shared primary and secondary bug categories, while \texttt{RepairPromptBuilder} combines the active source, interface contract, diagnostics, taxonomy classification, and iteration context.
+
+The implementation permits at most two repair iterations. Repair 1 and Repair 2 are initiated through the repair interface; the system does not continue generating repairs automatically until every issue disappears. Each candidate is parsed, checked for protected-test modification, and subjected to the verification process again. A repair candidate can therefore remain failed after repair, and its actual verdict is retained rather than being replaced by an assumed improvement.
+
+Snapshots preserve the relationship between the baseline, generated repair, diagnostic feedback, bug classification, lock identifier, and resulting verification evidence. This supports code comparison and bug-evolution displays. Applying an earlier snapshot selects the code and evidence belonging to that snapshot; it does not manufacture a new verification outcome for code that has not been rechecked.
+
+The shared \texttt{taxonomy.v1.json} contract allows the backend, Python components, and experiment records to use consistent category identifiers. Taxonomy-guided feedback is an implementation mechanism, not evidence by itself that repair will succeed or that the approach outperforms existing repair methods.
+
+\noindent\textbf{Test Cases: Bounded Repair}
+
+\TestCase
+{E6-US1-TC28}
+{E6-US1}
+{First Repair Uses Structured Feedback and Re-Verification}
+{Confirm that the first repair iteration uses verification diagnostics and taxonomy information and produces a newly verified candidate snapshot.}
+{Start from a candidate with actionable verification failures, initiate Repair 1, and inspect the repair context, locked-suite identifier, generated candidate, and resulting snapshot.}
+{The repair context contains the applicable source and diagnostic feedback, the candidate is checked using the same protected suite, and exactly one Repair 1 snapshot records the candidate's actual taxonomy and verification outcome.}
+
+\TestCase
+{E6-US2-TC29}
+{E6-US2}
+{Second Repair Exhausts the Iteration Budget}
+{Confirm that the pipeline permits no more than two repair iterations for the active baseline.}
+{Complete Repair 1 and Repair 2, retain at least one unresolved failure, and attempt to initiate another repair iteration.}
+{Repair 2 is processed and re-verified normally, but no Repair 3 request or snapshot is created; the interface retains the existing snapshots and communicates that the repair budget has been exhausted.}
+
+\TestCase
+{E6-US3-TC30}
+{E6-US3}
+{Repair Snapshots Preserve Their Actual Evidence}
+{Confirm that snapshots retain the code, feedback, bug classification, and verification evidence associated with each iteration.}
+{Produce unsuccessful and, where obtainable, successful repair outcomes and compare the stored snapshots.}
+{Each snapshot contains only evidence produced for that iteration, preserves the association with its baseline and lock identifier, and does not inherit a successful verdict from another candidate.}
+
+\TestCase
+{E6-US4-TC31}
+{E6-US4}
+{Snapshot Selection and Bug Evolution}
+{Confirm that the user can inspect an available original or repair snapshot without changing unrelated results.}
+{Select among Original, Repair 1, and Repair 2 where those snapshots exist, and inspect the source comparison and bug-evolution display.}
+{The selected snapshot's code and actual verification evidence are displayed, the bug-evolution information follows the recorded classifications, and missing repair iterations are not fabricated.}
+
+\subsection{Snippet 7 -- Guarded Worker-Based Performance Optimization (E7-US1/E7-US2/E7-US3/E7-US4)}
+
+\begin{lstlisting}[style=implementation]
+FUNCTION StartOptimization():
+    Require ActiveCodeSnapshotExists()
+
+    baseline <- CaptureExactPreOptimizationSnapshot()
+
+    pipeline.optimization <- {
+        Status             = RUNNING,
+        Baseline           = baseline,
+        Progress           = EmptyProgress,
+        AcceptedCandidate  = None
+    }
+
+    worker <- CreateDisposableOptimizationWorker()
+    pipeline.optimization.Worker <- worker
+
+    worker.OnMessage <- HandleOptimizerMessage
+    worker.PostMessage({
+        SourceFiles = baseline.Files,
+        Settings    = CurrentOptimizationSettings
+    })
+
+
+WORKER OptimizeSource(message):
+    candidates <- SearchCandidatesUsing(
+        RuleBasedASTTransformations,
+        CostGuidedBeamSelection
+    )
+
+    FOR EACH candidate IN candidates:
+        differential <- RunWorkerDifferentialChecks(
+            Baseline = message.SourceFiles,
+            Candidate = candidate
+        )
+
+        timing <- MeasureCandidateWithAANoiseControl(
+            Baseline = message.SourceFiles,
+            Candidate = candidate
+        )
+
+        PostMessageToCoordinator({
+            Candidate          = candidate,
+            DifferentialResult = differential,
+            TimingResult       = timing,
+            Transformations    = AppliedTransformations(candidate)
+        })
+
+
+FUNCTION HandleOptimizerMessage(message):
+    UpdateProgressAndTransformationDisplay(message)
+
+    IF message.Type != CANDIDATE:
+        RETURN
+
+    IF NOT message.DifferentialResult.Passed:
+        RecordRejectedCandidate(message, "Differential check failed")
+        RETURN
+
+    IF NOT SpeedupGatePassed(message.TimingResult):
+        RecordRejectedCandidate(message, "Speedup gate not satisfied")
+        RETURN
+
+    # Backend verification is performed after the worker-side gates.
+    backendResult <- ReverifyWithLockedSuite(
+        message.Candidate,
+        pipeline.lockedSuite.Identifier
+    )
+
+    IF backendResult.Verdict == VERIFIED:
+        AdoptCandidateWithActualEvidence(
+            message.Candidate,
+            message.TimingResult,
+            backendResult
+        )
+    ELSE:
+        RecordRejectedCandidate(
+            message,
+            "Backend locked re-verification did not succeed"
+        )
+
+
+FUNCTION CancelOptimization():
+    pipeline.optimization.Worker.Terminate()
+    RestoreActiveBaseline(pipeline.optimization.Baseline)
+    pipeline.optimization.Status <- CANCELLED
+    RemainOnOptimizationStep()
+
+
+FUNCTION RevertOptimization():
+    RestoreExactSnapshot(
+        pipeline.optimization.PreOptimizationSnapshot
+    )
+    DiscardAdoptedOptimizationState()
+\end{lstlisting}
+
+\noindent\textbf{Description:}
+
+Optimization is performed in a disposable browser Web Worker using Pyodide. This prevents the transformation search and repeated Python executions from monopolizing the browser's main interface thread. The search combines rule-based AST transformations with cost-guided beam selection; it does not invoke an LLM to produce optimized code.
+
+A browser-observed speedup is not sufficient to classify a candidate as verified. Candidate handling is divided into two stages. First, worker-side differential and timing gates examine behavioural agreement and measured performance, including the configured A/A noise control. Second, a candidate that passes those gates is sent for backend re-verification with the applicable locked suite. Only after that backend operation can the backend verdict be reported as \texttt{VERIFIED}.
+
+The worker measurements remain environment-dependent performance observations. They do not prove that the candidate is globally optimal or that the same speedup will occur on another browser, machine, workload, or input distribution.
+
+Cancellation terminates the active worker, preserves or restores the pre-optimization baseline, and leaves the user on the optimization screen. Reversion restores the exact saved pre-optimization snapshot rather than merely selecting the most recently displayed candidate. The automatic optimizer path can also be skipped when the baseline does not satisfy its starting conditions, such as when the baseline has failed verification.
+
+\noindent\textbf{Test Cases: Guarded Optimization}
+
+\TestCase
+{E7-US1-TC32}
+{E7-US1}
+{Optimization Starts From a Preserved Baseline}
+{Confirm that starting optimization creates a worker and preserves the code and evidence needed for cancellation or reversion.}
+{Start optimization from an eligible generated or repaired baseline and inspect the optimization state.}
+{A pre-optimization snapshot is retained, a disposable worker receives the baseline source and settings, and the interface displays the actual running, progress, skipped, or error state without prematurely reporting an optimized result.}
+
+\TestCase
+{E7-US2-TC33}
+{E7-US2}
+{Optimization Progress and Transformations Are Traceable}
+{Confirm that worker messages are reflected in the optimization view without inventing unperformed transformations.}
+{Run the optimizer until progress or candidate messages are produced and inspect the displayed progress and transformation information.}
+{The view reflects the messages actually received, including applicable candidate and transformation details, and does not display a completed speedup or verified verdict before the corresponding gates finish.}
+
+\TestCase
+{E7-US3-TC34}
+{E7-US3}
+{Worker-Side Candidate Gates Reject Unsuitable Candidates}
+{Confirm that a candidate is not adopted as a verified optimization merely because the worker produced source code.}
+{Supply or induce a candidate that fails differential checking or does not satisfy the configured speedup gate.}
+{The candidate and reason for rejection are recorded as applicable, and it is not presented as an accepted verified optimization.}
+
+\TestCase
+{E7-US3-TC35}
+{E7-US3}
+{Backend Locked Re-Verification Precedes Verified Adoption}
+{Confirm that worker-side success does not bypass backend verification.}
+{Allow a candidate to pass the worker-side gates, then force backend locked re-verification to fail, return an error, or produce a non-VERIFIED verdict.}
+{The candidate is not assigned a successful backend VERIFIED result, the actual backend outcome remains visible, and the system does not claim a verified speedup solely from worker measurements.}
+
+\TestCase
+{E7-US4-TC36}
+{E7-US4}
+{Cancellation Preserves the Baseline and Optimization View}
+{Confirm that cancelling an active optimization does not leave a partially processed candidate as the new baseline.}
+{Start optimization, allow worker activity to begin, and select Cancel Run.}
+{The worker is terminated, the pre-optimization baseline remains active, the operation is represented as cancelled rather than successful, and the interface remains on the optimization screen.}
+
+\TestCase
+{E7-US4-TC37}
+{E7-US4}
+{Revert Restores the Exact Pre-Optimization Snapshot}
+{Confirm that reversion does not depend on whichever candidate happened to be displayed most recently.}
+{Complete or partially complete optimization, change the active optimization state, and then invoke Revert.}
+{The saved pre-optimization code and associated state are restored exactly, adopted optimization state is discarded as applicable, and no new performance or verification evidence is fabricated.}
+
+\subsection{Snippet 8 -- Results, Persistence, History, and Export (E8-US1/E8-US2/E8-US3/E8-US4)}
+
+\begin{lstlisting}[style=implementation]
+FUNCTION BuildFinalResults(pipeline):
+    views <- [OriginalSnapshotView(pipeline.original)]
+
+    IF RepairSnapshotExists(1):
+        views.Add(RepairSnapshotView(pipeline.repairSnapshots[1]))
+
+    IF RepairSnapshotExists(2):
+        views.Add(RepairSnapshotView(pipeline.repairSnapshots[2]))
+
+    FOR EACH view IN views:
+        DisplayOnlyProducedArtefacts(
+            Code              = view.Files,
+            Verdict           = view.ActualVerdict,
+            VerificationScore = view.ActualVerificationScore,
+            PassingRate       = view.ActualUnitTestPassingRate,
+            TestMetrics       = view.ActualTestMetrics,
+            Diagnostics       = view.ActualDiagnostics
+        )
+
+    RETURN views
+
+
+FUNCTION PersistActivePipeline(pipeline):
+    persistable <- ProjectPersistedStateWithoutSecrets(pipeline)
+
+    Debounce(500 milliseconds):
+        BrowserStorage.Set(
+            "veriflow_active_pipeline_v1",
+            Serialize(persistable)
+        )
+
+    IF OperationalPersistenceIsAvailable():
+        SaveGenerationAudit(
+            PipelineStage      = persistable.CurrentStage,
+            PipelineStateJson  = Serialize(persistable),
+            GeneratedFilesJson = Serialize(persistable.GeneratedFiles),
+            UserId             = AvailableUserAssociationOrNull(),
+            CreatedAt          = CurrentTime()
+        )
+
+
+FUNCTION ResumePipeline(record):
+    restored <- ValidateAndDeserialize(record)
+
+    RestoreOnlyStagesAndArtefactsPresentIn(restored)
+    RestoreCurrentNavigationStage(restored.CurrentStage)
+
+    IF ArtefactIsAbsentOrIncomplete(restored):
+        RetainItsPendingFailedOrUnavailableState()
+
+    DisplayRestoredPipeline()
+
+
+FUNCTION ExportResults(pipeline, format):
+    report <- BuildReportFromActualSnapshots(pipeline)
+    RemoveCredentialsAndProviderSecrets(report)
+
+    IF format == JSON_SNAPSHOT:
+        DownloadBlob(SerializePipelineSnapshot(report), "application/json")
+
+    ELSE IF format == MARKDOWN:
+        DownloadBlob(RenderMarkdown(report), "text/markdown")
+
+    ELSE IF format == PRINT_PDF:
+        OpenPrintableReport(report)
+        InvokeWindowPrint()
+\end{lstlisting}
+
+\noindent\textbf{Description:}
+
+The results view is assembled from artefacts that actually exist. Original code is always distinguished from Repair 1 and Repair 2, and later repair columns are omitted or marked unavailable when those iterations did not run. Verification scores, Passing Rate values, test totals, structured metrics, and verdicts are taken from their corresponding snapshots rather than copied from whichever run was most recently displayed.
+
+The final interface does not derive corpus-level Accuracy Rate or Repair Success Rate from a single interactive session. Such measures require an appropriately defined problem set and experiment procedure. Similarly, one generated candidate can support a clearly defined single-candidate evaluation, but it cannot be used to claim a general \texttt{pass@k} result without the required multi-candidate sampling method.
+
+Persistence combines a debounced browser draft with available operational audit records. The active browser draft uses \texttt{veriflow\_active\_pipeline\_v1}. Backend generation audits, verification-run records, and repair or optimization summaries serve their respective persistence roles; they are not presented as one fully normalized, ownership-enforced pipeline database. Experiment-run data remains in the separate SQLite store.
+
+Export is based on the current snapshot and report data. The optimization-stage interface supports JSON snapshot and browser Print/Save PDF behaviour, while the final results interface supports Markdown and PDF-oriented export. Browser printing uses the native print dialog rather than a dedicated PDF-generation library. Exporting a report does not rerun verification or change a failed candidate into a successful one.
+
+\noindent\textbf{Test Cases: Results, History, and Export}
+
+\TestCase
+{E8-US1-TC38}
+{E8-US1}
+{Final Results Reflect Only Produced Snapshots}
+{Confirm that the results view distinguishes the original and available repair candidates and retains their individual evidence.}
+{Open results after original-only verification and after one or two repair iterations, including a run in which a repair remains unsuccessful.}
+{Only the applicable Original, Repair 1, and Repair 2 views are shown, each with its own code and actual metrics or verdict, and no successful result or missing iteration is invented.}
+
+\TestCase
+{E8-US2-TC39}
+{E8-US2}
+{Final Export Preserves the Reported Outcome}
+{Confirm that Markdown and PDF-oriented final exports represent the same session evidence displayed in the results view.}
+{Export a session containing a mixture of passed, failed, skipped, or unavailable stages and inspect the generated Markdown or printable report.}
+{The export identifies the relevant code and result snapshots, preserves unsuccessful and incomplete states, excludes provider secrets, and does not introduce corpus-level accuracy, repair success, or optimality claims.}
+
+\TestCase
+{E8-US3-TC40}
+{E8-US3}
+{Optimization Snapshot and Print Export}
+{Confirm that the optimization-stage export contains the applicable baseline, candidate, transformation, timing, and verification evidence.}
+{Invoke JSON snapshot export and Print/Save PDF after an optimization run, including a cancelled or rejected-candidate run where applicable.}
+{The exported material reflects the actual optimization state and evidence, distinguishes worker measurements from backend verification, and does not report a verified speedup when the required gates did not succeed.}
+
+\TestCase
+{E8-US4-TC41}
+{E8-US4}
+{Saved Pipeline Can Be Resumed}
+{Confirm that a saved pipeline restores its produced artefacts and navigation stage.}
+{Save or reload a pipeline that contains a confirmed contract, locked suite, generated code, and available verification or repair artefacts, then resume it from history or the active draft.}
+{The available artefacts and recorded stage are restored with their corresponding identifiers and outcomes, allowing the user to continue from a consistent state.}
+
+\TestCase
+{E8-US4-TC42}
+{E8-US4}
+{Partial or Failed History Does Not Fabricate Completion}
+{Confirm that restoring an incomplete or failed session does not manufacture later-stage artefacts.}
+{Resume records ending at different pipeline stages, including one with a failed verification and one without optimization results.}
+{Only the recorded artefacts are restored, unfinished stages remain pending or unavailable, failed outcomes remain failed, and results or exports do not imply that unexecuted stages completed successfully.}
+
+\section{Implementation Challenges}
+
+The implementation required coordination across several execution environments and artefact boundaries. Some challenges were addressed through the mechanisms described above, while others remain limitations that must be considered before production deployment or empirical claims are made.
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Maintaining independence between test and code generation:} Allowing solution code to influence test generation, or exposing withheld evaluation tests during synthesis, would weaken the evidential value of later execution. Separate generation operations, contract-derived stubs, server-side locked-suite storage, and explicit generation contexts were used to reduce these risks. Benchmark selection likewise needs to keep withheld evaluation material outside the generation request.
+
+    \item \textbf{Detecting vacuous generated tests:} Syntactically valid tests are not necessarily meaningful tests. Executing them against a \texttt{NotImplementedError} stub provides an additional sanity and vacuity check. The implementation also has to distinguish behavioural evidence from infrastructure failures so that an unavailable runner is not interpreted as a successful test-validation result.
+
+    \item \textbf{Combining heterogeneous verification outcomes:} The verification techniques produce different forms of output, including test totals, diagnostics, metrics, skipped states, and execution errors. A common result structure and explicit mandatory-gate handling were necessary to prevent these outcomes from being collapsed into a misleading unit-test percentage. Verification Score and Passing Rate therefore remain separate summaries.
+
+    \item \textbf{Preventing unbounded or stale repair behaviour:} Repeated model calls can consume resources without converging, while old results can become misleading after source changes. The two-iteration budget, snapshot model, protected-test rejection, complete candidate re-verification, and downstream-state invalidation address these issues. They do not guarantee that either repair iteration will correct the program.
+
+    \item \textbf{Validating browser-side optimization:} Performance measurements in a browser are sensitive to workload, warm-up, runtime noise, and the host machine. Worker-side differential checks and A/A noise control provide additional evidence, but backend locked re-verification remains necessary before a backend \texttt{VERIFIED} outcome is reported. The design deliberately avoids treating a locally measured speedup as proof of optimality.
+
+    \item \textbf{Maintaining interface responsiveness and cancellation:} AST search and repeated Python execution can block an interactive interface if performed on the main browser thread. A disposable Web Worker separates this work from the interface and provides a direct cancellation mechanism. Pyodide's worker boundary improves responsiveness and isolation for this workflow, but it is not described as a complete sandbox for arbitrary hostile code.
+
+    \item \textbf{Providing a repeatable verification environment:} Tool versions, filesystem access, networking, and resource consumption can affect generated-code execution. The configured Docker image, read-only working mount, disabled networking, and resource limits reduce environmental variation. The local \texttt{python -I} fallback supports development compatibility but does not provide equivalent isolation and must not be presented as a secure substitute for the container configuration.
+
+    \item \textbf{Integrating multiple model providers:} Providers differ in request formats, model availability, response structure, latency, and failure behaviour. Provider-specific adapters and shared pipeline data structures reduce duplication, but model availability and response validity remain run-dependent. Supporting six provider families does not imply deterministic model output or simultaneous use of every provider.
+
+    \item \textbf{Persisting variable pipeline artefacts:} Generated files, verification techniques, repair snapshots, and optimization results do not have identical structures. JSON payloads and versioned snapshot-like state provide flexibility, while the relational tables retain searchable audit summaries. Debounced persistence reduces unnecessary draft writes, but it also means that browser storage, operational audits, and experiment records must not be treated as a single transactionally consistent store.
+
+    \item \textbf{Authentication and authorization hardening:} This challenge remains only partially addressed. Local passwords currently use salted SHA-256 rather than an adaptive password-hashing scheme, frontend sign-in can rely on browser-stored records, the \texttt{\#app} route can bypass the normal authentication view, and backend endpoints do not uniformly enforce authentication and resource ownership. These issues require server-side remediation; interface route guards alone are insufficient.
+
+    \item \textbf{Preserving evaluation scope:} Interactive pipeline state demonstrates behaviour for particular runs, not benchmark-level effectiveness. Corpus-level accuracy, repair success, cost, and comparative performance require the separate experiment runner and a documented evaluation protocol. In particular, the provenance and filtering procedure for the configured 600-problem APPS+ collection must be recorded rather than assuming that it is a standard EvalPlus artefact.
+\end{itemize}
+
+The test tables in this chapter define development-oriented acceptance conditions. They do not assert that every case has already been executed or passed. Executed-test evidence, benchmark measurements, ablation results, and remaining failures should be reported separately using the corresponding logs and experimental records.
+
+\setcounter{chapter}{5}
