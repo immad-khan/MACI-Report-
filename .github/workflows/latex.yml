@@ -25,7 +25,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: project-report
-          path: main.pdf
+          path: |
+            main.pdf
+            main.log
+            main.blg
+            main.fdb_latexmk
+            main.fls
           if-no-files-found: warn
       - name: Check unresolved references and citations
         if: success()
