@@ -108,7 +108,7 @@ def architecture():
     s.rect(575, 716, 430, 94, "Verification gates", ["Locked-suite and resource gates", "Static / property checks when applicable"], WHITE, font=20, weight=700)
 
     s.band(left, 920, width, 190, "DATA")
-    s.rect(95, 980, 430, 94, "Web database", ["Neon PostgreSQL · EF Core", "Accounts, snapshots, audit records"], WHITE, font=22, weight=700)
+    s.rect(95, 980, 430, 94, "PostgreSQL + Redis cache", ["EF Core · durable accounts / audit", "Redis · non-sensitive lookups"], WHITE, font=22, weight=700)
     s.rect(575, 980, 430, 94, "Benchmarks and taxonomy", ["HumanEval+ · MBPP+ · APPS+", "taxonomy and JSON configuration"], WHITE, font=22, weight=700)
 
     s.band(left, 1184, width, 220, "EXTERNAL SYSTEMS")

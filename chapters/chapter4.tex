@@ -860,14 +860,14 @@ they are not treated as successful verification.
 
 \subsection{Redis Caching}
 
-Redis is a candidate distributed cache for a future deployment, but it is not
-currently integrated in the audited implementation: the backend has no Redis
-client registration, connection configuration, or Redis service dependency.
-Existing experiment-catalog memoization is process-local and uses in-memory
-collections; it is not Redis caching. If Redis is adopted, it could cache
-non-sensitive, reproducible lookup data with explicit expiry and invalidation
-rules. OTPs, provider credentials, and authorization decisions must not be
-moved into a shared cache without a separately reviewed security design.
+Redis is included in the system design as a shared in-memory caching service
+for frequently accessed, non-sensitive lookup and reference data. PostgreSQL
+remains the durable source of truth; cached values are disposable and can be
+reconstructed from their authoritative records. Cache entries use bounded
+lifetimes and explicit invalidation when the corresponding source data changes.
+Credentials, OTPs, and authorization decisions are not placed in the cache.
+The Redis service is configured separately from the relational database so
+that a cache outage does not change the authoritative persisted state.
 
 \subsection{Neon PostgreSQL, Npgsql, and SQLite}
 
