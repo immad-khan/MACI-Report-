@@ -633,10 +633,8 @@ the project.
     \small
     \caption{Representative benchmarks and their evaluation roles}
     \label{tab:benchmark_summary}
-    \begin{tabularx}{\textwidth}{|
-        >{\raggedright\arraybackslash}p{0.22\textwidth}
-        >{\raggedright\arraybackslash}|p{0.18\textwidth}
-        >{\raggedright\arraybackslash}|X|}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|X|}
         \hline
         \textbf{Benchmark} & \textbf{Principal role} &
         \textbf{Interpretation and limitation} \\ \hline
@@ -689,11 +687,8 @@ not a universal ranking based on scores obtained under incompatible conditions.
     \scriptsize
     \caption{Critical comparison of representative approaches}
     \label{tab:study_comparison}
-    \begin{tabularx}{\textwidth}{|
-        >{\raggedright\arraybackslash}p{0.16\textwidth}
-        >{\raggedright\arraybackslash}|p{0.25\textwidth}
-        >{\raggedright\arraybackslash}|p{0.24\textwidth}
-        >{\raggedright\arraybackslash}|X|}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.14\textwidth}|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
         \hline
         \textbf{Approach} & \textbf{Main contribution} &
         \textbf{Feedback and iteration} &
@@ -915,21 +910,5 @@ These objectives emphasize measurable outcomes and permit negative as well as
 positive findings. In particular, the project does not assume that static
 analysis, taxonomy-oriented prompting, additional repair iterations, or
 optimization will necessarily improve every benchmark or bug category.
-
-\section{Chapter Summary}
-
-This chapter presented the background and review methodology underpinning the
-proposed framework. The completed database search produced 3,989 gross
-retrievals, of which 3,009 records were screened at title/abstract level;
-1,578 records advanced to full-text eligibility assessment. The research
-synthesis distinguished bug characterization, verification, candidate selection,
-iterative repair, optimization, and security, with particular attention to
-oracle assumptions and iteration budgets.
-
-The literature supports structured verification and feedback but also shows
-that self-repair is not universally effective. Accordingly, the proposed
-project focuses on a bounded and auditable pipeline whose components are
-evaluated through baselines, ablation experiments, correctness revalidation,
-and cost measurement rather than unsupported claims of guaranteed improvement.
 
 \setcounter{chapter}{2}
