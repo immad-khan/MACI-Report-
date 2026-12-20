@@ -211,9 +211,9 @@ or controller.
 Authentication and session handling span local email/password accounts,
 Google Identity Services, GitHub OAuth, and six-digit email or SMS one-time
 passwords. Sessions are retained through 	exttt{vf.session} in browser storage.
-The local-password construction uses salted SHA-256 rather than an adaptive
-password-hashing function, and the application does not issue a JWT-based
-authorization session. These mechanisms are prototype functionality, not
+The local-password construction uses a prefixed SHA-256 digest without a
+per-password salt or adaptive password-hashing function, and the application
+does not issue a JWT-based authorization session. These mechanisms are prototype functionality, not
 production-ready security.
 
 Provider configuration and nullable user identifiers are available, but

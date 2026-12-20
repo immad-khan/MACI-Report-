@@ -27,7 +27,7 @@ This chapter describes the implementation of the MACI/VeriFlow system and explai
 
 The discussion concentrates on implementation logic that is critical to the system's contribution: independent test generation and locking, code synthesis, multi-technique verification, taxonomy-guided bounded repair, guarded optimization, and snapshot-based history and export. Routine styling, repetitive data-transfer objects, import statements, and presentational markup are omitted.
 
-The listings in this chapter are condensed control-flow representations of the audited implementation. They are intended to explain the relevant processing logic without presenting them as line-for-line repository extracts. In addition, the test tables restate development-oriented acceptance specifications; an expected result is not treated as evidence that the test has been executed or passed.
+The 24 focused implementation listings are organized as three excerpts for each epic, with one additional listing for environment setup. They are condensed control-flow representations of the audited implementation, intended to explain relevant processing logic without presenting them as line-for-line repository extracts. In addition, the test tables restate development-oriented acceptance specifications; an expected result is not treated as evidence that the test has been executed or passed.
 
 Throughout this chapter, a \texttt{VERIFIED} result means that the configured mandatory verification checks passed for a particular candidate. It does not constitute a formal proof of correctness, security, or optimality.
 
@@ -152,7 +152,7 @@ Supporting six provider families does not mean that all providers are called dur
 
 The repository is organized so that frontend development, backend services, Python verification, browser optimization, and experiment execution remain separable. The following commands summarize the principal setup operations; they should be run from the appropriate repository directories and adjusted if local project filenames differ.
 
-\begin{lstlisting}[style=implementation,language=bash]
+\begin{lstlisting}[style=implementation,caption={Development environment setup commands},label={lst:environment-setup}]
 # Frontend dependencies and development server
 npm install
 npm run dev
@@ -177,10 +177,10 @@ This section discusses one critical implementation area for each epic. The compl
 
 \subsection{Snippet 1 -- Local Registration and Session Handling (E1-US1/E1-US4)}
 
-\begin{lstlisting}[style=implementation]
+\begin{lstlisting}[style=implementation,caption={Local account validation and duplicate checking},label={lst:code-e1-validation}]
 FUNCTION RegisterLocalAccount(request):
-    name   <- Trim(request.name)
-    email  <- Lower(Trim(request.email))
+    name  <- Trim(request.name)
+    email <- Lower(Trim(request.email))
 
     Require ValidName(name)
     Require ValidEmail(email)
@@ -189,20 +189,25 @@ FUNCTION RegisterLocalAccount(request):
     IF AccountExists(email):
         RETURN DuplicateAccountError
 
-    salt         <- CreateRandomSalt()
-    passwordHash <- SaltedSHA256(salt, "vf::" + request.password)
+    RETURN CreateLocalAccount(name, email, request.password)
+\end{lstlisting}
+
+\begin{lstlisting}[style=implementation,caption={Password digest and local account persistence},label={lst:code-e1-persist}]
+FUNCTION CreateLocalAccount(name, email, password):
+    passwordHash <- SHA256("vf::" + password)
 
     user <- CreateUser(
-        Name         = name,
-        Email        = email,
+        Name = name,
+        Email = email,
         PasswordHash = passwordHash,
-        Provider     = "local"
+        Provider = "local"
     )
 
     PersistUser(user)
     RETURN PublicUser(user)
+\end{lstlisting}
 
-
+\begin{lstlisting}[style=implementation,caption={Remembered and temporary browser sessions},label={lst:code-e1-session}]
 FUNCTION CreateBrowserSession(user, remember):
     session <- CreateSessionRecord(user)
 
@@ -216,7 +221,7 @@ FUNCTION CreateBrowserSession(user, remember):
 
 \noindentDescription:
 
-The registration logic normalizes the supplied email address, validates required fields, checks for an existing account, and creates a user record without storing the password as plaintext. The current local-password implementation uses salted SHA-256 with the \texttt{vf::} password prefix. It does not use bcrypt, and no JWT is issued by this flow.
+The registration logic normalizes the supplied email address, validates required fields, checks for an existing account, and creates a user record without storing the password as plaintext. The current local-password implementation uses SHA-256 over the \texttt{vf::} prefix and password; it does not add a per-password salt. It does not use bcrypt, and no JWT is issued by this flow.
 
 Browser sessions use the \texttt{vf.session} key, with local or session storage selected according to the remembered-session behaviour. Google and GitHub authentication are implemented separately through their OAuth modules. Email and SMS verification use six-digit OTPs with a five-minute lifetime, a 30-second resend cooldown, and a five-attempt lockout.
 
@@ -242,21 +247,26 @@ The implementation also has an important integration limitation: frontend \textt
 
 \subsection{Snippet 2 -- Interface-Contract Confirmation (E2-US2/E2-US3/E2-US4)}
 
-\begin{lstlisting}[style=implementation]
-FUNCTION PrepareContract(task):
+\begin{lstlisting}[style=implementation,caption={Benchmark and custom task context preparation},label={lst:code-e2-context}]
+FUNCTION PrepareTaskContext(task):
     IF task.source == BENCHMARK:
         statement <- LoadVisibleProblemStatement(task)
-        metadata  <- LoadPublicInterfaceMetadata(task)
+        metadata <- LoadPublicInterfaceMetadata(task)
         KeepHiddenEvaluationTestsOutsideGenerationContext()
     ELSE:
         statement <- task.customPrompt
-        metadata  <- EmptyMetadata
+        metadata <- EmptyMetadata
 
+    RETURN {Statement = statement, Metadata = metadata}
+\end{lstlisting}
+
+\begin{lstlisting}[style=implementation,caption={Function and standard-I/O contract validation},label={lst:code-e2-contract}]
+FUNCTION ExtractOrEditContract(statement, metadata):
     IF UsesFunctionContract(statement, metadata):
         contract <- ExtractOrEdit(
-            NAME      = functionName,
+            NAME = functionName,
             SIGNATURE = pythonSignature,
-            DOC       = behaviouralDescription
+            DOC = behaviouralDescription
         )
         Require NonEmpty(contract.NAME)
         Require ValidPythonSignature(contract.SIGNATURE)
@@ -266,8 +276,9 @@ FUNCTION PrepareContract(task):
         Require ValidInputAndOutputDescription(contract)
 
     RETURN contract
+\end{lstlisting}
 
-
+\begin{lstlisting}[style=implementation,caption={Contract confirmation and downstream invalidation},label={lst:code-e2-confirm}]
 FUNCTION ConfirmContract(contract):
     IF NOT IsValid(contract):
         DisplayValidationErrors()
@@ -307,35 +318,40 @@ For benchmark tasks, visible problem information and public interface metadata a
 
 \subsection{Snippet 3 -- Independent Test Generation and SHA-256 Locking (E3-US1/E3-US2/E3-US3)}
 
-\begin{lstlisting}[style=implementation]
-FUNCTION GenerateAndLockTests(prompt, contract):
-    # Solution code is not supplied to this generation operation.
+\begin{lstlisting}[style=implementation,caption={Independent test generation},label={lst:code-e3-generate}]
+FUNCTION GenerateIndependentTestDraft(prompt, contract):
+    # Solution code is deliberately absent from this request.
     draft <- TestGenerationService.Generate(prompt, contract)
-    suite <- ParseGeneratedTestSuite(draft)
+    RETURN ParseGeneratedTestSuite(draft)
+\end{lstlisting}
 
-    stub      <- CreateStubFromContract(contract)
-    stubRun   <- ExecutePytestAgainstStubInDocker(suite, stub)
+\begin{lstlisting}[style=implementation,caption={Stub execution and vacuity evidence},label={lst:code-e3-stub}]
+FUNCTION ValidateTestDraftAgainstStub(suite, contract):
+    stub <- CreateStubFromContract(contract)
+    result <- ExecutePytestAgainstStubInDocker(suite, stub)
 
-    IF InfrastructureFailed(stubRun):
+    IF InfrastructureFailed(result):
         RETURN VerificationToolError
 
-    vacuityEvidence <- AnalyzeStubOutcome(stubRun)
-    AttachSanityAndVacuityEvidence(suite, vacuityEvidence)
+    evidence <- AnalyzeStubOutcome(result)
+    AttachSanityAndVacuityEvidence(suite, evidence)
+    RETURN {Suite = suite, Evidence = evidence}
+\end{lstlisting}
 
+\begin{lstlisting}[style=implementation,caption={Normalization and SHA-256 test locking},label={lst:code-e3-lock}]
+FUNCTION LockValidatedSuite(suite):
     normalized <- NormalizeTestSuite(suite)
-    digest     <- SHA256(normalized)
+    digest <- SHA256(normalized)
 
     LockedTestStore.Save(
         LockIdentifier = digest,
         NormalizedSuite = normalized
     )
-
     pipeline.lockedSuite <- {
         Identifier = digest,
-        TestCount  = CountTests(normalized),
-        Locked     = true
+        TestCount = CountTests(normalized),
+        Locked = true
     }
-
     RETURN pipeline.lockedSuite
 \end{lstlisting}
 
@@ -369,32 +385,35 @@ This mechanism improves test integrity, but hashing and storage alone do not pro
 
 \subsection{Snippet 4 -- Code Synthesis and Downstream-State Invalidation (E4-US1/E4-US4)}
 
-\begin{lstlisting}[style=implementation]
-FUNCTION GenerateCode(regeneration = false):
-    request <- {
-        Prompt          = pipeline.prompt,
-        Interface       = pipeline.confirmedInterface,
-        ProviderConfig  = currentProviderSettings
+\begin{lstlisting}[style=implementation,caption={Generation request without locked evaluation tests},label={lst:code-e4-request}]
+FUNCTION BuildGenerationRequest(pipeline, providerSettings):
+    RETURN {
+        Prompt = pipeline.prompt,
+        Interface = pipeline.confirmedInterface,
+        ProviderConfig = providerSettings
         # Locked evaluation tests are not included.
     }
+\end{lstlisting}
 
-    response <- AiService.Generate(request)
-    files    <- ParseGeneratedFiles(response)
+\begin{lstlisting}[style=implementation,caption={Downstream-state invalidation after regeneration},label={lst:code-e4-invalidate}]
+FUNCTION InvalidateAfterRegeneration():
+    ClearVerificationResult()
+    ClearRepairSnapshots()
+    ClearOptimizationState()
+    ClearFinalResultSummary()
+\end{lstlisting}
 
-    IF regeneration:
-        ClearVerificationResult()
-        ClearRepairSnapshots()
-        ClearOptimizationState()
-        ClearFinalResultSummary()
-
+\begin{lstlisting}[style=implementation,caption={Candidate parsing, metadata, and display},label={lst:code-e4-output}]
+FUNCTION StoreAndDisplayGeneratedCandidate(response):
+    files <- ParseGeneratedFiles(response)
     pipeline.generatedFiles <- files
     pipeline.generationMetadata <- {
         Provider = response.provider,
-        Model    = response.model,
-        Timing   = response.processingTime
+        Model = response.model,
+        Timing = response.processingTime
     }
-
     DisplayFileTreeAndSource(files)
+    RETURN files
 \end{lstlisting}
 
 \noindentDescription:
@@ -425,48 +444,40 @@ The code-output view provides navigation to verification, but it does not itself
 
 \subsection{Snippet 5 -- Multi-Technique Verification (E5-US1/E5-US2)}
 
-\begin{lstlisting}[style=implementation]
-FUNCTION VerifyCandidate(candidate, lockedSuite):
-    techniques <- [
-        ASTSyntax,
-        Imports,
-        Pytest,
-        RuntimeTrace,
-        Mypy,
-        Radon,
-        Semgrep,
-        PytestResourceGate,
-        Hypothesis,
-        OverfittingRules,
-        SpecGapProbes,
-        MetamorphicProperties
-    ]
-
+\begin{lstlisting}[style=implementation,caption={Execution of configured verification techniques},label={lst:code-e5-techniques}]
+FUNCTION ExecuteVerificationTechniques(candidate, lockedSuite):
+    techniques <- [ASTSyntax, Imports, Pytest, RuntimeTrace,
+        Mypy, Radon, Semgrep, PytestResourceGate, Hypothesis,
+        OverfittingRules, SpecGapProbes, MetamorphicProperties]
     results <- EmptyTechniqueCollection()
 
     FOR EACH technique IN techniques:
-        outcome <- ExecuteTechnique(
-            technique,
-            candidate,
-            lockedSuite
-        )
+        outcome <- ExecuteTechnique(technique, candidate, lockedSuite)
         results.Add(RecordStatusDiagnosticsAndMetrics(outcome))
 
-    mandatoryIds <- {1, 2, 3, 4, 8, 9, 10}
+    RETURN results
+\end{lstlisting}
 
-    overallVerdict <- ClassifyOverallVerdict(
+\begin{lstlisting}[style=implementation,caption={Mandatory-gate verdict classification},label={lst:code-e5-verdict}]
+FUNCTION DetermineVerificationVerdict(results):
+    mandatoryIds <- {1, 2, 3, 4, 8, 9, 10}
+    RETURN ClassifyOverallVerdict(
         results,
         mandatoryIds
-        # Skipped, unavailable, and erroneous checks
-        # are never converted into passed checks.
+        # Skipped, unavailable, and erroneous checks are not passes.
     )
+\end{lstlisting}
 
+\begin{lstlisting}[style=implementation,caption={Separate verification and unit-test summaries},label={lst:code-e5-summary}]
+FUNCTION BuildVerificationReport(results):
+    verdict <- DetermineVerificationVerdict(results)
     RETURN {
-        Verdict          = overallVerdict,
-        Techniques       = results,
+        Verdict = verdict,
+        Techniques = results,
         VerificationScore = SummarizeVerification(results),
-        UnitTestMetrics  = SummarizeUnitTests(results)
+        UnitTestMetrics = SummarizeUnitTests(results)
     }
+    # The score and unit-test passing rate remain distinct measures.
 \end{lstlisting}
 
 \noindentDescription:
@@ -505,70 +516,61 @@ A \texttt{VERIFIED} result is reported only under the configured verdict rules. 
 
 \subsection{Snippet 6 -- Taxonomy-Guided Bounded Repair (E6-US1/E6-US2/E6-US3/E6-US4)}
 
-\begin{lstlisting}[style=implementation]
-FUNCTION RunRepairIteration(iterationNumber):
+\begin{lstlisting}[style=implementation,caption={Repair iteration bounds and context loading},label={lst:code-e6-context}]
+FUNCTION PrepareRepairContext(iterationNumber):
     Require iterationNumber IN {1, 2}
     Require Count(pipeline.repairSnapshots) < 2
 
     baseline <- ActiveCodeSnapshot()
     baselineVerification <- VerificationFor(baseline)
-
     lockedSuite <- LockedTestStore.Load(
         pipeline.lockedSuite.Identifier
     )
-
     feedback <- SelectActionableFeedback(baselineVerification)
+    RETURN {Baseline = baseline, Suite = lockedSuite, Feedback = feedback}
+\end{lstlisting}
 
+\begin{lstlisting}[style=implementation,caption={Taxonomy-guided prompt and protected-test checks},label={lst:code-e6-candidate}]
+FUNCTION BuildTaxonomyRepairCandidate(context, iterationNumber):
     bug <- TaxonomyMapper.Map(
-        feedback,
+        context.Feedback,
         TaxonomyContract = "shared/taxonomy.v1.json"
     )
-
-    repairPrompt <- RepairPromptBuilder.Build(
-        Task          = pipeline.prompt,
-        Interface     = pipeline.confirmedInterface,
-        SourceFiles   = baseline.Files,
-        Diagnostics   = feedback,
-        PrimaryBug    = bug.Primary,
-        SecondaryBug  = bug.Secondary,
-        Iteration     = iterationNumber
+    prompt <- RepairPromptBuilder.Build(
+        Task = pipeline.prompt,
+        Interface = pipeline.confirmedInterface,
+        SourceFiles = context.Baseline.Files,
+        Diagnostics = context.Feedback,
+        PrimaryBug = bug.Primary,
+        SecondaryBug = bug.Secondary,
+        Iteration = iterationNumber
     )
-
-    response <- AiService.Repair(
-        repairPrompt,
-        currentProviderSettings
+    files <- ParseGeneratedFiles(
+        AiService.Repair(prompt, currentProviderSettings)
     )
-
-    candidateFiles <- ParseGeneratedFiles(response)
-
-    IF ModifiesProtectedTestFiles(candidateFiles):
+    IF ModifiesProtectedTestFiles(files):
         RETURN ProtectedTestModificationError
+    RETURN {Files = files, Bug = bug}
+\end{lstlisting}
 
-    # Every repair candidate is checked again as a complete candidate.
-    candidateVerification <- VerifyCandidate(
-        candidateFiles,
-        lockedSuite
-    )
-
+\begin{lstlisting}[style=implementation,caption={Complete re-verification and repair snapshot},label={lst:code-e6-record}]
+FUNCTION VerifyAndRecordRepair(context, candidate, iterationNumber):
+    result <- VerifyCandidate(candidate.Files, context.Suite)
     snapshot <- CreateRepairSnapshot(
-        Iteration       = iterationNumber,
-        Baseline        = baseline,
-        CandidateFiles  = candidateFiles,
-        Diagnostics     = feedback,
-        BugClassification = bug,
-        Verification    = candidateVerification,
-        LockIdentifier  = pipeline.lockedSuite.Identifier
+        Iteration = iterationNumber,
+        Baseline = context.Baseline,
+        CandidateFiles = candidate.Files,
+        Diagnostics = context.Feedback,
+        BugClassification = candidate.Bug,
+        Verification = result,
+        LockIdentifier = pipeline.lockedSuite.Identifier
     )
-
     pipeline.repairSnapshots.Add(snapshot)
     pipeline.activeSnapshot <- snapshot
-
     RETURN snapshot
-
 
 FUNCTION ApplyRepairSnapshot(snapshot):
     Require snapshot BelongsTo CurrentPipelineBaseline
-
     pipeline.activeSnapshot <- DeepCopy(snapshot)
     DisplaySnapshotCodeAndActualVerification(snapshot)
     DisplayBugEvolution(pipeline.repairSnapshots)
@@ -620,98 +622,68 @@ The shared \texttt{taxonomy.v1.json} contract allows the backend, Python compone
 
 \subsection{Snippet 7 -- Guarded Worker-Based Performance Optimization (E7-US1/E7-US2/E7-US3/E7-US4)}
 
-\begin{lstlisting}[style=implementation]
+\begin{lstlisting}[style=implementation,caption={Disposable worker initialization and input},label={lst:code-e7-start}]
 FUNCTION StartOptimization():
     Require ActiveCodeSnapshotExists()
-
     baseline <- CaptureExactPreOptimizationSnapshot()
-
     pipeline.optimization <- {
-        Status             = RUNNING,
-        Baseline           = baseline,
-        Progress           = EmptyProgress,
-        AcceptedCandidate  = None
+        Status = RUNNING,
+        Baseline = baseline,
+        Progress = EmptyProgress,
+        AcceptedCandidate = None
     }
-
     worker <- CreateDisposableOptimizationWorker()
     pipeline.optimization.Worker <- worker
-
     worker.OnMessage <- HandleOptimizerMessage
     worker.PostMessage({
         SourceFiles = baseline.Files,
-        Settings    = CurrentOptimizationSettings
+        Settings = CurrentOptimizationSettings
     })
+\end{lstlisting}
 
-
-WORKER OptimizeSource(message):
+\begin{lstlisting}[style=implementation,caption={Worker candidate search and measurements},label={lst:code-e7-worker}]
+WORKER EvaluateOptimizationCandidates(sourceFiles):
     candidates <- SearchCandidatesUsing(
         RuleBasedASTTransformations,
         CostGuidedBeamSelection
     )
-
     FOR EACH candidate IN candidates:
-        differential <- RunWorkerDifferentialChecks(
-            Baseline = message.SourceFiles,
-            Candidate = candidate
-        )
-
-        timing <- MeasureCandidateWithAANoiseControl(
-            Baseline = message.SourceFiles,
-            Candidate = candidate
-        )
-
+        differential <- RunWorkerDifferentialChecks(sourceFiles, candidate)
+        timing <- MeasureCandidateWithAANoiseControl(sourceFiles, candidate)
         PostMessageToCoordinator({
-            Candidate          = candidate,
+            Candidate = candidate,
             DifferentialResult = differential,
-            TimingResult       = timing,
-            Transformations    = AppliedTransformations(candidate)
+            TimingResult = timing,
+            Transformations = AppliedTransformations(candidate)
         })
+\end{lstlisting}
 
-
+\begin{lstlisting}[style=implementation,caption={Candidate gates, backend retest, and cancellation},label={lst:code-e7-gates}]
 FUNCTION HandleOptimizerMessage(message):
     UpdateProgressAndTransformationDisplay(message)
-
-    IF message.Type != CANDIDATE:
-        RETURN
-
+    IF message.Type != CANDIDATE: RETURN
     IF NOT message.DifferentialResult.Passed:
         RecordRejectedCandidate(message, "Differential check failed")
         RETURN
-
     IF NOT SpeedupGatePassed(message.TimingResult):
         RecordRejectedCandidate(message, "Speedup gate not satisfied")
         RETURN
 
-    # Backend verification is performed after the worker-side gates.
-    backendResult <- ReverifyWithLockedSuite(
-        message.Candidate,
-        pipeline.lockedSuite.Identifier
+    result <- ReverifyWithLockedSuite(
+        message.Candidate, pipeline.lockedSuite.Identifier
     )
-
-    IF backendResult.Verdict == VERIFIED:
-        AdoptCandidateWithActualEvidence(
-            message.Candidate,
-            message.TimingResult,
-            backendResult
-        )
+    IF result.Verdict == VERIFIED:
+        AdoptCandidateWithActualEvidence(message.Candidate, message.TimingResult, result)
     ELSE:
-        RecordRejectedCandidate(
-            message,
-            "Backend locked re-verification did not succeed"
-        )
-
+        RecordRejectedCandidate(message, "Backend retest did not pass")
 
 FUNCTION CancelOptimization():
     pipeline.optimization.Worker.Terminate()
     RestoreActiveBaseline(pipeline.optimization.Baseline)
     pipeline.optimization.Status <- CANCELLED
-    RemainOnOptimizationStep()
-
 
 FUNCTION RevertOptimization():
-    RestoreExactSnapshot(
-        pipeline.optimization.PreOptimizationSnapshot
-    )
+    RestoreExactSnapshot(pipeline.optimization.PreOptimizationSnapshot)
     DiscardAdoptedOptimizationState()
 \end{lstlisting}
 
@@ -777,70 +749,54 @@ Cancellation terminates the active worker, preserves or restores the pre-optimiz
 
 \subsection{Snippet 8 -- Results, Persistence, History, and Export (E8-US1/E8-US2/E8-US3/E8-US4)}
 
-\begin{lstlisting}[style=implementation]
+\begin{lstlisting}[style=implementation,caption={Results from produced snapshots only},label={lst:code-e8-results}]
 FUNCTION BuildFinalResults(pipeline):
     views <- [OriginalSnapshotView(pipeline.original)]
-
-    IF RepairSnapshotExists(1):
-        views.Add(RepairSnapshotView(pipeline.repairSnapshots[1]))
-
-    IF RepairSnapshotExists(2):
-        views.Add(RepairSnapshotView(pipeline.repairSnapshots[2]))
-
+    FOR iteration IN {1, 2}:
+        IF RepairSnapshotExists(iteration):
+            views.Add(RepairSnapshotView(pipeline.repairSnapshots[iteration]))
     FOR EACH view IN views:
         DisplayOnlyProducedArtefacts(
-            Code              = view.Files,
-            Verdict           = view.ActualVerdict,
+            Code = view.Files,
+            Verdict = view.ActualVerdict,
             VerificationScore = view.ActualVerificationScore,
-            PassingRate       = view.ActualUnitTestPassingRate,
-            TestMetrics       = view.ActualTestMetrics,
-            Diagnostics       = view.ActualDiagnostics
+            PassingRate = view.ActualUnitTestPassingRate,
+            Diagnostics = view.ActualDiagnostics
         )
-
     RETURN views
+\end{lstlisting}
 
-
+\begin{lstlisting}[style=implementation,caption={Secret-safe debounced pipeline persistence},label={lst:code-e8-persist}]
 FUNCTION PersistActivePipeline(pipeline):
-    persistable <- ProjectPersistedStateWithoutSecrets(pipeline)
-
+    state <- ProjectPersistedStateWithoutSecrets(pipeline)
     Debounce(500 milliseconds):
         BrowserStorage.Set(
-            "veriflow_active_pipeline_v1",
-            Serialize(persistable)
+            "veriflow_active_pipeline_v1", Serialize(state)
         )
-
     IF OperationalPersistenceIsAvailable():
         SaveGenerationAudit(
-            PipelineStage      = persistable.CurrentStage,
-            PipelineStateJson  = Serialize(persistable),
-            GeneratedFilesJson = Serialize(persistable.GeneratedFiles),
-            UserId             = AvailableUserAssociationOrNull(),
-            CreatedAt          = CurrentTime()
+            PipelineStage = state.CurrentStage,
+            PipelineStateJson = Serialize(state),
+            GeneratedFilesJson = Serialize(state.GeneratedFiles),
+            UserId = AvailableUserAssociationOrNull(),
+            CreatedAt = CurrentTime()
         )
+\end{lstlisting}
 
-
-FUNCTION ResumePipeline(record):
+\begin{lstlisting}[style=implementation,caption={State restoration and report export},label={lst:code-e8-export}]
+FUNCTION ResumePipeline(record, format):
     restored <- ValidateAndDeserialize(record)
-
     RestoreOnlyStagesAndArtefactsPresentIn(restored)
     RestoreCurrentNavigationStage(restored.CurrentStage)
-
     IF ArtefactIsAbsentOrIncomplete(restored):
         RetainItsPendingFailedOrUnavailableState()
 
-    DisplayRestoredPipeline()
-
-
-FUNCTION ExportResults(pipeline, format):
-    report <- BuildReportFromActualSnapshots(pipeline)
+    report <- BuildReportFromActualSnapshots(restored)
     RemoveCredentialsAndProviderSecrets(report)
-
     IF format == JSON_SNAPSHOT:
         DownloadBlob(SerializePipelineSnapshot(report), "application/json")
-
     ELSE IF format == MARKDOWN:
         DownloadBlob(RenderMarkdown(report), "text/markdown")
-
     ELSE IF format == PRINT_PDF:
         OpenPrintableReport(report)
         InvokeWindowPrint()
@@ -921,7 +877,7 @@ The implementation required coordination across several execution environments a
 
     \item Persisting variable pipeline artefacts: Generated files, verification techniques, repair snapshots, and optimization results do not have identical structures. JSON payloads and versioned snapshot-like state provide flexibility, while the relational tables retain searchable audit summaries. Debounced persistence reduces unnecessary draft writes, but it also means that browser storage, operational audits, and experiment records must not be treated as a single transactionally consistent store.
 
-    \item Authentication and authorization hardening: This challenge remains only partially addressed. Local passwords currently use salted SHA-256 rather than an adaptive password-hashing scheme, frontend sign-in can rely on browser-stored records, the \texttt{\#app} route can bypass the normal authentication view, and backend endpoints do not uniformly enforce authentication and resource ownership. These issues require server-side remediation; interface route guards alone are insufficient.
+    \item Authentication and authorization hardening: This challenge remains only partially addressed. Local passwords currently use a prefixed SHA-256 digest without an adaptive password-hashing scheme or per-password salt, frontend sign-in can rely on browser-stored records, the \texttt{\#app} route can bypass the normal authentication view, and backend endpoints do not uniformly enforce authentication and resource ownership. These issues require server-side remediation; interface route guards alone are insufficient.
 
     \item Preserving evaluation scope: Interactive pipeline state demonstrates behaviour for particular runs, not benchmark-level effectiveness. Corpus-level accuracy, repair success, cost, and comparative performance require the separate experiment runner and a documented evaluation protocol. In particular, the provenance and filtering procedure for the configured 600-problem APPS+ collection must be recorded rather than assuming that it is a standard EvalPlus artefact.
 \end{itemize}
