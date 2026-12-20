@@ -52,87 +52,60 @@ is correct. Instead, generated code is treated as a candidate that must pass
 through explicit contract, test-integrity, verification, and revalidation
 stages before its results are presented or an optimized variant is adopted.
 
-\subsection{Determine the Application Type}
+MACI/VeriFlow is a web-based developer and research workbench that can be
+accessed through a modern browser without a platform-specific desktop
+installation. The React single-page application provides the landing and
+authentication portal, the eight-stage workbench, history, profile, provider
+settings, and report-export interfaces. Its principal workflow proceeds from
+prompt and interface confirmation through test locking, code generation,
+verification, repair, optimization, and results.
 
-MACI/VeriFlow is designed as a web-based developer and research workbench. It
-can be accessed through a modern browser without requiring a platform-specific
-desktop installation. The system comprises three operational parts:
+The ASP.NET Core backend exposes endpoints for authentication, benchmark
+loading, interface extraction, test generation and locking, code synthesis,
+verification, repair, pipeline snapshots, and health monitoring. Controllers
+coordinate request validation and responses, while backend services implement
+the corresponding generation, verification, and repair operations.
 
-\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
-    \item Interactive web application:
-    The React single-page application provides the landing and authentication
-    portal, the eight-step workbench, history, profile, provider settings, and
-    report-export interfaces. The principal workflow is:
-    \begin{center}
-    Prompt $\rightarrow$ Interface $\rightarrow$ Tests (Lock)
-    $\rightarrow$ Code $\rightarrow$ Verify $\rightarrow$ Repair
-    $\rightarrow$ Optimize $\rightarrow$ Results.
-    \end{center}
+The separate 	exttt{Maci.ExperimentRunner} console application and the
+	exttt{tivr} Python package support batch experiments, taxonomy-conformance
+checks, and cross-runtime research evaluation. The configured research
+collection contains 1,163 tasks: 164 HumanEval+, 399 MBPP+, and 600 selected
+APPS+ tasks. These tools are auxiliary research components, not additional
+user-facing agents.
 
-    \item RESTful backend API:
-    The ASP.NET Core backend exposes endpoints for authentication, benchmark
-    loading, interface extraction, test generation and locking, code synthesis,
-    verification, repair, pipeline snapshots, and health monitoring. Controllers
-    coordinate request validation and responses, while services implement the
-    corresponding generation, verification, and repair operations.
+The deployment uses separate browser, backend, execution, persistence, and
+external-service boundaries. The React/Vite frontend is built into static assets
+and deployed through Vercel, where a single-page-application fallback routes
+client-side navigation to 	exttt{index.html}. The frontend resolves the
+backend through an environment-specific API URL and communicates with it using
+HTTPS REST requests and JSON payloads.
 
-    \item Experimental research tools:
-    The \texttt{Maci.ExperimentRunner} console application and the
-    \texttt{tivr} Python package support batch experiments, taxonomy
-    conformance checks, and cross-runtime research evaluation. The configured
-    benchmark collection contains 1,163 tasks: 164 HumanEval+, 399 MBPP+, and
-    600 selected APPS+ tasks. These research tools are auxiliary to the
-    interactive web application rather than additional user-facing agents.
-\end{enumerate}
+The ASP.NET Core backend is packaged using a multi-stage Docker build. Its
+runtime image contains the .NET application, Python analysis tools, shared
+taxonomy resources, research scripts, and benchmark data. The service is
+deployed on Render and listens on the platform-provided port.
 
-\subsection{Determine the Deployment Strategy}
+Where Docker is available, untrusted verification workloads run in the
+	exttt{veriflow-sandbox:3.11} image with container removal, disabled networking,
+memory and CPU limits, and a read-only sandbox mount. Without Docker, the
+backend can use isolated temporary directories and 	exttt{python -I}; this
+compatibility fallback does not provide security isolation equivalent to the
+Docker configuration.
 
-The system follows a split client--server deployment strategy with separate
-browser, backend, execution, persistence, and external-service boundaries.
+Step 7 executes browser-side optimization in a disposable Web Worker using
+Pyodide~0.26.4 and WebAssembly. This offloads candidate transformation and
+empirical analysis from the backend and allows the worker to be terminated when
+the user cancels a run.
 
-\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
-    \item Frontend deployment:
-    The React/Vite application is built into static assets and deployed through
-    Vercel. A single-page-application fallback routes client-side navigation to
-    \texttt{index.html}. The frontend resolves the backend through an
-    environment-specific API URL and communicates with it using HTTPS REST
-    requests and JSON payloads.
+Neon Serverless PostgreSQL stores the web application's relational and
+serialized audit data. The experiment runner separately uses a local SQLite
+database, while browser storage retains session information, provider settings,
+and active-pipeline drafts for client-side recovery.
 
-    \item Backend deployment:
-    The ASP.NET Core application is packaged using a multi-stage Docker build.
-    The runtime image contains the .NET application, Python analysis tools,
-    shared taxonomy resources, research scripts, and benchmark data. The
-    service is deployed on Render and listens on the platform-provided port.
-
-    \item Verification execution:
-    Where Docker is available, untrusted validation workloads are executed
-    using the \texttt{veriflow-sandbox:3.11} image. The configured controls
-    include container removal after execution, disabled container networking,
-    memory and CPU limits, and a read-only sandbox mount. When Docker is not
-    available, the backend can use isolated temporary directories and
-    \texttt{python -I}. This fallback is a compatibility mechanism and does not
-    provide security isolation equivalent to the Docker configuration.
-
-    \item Browser-side optimization:
-    Step 7 executes the optimization engine in a disposable Web Worker using
-    Pyodide~0.26.4 and WebAssembly. This offloads candidate transformation and
-    empirical analysis from the backend and allows the worker to be terminated
-    when the user cancels a run.
-
-    \item Persistence:
-    Neon Serverless PostgreSQL stores the web application's relational and
-    serialized audit data. The experiment runner separately uses a local SQLite
-    database. Browser storage retains session information, provider settings,
-    and active-pipeline drafts for client-side recovery.
-
-    \item Service availability support:
-    A background \texttt{KeepAliveService} periodically requests the backend
-    health endpoint to reduce idle spin-down on the configured hosting tier.
-    This mechanism does not constitute an availability guarantee or replace
-    production monitoring and scaling.
-\end{itemize}
-
-\subsection{Determine the Appropriate Technologies}
+A background 	exttt{KeepAliveService} periodically requests the backend health
+endpoint to reduce idle spin-down on the configured hosting tier. This mechanism
+does not guarantee service availability or replace production monitoring and
+scaling.
 
 The technologies were selected to support typed frontend development,
 asynchronous backend services, Python-based program analysis, browser-side
@@ -146,7 +119,7 @@ implemented project.
     \label{tab:technology_stack}
     \small
     \renewcommand{\arraystretch}{1.2}
-    \begin{tabularx}{\textwidth}{|p{0.17\textwidth}|p{0.29\textwidth}Y|}
+    \begin{tabularx}{\textwidth}{|p{0.17\textwidth}|p{0.29\textwidth}|Y|}
         \hline
         \textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\ \hline
 
@@ -192,107 +165,83 @@ Radon is used to calculate complexity and maintainability metrics; it does not
 perform optimization. Similarly, Mypy and Semgrep provide additional analysis
 evidence but do not independently establish functional correctness.
 
-\subsection{Determine the Quality Attributes}
-
 The architecture addresses the following quality attributes:
 
-\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
-    \item Maintainability and extensibility:
-    Responsibilities are divided among controllers, generation services,
-    verification handlers, repair components, persistence entities, and
-    frontend stage components. The verification pipeline applies the Chain of
-    Responsibility pattern, while provider and repair variations are separated
-    through strategy-like abstractions. The shared
-    \texttt{taxonomy.v1.json} resource provides a common taxonomy contract for
-    the C\# and Python implementations.
+The architecture supports maintainability and extensibility by dividing
+responsibilities among controllers, generation services, verification
+handlers, repair components, persistence entities, and frontend stage
+components. The verification pipeline applies the Chain of Responsibility
+pattern, while provider and repair variations use strategy-like abstractions.
+The shared 	exttt{taxonomy.v1.json} resource provides a common taxonomy
+contract for the C\# and Python implementations.
 
-    \item Verification reliability and integrity:
-    Generated tests are created independently of solution code. Locked tests
-    are normalized and associated with a SHA-256 digest, allowing subsequent
-    verification and repair operations to use the intended server-side suite.
-    Verification distinguishes passing, failing, skipped, unavailable, and
-    error outcomes so that an incomplete check is not silently treated as a
-    successful result. These mechanisms improve auditability but do not make
-    the test suite complete or infallible.
+Verification reliability and integrity are supported by independently
+generated tests, normalized locked suites associated with a SHA-256 digest,
+and distinct passing, failing, skipped, unavailable, and error outcomes. These
+mechanisms improve auditability but do not make the test suite complete or
+infallible.
 
-    \item Repair and optimization safety:
-    Repair is manually initiated and bounded at two iterations. Each repaired
-    candidate is re-verified, and attempted modifications to protected test
-    files are rejected. An optimized candidate is adopted only after the
-    applicable differential checks and locked backend re-verification succeed.
-    Cancellation and reversion preserve the pre-optimization code.
+Repair is manually initiated and bounded at two iterations. Each repaired
+candidate is re-verified, and attempts to modify protected test files are
+rejected. An optimized candidate is adopted only after applicable differential
+checks and locked backend re-verification succeed. Cancellation and reversion
+preserve the pre-optimization code.
 
-    \item Recoverability and auditability:
-    Pipeline drafts are retained in browser storage, while snapshots and
-    execution records can be persisted on the backend. Verification techniques,
-    metrics, repair iterations, and experiment rounds are stored as structured
-    records or serialized documents. This supports later inspection and
-    comparison of pipeline outcomes.
+Pipeline drafts are retained in browser storage, while snapshots and execution
+records can be persisted on the backend. Verification techniques, metrics,
+repair iterations, and experiment rounds are stored as structured records or
+serialized documents to support later inspection and comparison.
 
-    \item Scalability and responsiveness:
-    Independent frontend and backend deployment, asynchronous backend
-    operations, serverless database infrastructure, and browser-side
-    optimization provide a modular basis for scaling. These architectural
-    choices do not by themselves demonstrate a particular throughput or
-    concurrent-user capacity; such claims require load evaluation.
+Independent frontend and backend deployment, asynchronous backend operations,
+serverless database infrastructure, and browser-side optimization provide a
+modular basis for scaling. These choices do not establish any particular
+throughput or concurrent-user capacity; those claims require load evaluation.
 
-    \item Security and containment:
-    Docker execution controls, isolated pytest configuration, path validation,
-    API-key redaction, and locked-test integrity reduce several execution and
-    tampering risks. Nevertheless, the local Python fallback is not a strong
-    security boundary, browser WebAssembly execution is not presented as a
-    complete hostile-code sandbox, and the current authentication and secret
-    storage mechanisms require further hardening before production deployment.
-\end{itemize}
-
-\subsection{Determine the Crosscutting Concerns}
+Docker execution controls, isolated pytest configuration, path validation,
+API-key redaction, and locked-test integrity reduce several execution and
+tampering risks. The local Python fallback is not a strong security boundary,
+browser WebAssembly execution is not a complete hostile-code sandbox, and the
+current authentication and secret-storage mechanisms require further hardening
+before production deployment.
 
 Crosscutting concerns affect several architectural layers and are therefore
 handled through shared mechanisms rather than isolated within a single screen
 or controller.
 
-\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
-    \item Authentication and session handling:
-    The prototype supports local email/password accounts, Google Identity
-    Services, GitHub OAuth, and six-digit email or SMS one-time passwords.
-    Sessions are retained through \texttt{vf.session} in browser storage.
-    The current local-password construction uses salted SHA-256 rather than an
-    adaptive password-hashing function, and the application does not issue a
-    JWT-based authorization session. Consequently, these mechanisms are
-    documented as prototype functionality, not production-ready security.
+Authentication and session handling span local email/password accounts,
+Google Identity Services, GitHub OAuth, and six-digit email or SMS one-time
+passwords. Sessions are retained through 	exttt{vf.session} in browser storage.
+The local-password construction uses salted SHA-256 rather than an adaptive
+password-hashing function, and the application does not issue a JWT-based
+authorization session. These mechanisms are prototype functionality, not
+production-ready security.
 
-    \item Authorization and resource ownership:
-    Provider configuration and nullable user identifiers are available in the
-    current design, but authentication and resource-ownership checks are not
-    uniformly enforced across generation, verification, repair, and snapshot
-    endpoints. Server-side authorization and per-user resource isolation remain
-    necessary deployment requirements.
+Provider configuration and nullable user identifiers are available, but
+authentication and resource-ownership checks are not uniformly enforced across
+generation, verification, repair, and snapshot endpoints. Server-side
+authorization and per-user resource isolation remain necessary deployment
+requirements.
 
-    \item Logging, timeouts, and error handling:
-    Backend services use structured logging and HTTP error responses. Frontend
-    API calls apply request timeouts and map communication failures to typed
-    errors. UI error boundaries isolate rendering failures. Verification and
-    optimization outcomes preserve unresolved states rather than converting
-    tool failures into successful results.
+Backend services use structured logging and HTTP error responses. Frontend API
+calls apply request timeouts and map communication failures to typed errors,
+while UI error boundaries isolate rendering failures. Verification and
+optimization outcomes preserve unresolved states rather than converting tool
+failures into successful results.
 
-    \item Input and contract validation:
-    Interface extraction precedes freeform test and code generation. Candidate
-    tests undergo syntax, collection, and stub-based validation before locking.
-    Verification and repair requests use the locked-test reference, while file
-    writing includes path and temporary-directory checks.
+Interface extraction precedes freeform test and code generation. Candidate
+tests undergo syntax, collection, and stub-based validation before locking.
+Verification and repair requests use the locked-test reference, while file
+writing includes path and temporary-directory checks.
 
-    \item Sensitive configuration:
-    User-supplied provider credentials are used for LLM API access and are
-    redacted from applicable error messages. Their presence in browser storage
-    and persisted provider settings nevertheless requires stronger secret
-    management, encryption, access control, and retention policies before the
-    system is exposed to untrusted users.
+User-supplied provider credentials support LLM API access and are redacted from
+applicable error messages. Their presence in browser storage and persisted
+provider settings nevertheless requires stronger secret management, encryption,
+access control, and retention policies before the system is exposed to
+untrusted users.
 
-    \item Database initialization and health monitoring:
-    Backend startup applies the configured Entity Framework initialization and
-    idempotent schema-evolution statements. Health endpoints expose application
-    and Python-tool status for deployment diagnostics.
-\end{itemize}
+Backend startup applies the configured Entity Framework initialization and
+idempotent schema-evolution statements. Health endpoints expose application and
+Python-tool status for deployment diagnostics.
 
 Figure~\ref{fig:software_architecture} summarizes the implemented architecture
 across the client, application, execution, persistence, and external-service
@@ -302,8 +251,7 @@ tiers, distinguishing their responsibilities and principal interactions.
     \centering
     \includegraphics[width=0.99\textwidth]
     {figures/chapter4/software_architecture.pdf}
-    \caption{Software architecture of MACI/VeriFlow, showing the client,
-    application, execution, persistence, and external-service tiers}
+    \caption{Layered VeriFlow architecture: presentation, application services, verification, data, and external systems}
     \label{fig:software_architecture}
 \end{figure}
 
@@ -368,30 +316,27 @@ These tables form the relationships
 \texttt{experiment\_runs} $\rightarrow$ \texttt{problem\_runs}
 $\rightarrow$ \texttt{problem\_rounds}.
 
-\subsubsection*{Entity Relationship Diagram}
-
-Figure~\ref{fig:entity_relationship_diagram} shows the web persistence entities
-and the experimental storage entities in one logical view. The upper group
-corresponds to PostgreSQL, while the lower group corresponds to the independent
-SQLite experiment store. The diagram does not imply that the two databases are
-physically connected.
+Figure~\ref{fig:entity_relationship_diagram} shows the four web persistence
+entities mapped by the current Entity Framework model. The source defines no
+foreign-key or navigation relationships among these PostgreSQL entities;
+\texttt{AuditGenerationEntity.UserId} is a nullable scalar field, not a mapped
+foreign key. No connectors are therefore drawn. The separate SQLite experiment
+runner and its relationships are intentionally omitted from this web ERD.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.99\textwidth]
     {figures/chapter4/persistence_model.pdf}
-    \caption{Entity relationship diagram for the PostgreSQL web store and the
-    independent SQLite experiment store}
+    \caption{PostgreSQL web persistence entities; no foreign-key relationships are configured in the current EF model}
     \label{fig:entity_relationship_diagram}
 \end{figure}
 
-\subsubsection*{Database Schema}
-
 The physical schema contains primary keys, typed attributes, default values,
 and a unique constraint on the user email address. Figure~\ref{fig:database_schema}
-shows the logical PostgreSQL web-persistence schema. JSON payloads are currently
-stored in PostgreSQL \texttt{text} columns rather than being represented as a
-separate document database.
+shows the logical PostgreSQL web-persistence schema. Its DDL contains no
+foreign-key constraints between the four entity tables, consistent with the
+current EF model. JSON payloads are stored in PostgreSQL \texttt{text} columns
+rather than in a separate document database.
 
 \begin{figure}[H]
     \centering
