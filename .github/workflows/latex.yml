@@ -20,7 +20,23 @@ jobs:
             texlive-latex-extra texlive-bibtex-extra
       - name: Build PDF
         run: latexmk -pdf -use-biber -halt-on-error -file-line-error main.tex
-      - name: Upload generated PDF for inspection
+      - name: Capture LaTeX build diagnostics
+        if: failure()
+        run: |
+          {
+            echo '## LaTeX build diagnostics'
+            echo '### Toolchain'
+            command -v latexmk || true
+            command -v pdflatex || true
+            command -v biber || true
+            echo '### Rebuild output'
+            latexmk -pdf -use-biber -halt-on-error -file-line-error main.tex 2>&1 || true
+            echo '### Files'
+            ls -la main.* 2>&1 || true
+            echo '### Main log tail'
+            tail -n 160 main.log 2>&1 || true
+          } | tee build-diagnostics.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload generated PDF and build diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -29,8 +45,7 @@ jobs:
             main.pdf
             main.log
             main.blg
-            main.fdb_latexmk
-            main.fls
+            build-diagnostics.txt
           if-no-files-found: warn
       - name: Check unresolved references and citations
         if: success()
