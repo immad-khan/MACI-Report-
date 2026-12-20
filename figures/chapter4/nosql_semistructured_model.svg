@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="600" y="58" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#17191c">NoSQL-STYLE DOCUMENT MODEL</text>
+<rect x="55" y="110" width="330" height="390" rx="12" fill="#f3f4f5" stroke="#30343a" stroke-width="2"/>
+<text x="79" y="152" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#17191c">PostgreSQL JSON</text>
+<rect x="80" y="195" width="280" height="230" rx="5" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="220" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">PipelineStateJson</text>
+<text x="220" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">TechniquesJson · MetricsJson</text>
+<text x="220" y="370" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">IterationsJson</text>
+<rect x="435" y="110" width="330" height="390" rx="12" fill="#f3f4f5" stroke="#30343a" stroke-width="2"/>
+<text x="459" y="152" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#17191c">Browser storage</text>
+<rect x="460" y="195" width="280" height="230" rx="5" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="600" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">vf.session · vf.users</text>
+<text x="600" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">active pipeline draft</text>
+<text x="600" y="370" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">provider settings</text>
+<rect x="815" y="110" width="330" height="390" rx="12" fill="#f3f4f5" stroke="#30343a" stroke-width="2"/>
+<text x="839" y="152" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#17191c">JSON / JSONL files</text>
+<rect x="840" y="195" width="280" height="230" rx="5" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="980" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">taxonomy.v1.json</text>
+<text x="980" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">HumanEval+ · MBPP+ · APPS+</text>
+<text x="980" y="370" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17191c">benchmark records</text>
+<rect x="110" y="580" width="980" height="160" rx="7" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="638.58" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">No standalone NoSQL database server is deployed</text>
+<text x="600.0" y="667.1400000000001" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#17191c">These JSON documents remain in their respective PostgreSQL, browser, or file-based stores.</text>
+<text x="600.0" y="695.7" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#17191c">The diagram groups data formats; it does not imply foreign keys or cross-store transactions.</text>
+</svg>

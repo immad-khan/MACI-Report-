@@ -161,7 +161,7 @@ def sequence():
 
 def epic_sequences():
     """Create one actor-to-system SSD for each of the eight requirements epics."""
-    output = Path(__file__).resolve().parents[1] / "figures" / "chapter3"
+    output = Path(__file__).resolve().parents[1] / "figures" / "chapter4"
     cases = [
         ("E1", "User Authentication, Profile, and Provider Configuration",
          "Request account access", "Return available sign-in or registration flow",
@@ -328,6 +328,101 @@ def postgres_schema():
     s.save("postgres_schema")
 
 
+def nosql_model():
+    """Illustrate actual semi-structured stores without inventing DB relations."""
+    s = SVG(1200, 850, "", "")
+    s.text(600, 58, "NoSQL-STYLE DOCUMENT MODEL", 28, INK, "middle", True)
+    cards = [
+        (55, "PostgreSQL JSON", ["PipelineStateJson", "TechniquesJson · MetricsJson", "IterationsJson"]),
+        (435, "Browser storage", ["vf.session · vf.users", "active pipeline draft", "provider settings"]),
+        (815, "JSON / JSONL files", ["taxonomy.v1.json", "HumanEval+ · MBPP+ · APPS+", "benchmark records"]),
+    ]
+    for x, title, fields in cards:
+        s.band(x, 110, 330, 390, title, PALE)
+        s.rect(x + 25, 195, 280, 230, "", fill=WHITE, radius=5)
+        for i, field in enumerate(fields):
+            s.text(x + 165, 250 + i * 60, field, 18, INK, "middle")
+    s.rect(110, 580, 980, 160, "No standalone NoSQL database server is deployed", [
+        "These JSON documents remain in their respective PostgreSQL, browser, or file-based stores.",
+        "The diagram groups data formats; it does not imply foreign keys or cross-store transactions.",
+    ], PALE2, font=21, weight=700)
+    s.save("nosql_semistructured_model")
+
+
+def epic_workflows():
+    """Generate one print-readable activity workflow for each requirements epic."""
+    output = Path(__file__).resolve().parents[1] / "figures" / "chapter4"
+    workflows = [
+        ("E1", "Authentication, Profile, and Provider Configuration", [
+            ("Choose access path", "Email/password or Google / GitHub OAuth"),
+            ("Validate identity", "Check credentials and provider response"),
+            ("Complete OTP when required", "Validate code, expiry, and attempt limit"),
+            ("Load or create account", "Synchronize applicable profile and provider settings"),
+            ("Create authenticated session", "Invalid identity returns to the access form without a session"),
+        ]),
+        ("E2", "Task Specification and Interface-Contract Management", [
+            ("Select task source", "Choose benchmark task or enter a freeform prompt"),
+            ("Load task or extract contract", "Benchmark metadata or proposed function / CLI interface"),
+            ("Review and edit contract", "Keep incomplete or inconsistent contracts in review"),
+            ("Validate confirmed interface", "Require the task and target contract to be usable"),
+            ("Confirm task", "Advance with the task and interface bound to the session"),
+        ]),
+        ("E3", "Test Generation, Validation, and Locking", [
+            ("Prepare suite", "Generate custom tests independently or load benchmark suite"),
+            ("Review candidate tests", "Edit the freeform suite before validation"),
+            ("Check syntax and collection", "Return errors to review; do not lock invalid tests"),
+            ("Run against non-implemented stub", "Identify vacuous passes and validation failures"),
+            ("Lock validated suite", "Normalize and store suite with its SHA-256 digest"),
+        ]),
+        ("E4", "Code Generation and Review", [
+            ("Confirm task and interface", "Do not include the hidden locked benchmark tests"),
+            ("Request code synthesis", "Send the task context to the selected model provider"),
+            ("Parse and validate generated files", "Reject unsafe paths or malformed output"),
+            ("Review candidate", "Inspect generated files and request regeneration if needed"),
+            ("Proceed or retain prior output", "On generation failure, keep previous output and show status"),
+        ]),
+        ("E5", "Code Verification and Diagnostic Review", [
+            ("Select candidate and locked suite", "Use the server-held test reference"),
+            ("Run mandatory verification gates", "Execute the configured test and runtime checks"),
+            ("Run applicable supplementary checks", "Collect static, property, and metric evidence"),
+            ("Aggregate evidence and verdict", "Preserve errors, unavailable checks, and incomplete states"),
+            ("Present next action", "Only a required passing verdict is eligible to continue"),
+        ]),
+        ("E6", "Bounded Taxonomy-Guided Repair", [
+            ("Verify baseline", "Restore the locked test context and inspect confirmed failures"),
+            ("Classify findings", "Build bounded taxonomy-oriented feedback"),
+            ("Generate repair candidate", "Apply the configured iteration budget; maximum two cycles"),
+            ("Protect tests and re-verify", "Reject protected-suite changes and rerun checks"),
+            ("Record iteration outcome", "Accept eligible candidate or retain unresolved evidence"),
+        ]),
+        ("E7", "Guarded Performance Optimization", [
+            ("Check verified baseline eligibility", "Skip optimization when requirements are not met"),
+            ("Analyze and transform in worker", "Use supported AST transformations and bounded search"),
+            ("Run differential and timing checks", "Reject worker-side failures or unreliable candidates"),
+            ("Submit candidate for backend retest", "Reapply the same locked verification suite"),
+            ("Apply only after passing retest", "Otherwise retain the original verified source"),
+        ]),
+        ("E8", "Results, Export, and Pipeline History", [
+            ("Load results or search history", "Retrieve available snapshots and pipeline state"),
+            ("Compare candidate snapshots", "Show Original and available repair / optimization states"),
+            ("Resume or choose export", "Restore saved state or select Markdown, PDF, or JSON"),
+            ("Prepare output", "Include available evidence and exclude provider secrets"),
+            ("Preserve status and provenance", "Incomplete or failed stages remain explicitly identified"),
+        ]),
+    ]
+    for epic, title, stages in workflows:
+        s = SVG(1200, 1220, "", "")
+        s.text(600, 48, f"{epic} · {title}", 25, INK, "middle", True)
+        x, w, h = 160, 880, 150
+        ys = [80, 305, 530, 755, 980]
+        for index, ((heading, detail), y) in enumerate(zip(stages, ys), 1):
+            s.rect(x, y, w, h, f"{index}. {heading}", [detail],
+                   PALE2 if index in (1, 5) else WHITE, font=20, weight=700)
+            if index < len(ys):
+                s.line(600, y + h, 600, ys[index] - 10, width=3)
+        s.save(f"workflow_epic_{epic}", output)
+
+
 if __name__ == "__main__":
     architecture()
     sequence()
@@ -335,3 +430,5 @@ if __name__ == "__main__":
     persistence()
     postgres_schema()
     epic_sequences()
+    nosql_model()
+    epic_workflows()

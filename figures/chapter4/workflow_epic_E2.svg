@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1220" viewBox="0 0 1200 1220">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="600" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">E2 · Task Specification and Interface-Contract Management</text>
+<rect x="160" y="80" width="880" height="150" rx="7" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="148.20000000000002" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">1. Select task source</text>
+<text x="600.0" y="175.40000000000003" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Choose benchmark task or enter a freeform prompt</text>
+<line x1="600" y1="230" x2="600" y2="295" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="160" y="305" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="373.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">2. Load task or extract contract</text>
+<text x="600.0" y="400.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Benchmark metadata or proposed function / CLI interface</text>
+<line x1="600" y1="455" x2="600" y2="520" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="160" y="530" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="598.1999999999999" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">3. Review and edit contract</text>
+<text x="600.0" y="625.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Keep incomplete or inconsistent contracts in review</text>
+<line x1="600" y1="680" x2="600" y2="745" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="160" y="755" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="823.1999999999999" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">4. Validate confirmed interface</text>
+<text x="600.0" y="850.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Require the task and target contract to be usable</text>
+<line x1="600" y1="905" x2="600" y2="970" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="160" y="980" width="880" height="150" rx="7" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="1048.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">5. Confirm task</text>
+<text x="600.0" y="1075.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Advance with the task and interface bound to the session</text>
+</svg>
