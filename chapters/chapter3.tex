@@ -934,6 +934,7 @@ against that locked suite, and an optimized candidate is accepted only after
 backend re-verification. This overview describes system flow, not a claim that
 the test cases listed above have all been executed.
 
+\Needspace{7cm}
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}[
@@ -976,46 +977,55 @@ the test cases listed above have all been executed.
 \section{User Interface Design}
 
 The interface is described below by functional area and user-story
-traceability. UI screenshot assets were not present in the supplied report
-files, so this section records interface behavior without presenting
-fabricated screenshots. The main workbench contains eight sequential stages,
-with supporting authentication, provider configuration, history, and profile views.
+traceability. Each area now has a clearly marked placeholder for an authentic
+MACI/VeriFlow screenshot. The supplied visual examples show CareerMate screens,
+so they are not presented as screenshots of this code-generation system. The
+placeholders must be replaced with captures from the actual application before
+they are treated as implementation evidence. The main workbench contains eight
+sequential stages, with supporting authentication, provider configuration,
+history, and profile views.
 
 \subsection{UI1 -- Authentication, OTP, and Account Recovery}
 
 This interface supports email-based registration and login, Google and GitHub
 authentication, OTP verification, and password recovery. It displays the
 relevant validation, OTP-expiry, resend, and provider-error states.
+\UIPlaceholder{ui01}{UI1: Authentication, OTP, and Account Recovery}
 
 \subsection{UI2 -- Profile and Provider Settings}
 
 This interface provides supported profile and security functions together
 with LLM-provider configuration. The provider dialog supports connection
 testing and provider selection without exposing secret values in reports.
+\UIPlaceholder{ui02}{UI2: Profile and Provider Settings}
 
 \subsection{UI3 -- Prompt and Benchmark Selection}
 
 This screen contains the prompt editor, available presets, generation controls,
 and benchmark picker. Users can enter a custom task or search the configured
 benchmark collections before proceeding to contract extraction.
+\UIPlaceholder{ui03}{UI3: Prompt and Benchmark Selection}
 
 \subsection{UI4 -- Interface-Contract Review}
 
 This screen presents the extracted function name, signature, and documentation,
 or the applicable standard-input/standard-output contract. Users can edit and
 confirm the contract before test generation.
+\UIPlaceholder{ui04}{UI4: Interface-Contract Review}
 
 \subsection{UI5 -- Test Review, Stub Validation, and Locking}
 
 This interface displays candidate tests, stub-validation results, and lock
 status. It allows users to review the applicable test evidence before the
 SHA-256 digest is locked for downstream processing.
+\UIPlaceholder{ui05}{UI5: Test Review, Stub Validation, and Locking}
 
 \subsection{UI6 -- Generated Code Explorer}
 
 This interface provides file-tree and source tabs, file metadata, the generated
 file count, and available copy/download actions. Its primary navigation actions
 are Regenerate and View Verification.
+\UIPlaceholder{ui06}{UI6: Generated Code Explorer}
 
 \subsection{UI7 -- Verification and Diagnostics}
 
@@ -1023,12 +1033,14 @@ This screen displays the overall verdict, verification score, passing rate,
 pytest evidence, independent checks, root-cause diagnostics, and the expandable
 technique-level pipeline log. It also provides retry and verdict-based
 navigation controls.
+\UIPlaceholder{ui07}{UI7: Verification and Diagnostics}
 
 \subsection{UI8 -- Bounded Repair Workspace}
 
 This interface displays the $k=2$ repair budget, original and repaired code
 views, critique or repair-prompt evidence, finding reductions, and bug
 evolution. Each repair iteration is explicitly initiated by the user.
+\UIPlaceholder{ui08}{UI8: Bounded Repair Workspace}
 
 \subsection{UI9 -- Guarded Performance Optimization}
 
@@ -1036,18 +1048,21 @@ This screen provides optimizer inputs, progress logs, transformation evidence,
 growth-related visualizations, differential-check results, and locked
 re-verification status. It also contains Cancel Run, Revert, and export
 controls.
+\UIPlaceholder{ui09}{UI9: Guarded Performance Optimization}
 
 \subsection{UI10 -- Final Results and Session Export}
 
 This screen compares Original, Repair 1, and Repair 2 snapshots where available.
 It displays snapshot-level verification information and provides Markdown and
 PDF session-report exports.
+\UIPlaceholder{ui10}{UI10: Final Results and Session Export}
 
 \subsection{UI11 -- Pipeline History and Resume}
 
 This interface lists saved sessions and provides search and resume controls.
 Restored sessions identify their completed, unfinished, and failed stages
 rather than displaying only the original prompt.
+\UIPlaceholder{ui11}{UI11: Pipeline History and Resume}
 
 \section{Traceability Matrix}
 

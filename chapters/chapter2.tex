@@ -95,43 +95,36 @@ principal contribution are assigned to the appropriate specialized category.
 Where necessary, secondary techniques are recorded during data extraction
 without double-counting the study as a distinct publication.
 
-\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
-    \item General:
-    End-to-end or cross-activity approaches combining several activities, such
-    as generation, execution-based verification, repair, and evaluation.
-    Repository-level pipelines are included when their architecture is relevant
-    to the single-agent perspective.
+General approaches combine several activities, such as code generation,
+execution-based verification, repair, and evaluation. Repository-level
+pipelines are included when their architecture is relevant to the single-agent
+perspective.
 
-    \item Code Generation:
-    Approaches whose principal contribution is generating code from a
-    natural-language specification through prompting, structured reasoning,
-    planning, in-context learning, or retrieval augmentation.
+Code-generation studies focus on producing programs from natural-language
+specifications through prompting, structured reasoning, planning, in-context
+learning, or retrieval augmentation.
 
-    \item Bug Detection and Classification:
-    Empirical studies, taxonomies, and classification schemes that characterize
-    defects in LLM-generated or LLM-translated code. Observational taxonomy
-    studies are distinguished from tools that automatically operationalize a
-    taxonomy during repair.
+Bug-detection and classification studies characterize defects in LLM-generated
+or LLM-translated code through empirical observations, taxonomies, and
+classification schemes. Observational taxonomy studies are distinguished from
+tools that operationalize a taxonomy during repair.
 
-    \item Verification and Test Generation:
-    Approaches that establish or estimate program correctness before, or
-    independently of, repair. These include generated tests, execution-based
-    candidate selection, learned verifiers, runtime instrumentation,
-    constraint checking, formal consistency checking, and benchmark test-suite
-    augmentation.
+Verification and test-generation studies establish or estimate program
+correctness before, or independently of, repair. Their methods include generated
+tests, execution-based candidate selection, learned verifiers, runtime
+instrumentation, constraint checking, formal consistency checking, and
+benchmark test-suite augmentation.
 
-    \item Iterative Self-Repair:
-    Methods in which faulty code is revised using feedback such as compiler
-    diagnostics, failing tests, execution traces, static-analysis findings,
-    natural-language critique, or previously generated candidates. Critical
-    empirical evaluations of self-repair are also included because they
-    identify conditions under which repair may be ineffective.
+Iterative self-repair studies revise faulty code using feedback such as
+compiler diagnostics, failing tests, execution traces, static-analysis
+findings, natural-language critique, or previously generated candidates.
+Critical empirical evaluations are also included because they identify
+conditions under which repair may be ineffective.
 
-    \item Optimization and Security:
-    Methods addressing execution efficiency, maintainability, code smells,
-    vulnerability detection, secure prompting, security-oriented model
-    adaptation, and mitigation of Common Weakness Enumerations (CWEs).
-\end{enumerate}
+Optimization and security studies address execution efficiency,
+maintainability, code smells, vulnerability detection, secure prompting,
+security-oriented model adaptation, and mitigation of Common Weakness
+Enumerations (CWEs).
 
 \subsubsection{Review Protocol and Search Strategy}
 
@@ -148,8 +141,8 @@ search used an abstract-only field restriction because the available search
 interface did not expose an equivalent combined field. Consequently, database
 counts reflect database-specific query capabilities rather than perfectly
 identical searches. The complete query strings and filters are retained in the
-    review protocol to support audit and replication. The database-specific
-    retrieval totals are summarized in Table~\ref{tab:database_search_results};
+review protocol to support audit and replication. The database-specific
+retrieval totals are summarized in Table~\ref{tab:database_search_results};
     the combined count is gross retrievals before deduplication.
 
 \begin{table}[H]
@@ -376,38 +369,28 @@ Figure~\ref{fig:prisma_flow}.
 
 Study selection was based on the following six criteria:
 
-\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
-    \item Subject relevance:
-    The study had to address at least one review category and contribute to one
-    or more research questions. Studies whose principal contribution was
-    multi-agent orchestration were retained only as contrast literature.
+A study was eligible when it addressed at least one review category and
+contributed to one or more research questions. Studies focused principally on
+multi-agent orchestration were retained only as contrast literature.
 
-    \item Publication period:
-    The publication had to fall within 2021--2025, apart from the two
-    explicitly documented exceptions described above.
+Eligible publications fell within 2021--2025, apart from the two explicitly
+documented exceptions described above. Publication sources and venues had to
+be traceable, and peer-review status was checked for studies included in the
+primary-study set.
 
-    \item Source and publication status:
-    The publication source and venue had to be traceable, and peer-review
-    status had to be checked for studies included in the primary-study set.
+Each study had to provide a clearly identifiable technical, empirical, or
+theoretical contribution. Negative results and critical evaluations were
+eligible because they help characterize limitations in verification and
+self-repair.
 
-    \item Substantive contribution:
-    The study had to provide a clearly identifiable technical, empirical, or
-    theoretical contribution. Negative results and critical evaluations were
-    eligible because they are important for understanding the limitations of
-    verification and self-repair.
+Empirical claims had to be supported by an identifiable evaluation method, such
+as benchmark experiments, human assessment, case studies, or ablation analysis.
+Relevant measures included pass@$k$, repair success, coverage, vulnerability
+counts, execution efficiency, and cost.
 
-    \item Strength of evaluation:
-    Empirical claims had to be supported by an identifiable evaluation method,
-    such as benchmark experiments, human assessment, case studies, or ablation
-    analysis. Relevant metrics included pass@$k$, repair success, coverage,
-    vulnerability counts, execution efficiency, and cost.
-
-    \item Duplicate or superseded reports:
-    Duplicate records and multiple reports of the same study were consolidated,
-    with the most complete applicable version retained. Distinct studies were
-    not treated as duplicates merely because they investigated similar
-    techniques.
-\end{enumerate}
+Duplicate records and multiple reports of the same study were consolidated,
+retaining the most complete applicable version. Distinct studies were not
+treated as duplicates solely because they investigated similar techniques.
 
 Quality assessment examined whether claims were supported by evidence, whether
 validation procedures were appropriate, whether models and datasets were
@@ -884,54 +867,49 @@ empirical question rather than a guaranteed outcome.
 
 The following objectives are derived from the literature review:
 
-\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
-    \item Develop an integrated Python code-processing framework.
-    Design and implement a modular single-agent pipeline in which an LLM
-    generates and repairs code, while deterministic components perform
-    verification, logging, supported transformations, and experimental
-    orchestration.
+The project will develop an integrated Python code-processing framework. The
+framework will use a modular single-agent pipeline in which an LLM generates
+and repairs code while deterministic components perform verification, logging,
+supported transformations, and experimental orchestration.
 
-    \item Implement structured verification and bug reporting.
-    Develop a verifier that performs syntax checks, executes available tests
-    in a restricted environment, applies selected CodeQL and Semgrep rules,
-    and produces a structured report. Map observable evidence to the adopted
-    bug taxonomy while distinguishing confirmed failure categories from
-    uncertain semantic diagnoses. Test-based verification will not be described
-    as a formal proof of correctness.
+The project will implement structured verification and bug reporting. The
+verifier will perform syntax checks, execute available tests in a restricted
+environment, apply selected CodeQL and Semgrep rules, and produce a structured
+report. Observable evidence will be mapped to the adopted bug taxonomy while
+confirmed failure categories are distinguished from uncertain semantic
+diagnoses. Test-based verification will not be described as a formal proof of
+correctness.
 
-    \item Implement bounded, feedback-guided repair.
-    Provide the original requirement, candidate program, and structured
-    verification report to the repair model for a maximum of two repair cycles.
-    Preserve each intermediate candidate and record its test results, model
-    calls, token usage, and termination reason. Deterministic formatting or
-    repair rules will be used only for explicitly supported transformations;
-    adding missing program logic will not be claimed as a generic heuristic
-    operation.
+The project will implement bounded, feedback-guided repair. The repair model
+will receive the original requirement, candidate program, and structured
+verification report for a maximum of two repair cycles. Intermediate
+candidates, test results, model calls, token usage, and termination reasons
+will be recorded. Deterministic formatting or repair rules will be limited to
+explicitly supported transformations; adding missing program logic will not be
+claimed as a generic heuristic operation.
 
-    \item Implement correctness-revalidated optimization.
-    Apply predefined formatting or code-improvement transformations only when
-    their behaviour is documented, and revalidate every transformed candidate.
-    Use Radon for supported complexity and maintainability measurements and
-    execution experiments for runtime evaluation. A transformation that causes
-    previously passing checks to fail will not be accepted.
+The project will implement correctness-revalidated optimization. Predefined
+formatting or code-improvement transformations will be applied only when their
+behaviour is documented, and every transformed candidate will be revalidated.
+Radon will be used for supported complexity and maintainability measurements,
+while runtime evaluation will use execution experiments. A transformation that
+causes previously passing checks to fail will not be accepted.
 
-    \item Evaluate correctness and repair under controlled conditions.
-    Evaluate the framework on documented versions of HumanEval+/MBPP+ and RWPB,
-    or explicitly justify any necessary benchmark substitution. Report raw
-    generation pass@1, final pipeline pass@1, repair success among initially
-    incorrect candidates, unresolved failure categories, and termination due
-    to budget exhaustion. The pass@$k$ metric will be used only when multiple
-    candidates are sampled using an appropriate evaluation procedure.
+Correctness and repair will be evaluated under controlled conditions using
+documented versions of HumanEval+/MBPP+ and RWPB, or an explicitly justified
+benchmark substitution. The report will include raw-generation pass@1, final
+pipeline pass@1, repair success among initially incorrect candidates,
+unresolved failure categories, and termination due to budget exhaustion. The
+pass@$k$ metric will be used only when multiple candidates are sampled using
+an appropriate evaluation procedure.
 
-    \item Evaluate component contributions and computational cost.
-    Compare raw generation, execution-only repair, taxonomy-oriented repair,
-    and the complete pipeline under equivalent model and execution settings
-    where feasible. Conduct ablations of verification, feedback, and
-    optimization components and report model calls, token usage, runtime, and
-    estimated API cost. Published results from Self-Debug, INTERVENOR, Dou et
-    al., and other systems will be treated as contextual evidence unless they
-    are reproduced under directly comparable conditions.
-\end{enumerate}
+Component contributions and computational cost will also be evaluated. Raw
+generation, execution-only repair, taxonomy-oriented repair, and the complete
+pipeline will be compared under equivalent model and execution settings where
+feasible. Ablations of verification, feedback, and optimization components will
+report model calls, token usage, runtime, and estimated API cost. Published
+results from Self-Debug, INTERVENOR, Dou et al., and other systems will be
+contextual evidence unless reproduced under directly comparable conditions.
 
 These objectives emphasize measurable outcomes and permit negative as well as
 positive findings. In particular, the project does not assume that static
