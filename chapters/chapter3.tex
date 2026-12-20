@@ -945,13 +945,13 @@ the test cases listed above have all been executed.
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}[
-        flow/.style={-{Stealth[length=2.2mm]}, thick, draw=PrismaNavy},
-        stage/.style={draw=PrismaNavy, fill=PrismaBlue, rounded corners=3pt,
+        flow/.style={-{Stealth[length=2.2mm]}, thick, draw=black},
+        stage/.style={draw=black, fill=white, rounded corners=3pt,
             text width=2.65cm, minimum height=1.05cm, align=center,
             inner sep=5pt, font=\small},
-        decision/.style={draw=PrismaNavy, fill=PrismaAmber, diamond,
+        decision/.style={draw=black, fill=gray!15, diamond,
             aspect=2.1, align=center, inner sep=2pt, font=\small},
-        outcome/.style={draw=PrismaNavy, fill=PrismaTeal, rounded corners=3pt,
+        outcome/.style={draw=black, fill=gray!5, rounded corners=3pt,
             text width=2.5cm, minimum height=0.9cm, align=center,
             inner sep=4pt, font=\small}
     ]
@@ -983,10 +983,11 @@ the test cases listed above have all been executed.
 
 \section{User Interface Design}
 
-The user interface uses a consistent light dashboard theme with pipeline
-navigation, cards, status indicators, code panels, and diagnostic views. The
-main workbench contains eight sequential stages. Supporting screens provide
-authentication, provider configuration, history, and profile management.
+The interface is described below by functional area and user-story
+traceability. UI screenshot assets were not present in the supplied report
+files, so this section records interface behavior without presenting
+fabricated screenshots. The main workbench contains eight sequential stages,
+with supporting authentication, provider configuration, history, and profile views.
 
 \subsection{UI1 -- Authentication, OTP, and Account Recovery}
 
@@ -994,29 +995,11 @@ This interface supports email-based registration and login, Google and GitHub
 authentication, OTP verification, and password recovery. It displays the
 relevant validation, OTP-expiry, resend, and provider-error states.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]
-    {figures/chapter3/ui01_authentication.png}
-    \caption{Authentication and account recovery
-    (E1-US1--E1-US3; UI1)}
-    \label{fig:ui01_authentication}
-\end{figure}
-
 \subsection{UI2 -- Profile and Provider Settings}
 
 This interface provides supported profile and security functions together
 with LLM-provider configuration. The provider dialog supports connection
 testing and provider selection without exposing secret values in reports.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui02_profile_provider_settings.png}
-    \caption{Profile and LLM-provider settings
-    (E1-US4--E1-US5; UI2)}
-    \label{fig:ui02_provider}
-\end{figure}
 
 \subsection{UI3 -- Prompt and Benchmark Selection}
 
@@ -1024,29 +1007,11 @@ This screen contains the prompt editor, available presets, generation controls,
 and benchmark picker. Users can enter a custom task or search the configured
 benchmark collections before proceeding to contract extraction.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui03_prompt_benchmark.png}
-    \caption{Prompt input and benchmark selection
-    (E2-US1--E2-US2; UI3)}
-    \label{fig:ui03_prompt}
-\end{figure}
-
 \subsection{UI4 -- Interface-Contract Review}
 
 This screen presents the extracted function name, signature, and documentation,
 or the applicable standard-input/standard-output contract. Users can edit and
 confirm the contract before test generation.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui04_interface_contract.png}
-    \caption{Interface-contract extraction and confirmation
-    (E2-US3--E2-US4; UI4)}
-    \label{fig:ui04_contract}
-\end{figure}
 
 \subsection{UI5 -- Test Review, Stub Validation, and Locking}
 
@@ -1054,29 +1019,11 @@ This interface displays candidate tests, stub-validation results, and lock
 status. It allows users to review the applicable test evidence before the
 SHA-256 digest is locked for downstream processing.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui05_test_lock.png}
-    \caption{Test review, stub validation, and SHA-256 locking
-    (E3-US1--E3-US4; UI5)}
-    \label{fig:ui05_tests}
-\end{figure}
-
 \subsection{UI6 -- Generated Code Explorer}
 
 This interface provides file-tree and source tabs, file metadata, the generated
 file count, and available copy/download actions. Its primary navigation actions
 are Regenerate and View Verification.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui06_code_explorer.png}
-    \caption{Generated-code explorer and review
-    (E4-US1--E4-US5; UI6)}
-    \label{fig:ui06_code}
-\end{figure}
 
 \subsection{UI7 -- Verification and Diagnostics}
 
@@ -1085,29 +1032,11 @@ pytest evidence, independent checks, root-cause diagnostics, and the expandable
 technique-level pipeline log. It also provides retry and verdict-based
 navigation controls.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui07_verification.png}
-    \caption{Verification results and diagnostic review
-    (E5-US1--E5-US4; UI7)}
-    \label{fig:ui07_verification}
-\end{figure}
-
 \subsection{UI8 -- Bounded Repair Workspace}
 
 This interface displays the $k=2$ repair budget, original and repaired code
 views, critique or repair-prompt evidence, finding reductions, and bug
 evolution. Each repair iteration is explicitly initiated by the user.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui08_repair.png}
-    \caption{Bounded taxonomy-guided repair workspace
-    (E6-US1--E6-US4; UI8)}
-    \label{fig:ui08_repair}
-\end{figure}
 
 \subsection{UI9 -- Guarded Performance Optimization}
 
@@ -1116,44 +1045,17 @@ growth-related visualizations, differential-check results, and locked
 re-verification status. It also contains Cancel Run, Revert, and export
 controls.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui09_optimization.png}
-    \caption{Guarded performance optimization
-    (E7-US1--E7-US4 and E8-US3; UI9)}
-    \label{fig:ui09_optimization}
-\end{figure}
-
 \subsection{UI10 -- Final Results and Session Export}
 
 This screen compares Original, Repair 1, and Repair 2 snapshots where available.
 It displays snapshot-level verification information and provides Markdown and
 PDF session-report exports.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui10_results.png}
-    \caption{Final snapshot comparison and report export
-    (E8-US1--E8-US2; UI10)}
-    \label{fig:ui10_results}
-\end{figure}
-
 \subsection{UI11 -- Pipeline History and Resume}
 
 This interface lists saved sessions and provides search and resume controls.
 Restored sessions identify their completed, unfinished, and failed stages
 rather than displaying only the original prompt.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]
-    {figures/chapter3/ui11_history.png}
-    \caption{Pipeline history and session recovery
-    (E8-US4; UI11)}
-    \label{fig:ui11_history}
-\end{figure}
 
 \section{Traceability Matrix}
 

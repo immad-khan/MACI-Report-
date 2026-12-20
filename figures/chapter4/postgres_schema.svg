@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="700.0" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">PostgreSQL Web Schema — Current EF Entities</text>
+<text x="700.0" y="69" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#555b62">Field summaries from Backend/Data/Entities and AppDbContext; JSON payloads use text columns</text>
+<rect x="45" y="145" width="300" height="420" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="45" y="145" width="300" height="46" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="195.0" y="173.44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">users</text>
+<text x="61" y="225" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">PK Id: uuid</text>
+<text x="61" y="267" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">Name / Email (unique)</text>
+<text x="61" y="309" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">Phone, PasswordHash</text>
+<text x="61" y="351" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">Provider / ProviderId</text>
+<text x="61" y="393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">LlmProvider / LlmModel</text>
+<text x="61" y="435" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">LlmApiKey / ApiSettingsJson</text>
+<text x="61" y="477" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">CreatedAt / UpdatedAt</text>
+<line x1="57" y1="202" x2="333" y2="202" stroke="#555b62" stroke-width="1"/>
+<rect x="390" y="145" width="300" height="420" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="390" y="145" width="300" height="46" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="540.0" y="173.44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">audit_generations</text>
+<text x="406" y="225" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">PK Id: uuid</text>
+<text x="406" y="267" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">Prompt, ModelUsed, Provider</text>
+<text x="406" y="309" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">GeneratedFilesJson: text</text>
+<text x="406" y="351" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">PipelineStateJson: text</text>
+<text x="406" y="393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">PipelineStage</text>
+<text x="406" y="435" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">ProcessingTimeMs</text>
+<text x="406" y="477" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">UserId: nullable uuid (no FK)</text>
+<text x="406" y="519" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">CreatedAt</text>
+<line x1="402" y1="202" x2="678" y2="202" stroke="#555b62" stroke-width="1"/>
+<rect x="735" y="145" width="300" height="420" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="735" y="145" width="300" height="46" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="885.0" y="173.44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">verification_runs</text>
+<text x="751" y="225" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">PK Id: uuid</text>
+<text x="751" y="267" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">OverallVerdict, PassRate</text>
+<text x="751" y="309" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">TotalPassed / Failed / Skipped</text>
+<text x="751" y="351" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">TotalDurationMs</text>
+<text x="751" y="393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">TechniquesJson: text</text>
+<text x="751" y="435" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">MetricsJson: text</text>
+<text x="751" y="477" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">CreatedAt</text>
+<line x1="747" y1="202" x2="1023" y2="202" stroke="#555b62" stroke-width="1"/>
+<rect x="1080" y="145" width="300" height="420" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="1080" y="145" width="300" height="46" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="1230.0" y="173.44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">optimization_runs</text>
+<text x="1096" y="225" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">PK Id: uuid</text>
+<text x="1096" y="267" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">OriginalPrompt: nullable</text>
+<text x="1096" y="309" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">IterationsJson: text</text>
+<text x="1096" y="351" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">RepairSuccessRate</text>
+<text x="1096" y="393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#17191c">CreatedAt</text>
+<line x1="1092" y1="202" x2="1368" y2="202" stroke="#555b62" stroke-width="1"/>
+<text x="700" y="630" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555b62">The EF model configures a unique index on users.Email; no cross-entity FK is configured here.</text>
+<text x="700" y="665" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555b62">This is a field-level summary, not a migration or a claim about production schema drift.</text>
+</svg>

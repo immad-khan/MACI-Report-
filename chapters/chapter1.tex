@@ -358,9 +358,15 @@ breakdown structure is shown in Figure~\ref{fig:ex3}.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{figures/wbs.png}
-    \caption{Work breakdown structure of the proposed project}
+    \caption{ProjectLibre work-breakdown schedule from the initial project plan}
     \label{fig:ex3}
 \end{figure}
+
+This screenshot is retained as a planning artifact, not as an as-built
+architecture. It includes exploratory multi-agent work packages from the initial
+plan; the implementation and evaluation chapters describe the current
+single-agent generate--verify--repair workflow and do not claim that every
+planned work package was delivered.
 
 The responsibilities are organized by technical work area rather than by individual. The generation and infrastructure area covers the LLM client, prompt management, benchmark adapters, the FastAPI backend and database integration, and the baseline experiments. The verification and repair area covers the execution environment, verifier, static-analysis integration, bug-classification procedure, and the repair orchestration loop. The optimization and interface area covers the optimization transformations, metric collection, and the frontend. System integration, ablation studies, result validation, and report preparation are shared by the whole team, and the higher-risk verification and evaluation tasks receive joint review.
 
