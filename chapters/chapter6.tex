@@ -39,16 +39,10 @@
     }%
 }
 
-\setcounter{chapter}{5}
-\setcounter{section}{0}
 \setcounter{figure}{0}
 \setcounter{table}{0}
 
-\chapter*{Chapter 5}
-\addcontentsline{toc}{chapter}{Chapter 5}
-\markboth{Software Deployment}{Software Deployment}
-
-\section*{Software Deployment}
+\chapter{Software Deployment}
 
 Software deployment is the process of making a developed software system available to end users by configuring, containerizing, hosting, and integrating its required components in a production environment. Its purpose is to reproduce the required runtime outside the local development environment while maintaining configuration control, security, performance, and maintainability.
 
@@ -66,79 +60,76 @@ This section describes the installation, configuration, and deployment stages fo
 
 \begingroup
 \small
-\begin{longtable}{
+\begin{longtable}{|
     @{}p{0.20\textwidth}
-    p{0.23\textwidth}
-    p{0.49\textwidth}@{}
-}
+    |p{0.23\textwidth}
+    |p{0.49\textwidth}@{}
+|}
 \caption{Production Deployment Environment}
-\label{tab:deployment-environment}\\
-\toprule
+\label{tab:deployment-environment}\\ \hline
 \textbf{Component} & \textbf{Platform or Runtime} &
-\textbf{Repository-Defined Configuration} \\
-\midrule
+\textbf{Repository-Defined Configuration} \\ \hline
 \endfirsthead
 
-\toprule
+\hline
 \textbf{Component} & \textbf{Platform or Runtime} &
-\textbf{Repository-Defined Configuration} \\
-\midrule
+\textbf{Repository-Defined Configuration} \\ \hline
 \endhead
 
 Frontend host &
 Vercel &
 Vite framework preset, \texttt{npm install}, \texttt{npm run build},
 \texttt{dist} output directory, and a rewrite from \texttt{/(.*)} to
-\texttt{/index.html} for SPA routing. \\
+\texttt{/index.html} for SPA routing. \\ \hline
 
 Frontend software &
 React 19.2.6, TypeScript 5.9.3, Vite 7.3.2 &
 Tailwind CSS 4.1.17 and \texttt{vite-plugin-singlefile} 2.3.0. The production
 application imports the landing and authentication modules into the main
-frontend application. \\
+frontend application. \\ \hline
 
 Browser optimizer &
 Web Worker and Pyodide 0.26.4 &
 Loads Pyodide from
 \texttt{https://cdn.jsdelivr.net/pyodide/v0.26.4/full/}. Optimization executes
-in the user's browser rather than on the Vercel host. \\
+in the user's browser rather than on the Vercel host. \\ \hline
 
 Backend host &
 Render Docker Web Service &
 Builds the repository-root \texttt{Dockerfile}. The default container port is
 10000, with support for Render's injected \texttt{PORT} value. The health-check
-path is \texttt{/api/health}. \\
+path is \texttt{/api/health}. \\ \hline
 
 Backend build image &
 \texttt{mcr.microsoft.com/dotnet/sdk:10.0} &
 Restores and publishes \texttt{Backend/Backend.csproj} in Release mode and
-includes the required \texttt{shared/} and \texttt{tivr/} artefacts. \\
+includes the required \texttt{shared/} and \texttt{tivr/} artefacts. \\ \hline
 
 Backend runtime image &
 \texttt{mcr.microsoft.com/dotnet/aspnet:10.0} &
 Adds Python 3, pip, setuptools, the packages in
 \texttt{Backend/requirements.txt}, benchmark JSONL data, and
-\texttt{data/suites-v2/}. \\
+\texttt{data/suites-v2/}. \\ \hline
 
 Operational database &
 Neon Serverless PostgreSQL &
 Uses Npgsql with SSL required, connection pooling enabled, a 15-second
 connection timeout, and a 30-second command timeout in the supplied connection
-configuration. \\
+configuration. \\ \hline
 
 Optional local sandbox &
 Docker Desktop and Python 3.11-slim &
 Builds \texttt{veriflow-sandbox:3.11} from
 \texttt{Docker/sandbox.Dockerfile}. The configured local invocation disables
-networking, limits memory and CPU, and mounts the working directory read-only. \\
+networking, limits memory and CPU, and mounts the working directory read-only. \\ \hline
 
 Automation &
 GitHub Actions &
 Provides regression-check workflows and a scheduled keep-alive request to the
 Render backend. These workflows support maintenance but do not guarantee
-service availability. \\
+service availability. \\ \hline
 
-\bottomrule
+\hline
 \end{longtable}
 \endgroup
 
@@ -222,50 +213,47 @@ Table~\ref{tab:deployment-variables} summarizes the variables identified in the 
 
 \begingroup
 \scriptsize
-\begin{longtable}{
+\begin{longtable}{|
     @{}p{0.30\textwidth}
-    p{0.16\textwidth}
-    p{0.46\textwidth}@{}
-}
+    |p{0.16\textwidth}
+    |p{0.46\textwidth}@{}
+|}
 \caption{Deployment Environment Variables}
-\label{tab:deployment-variables}\\
-\toprule
-\textbf{Variable} & \textbf{Platform} & \textbf{Purpose} \\
-\midrule
+\label{tab:deployment-variables}\\ \hline
+\textbf{Variable} & \textbf{Platform} & \textbf{Purpose} \\ \hline
 \endfirsthead
 
-\toprule
-\textbf{Variable} & \textbf{Platform} & \textbf{Purpose} \\
-\midrule
+\hline
+\textbf{Variable} & \textbf{Platform} & \textbf{Purpose} \\ \hline
 \endhead
 
 \texttt{DATABASE\_URL} or
 \texttt{POSTGRES\_URL} &
 Render &
 Neon PostgreSQL connection URI, resolved into the pooled SSL-enabled Npgsql
-configuration. \\
+configuration. \\ \hline
 
 \texttt{ASPNETCORE\_ENVIRONMENT} &
 Render &
 Set to \texttt{Production} for the deployed backend and normally
-\texttt{Development} locally. \\
+\texttt{Development} locally. \\ \hline
 
 \texttt{ASPNETCORE\_HTTP\_PORTS} or
 \texttt{PORT} &
 Render &
 Controls backend port binding. The supplied default is 10000, with support for
-the platform-provided port. \\
+the platform-provided port. \\ \hline
 
 \texttt{RENDER\_EXTERNAL\_URL} or
 \texttt{KEEP\_ALIVE\_URL} &
 Render &
-Supplies the public backend URL used by the in-process keep-alive service. \\
+Supplies the public backend URL used by the in-process keep-alive service. \\ \hline
 
 \texttt{GITHUB\_CLIENT\_ID} and
 \texttt{GITHUB\_CLIENT\_SECRET} &
 Render &
 Support the server-side GitHub OAuth authorization-code exchange. The client
-secret must remain backend-only. \\
+secret must remain backend-only. \\ \hline
 
 \texttt{EMAIL\_HOST},
 \texttt{EMAIL\_PORT},
@@ -274,37 +262,37 @@ secret must remain backend-only. \\
 \texttt{EMAIL\_FROM\_NAME} &
 Render &
 Configure email OTP delivery. The supplied implementation defaults to Gmail
-SMTP on port 587 when configured accordingly. \\
+SMTP on port 587 when configured accordingly. \\ \hline
 
 \texttt{TEXTBEE\_DEVICE\_ID} and
 \texttt{TEXTBEE\_API\_KEY} &
 Render &
-Configure backend TextBee SMS OTP delivery. \\
+Configure backend TextBee SMS OTP delivery. \\ \hline
 
 \texttt{VITE\_BACKEND\_URL} &
 Vercel &
-Identifies the Render API base URL at frontend build time. \\
+Identifies the Render API base URL at frontend build time. \\ \hline
 
 \texttt{VITE\_GOOGLE\_CLIENT\_ID} &
 Vercel &
-Identifies the Google OAuth client used by Google Identity Services. \\
+Identifies the Google OAuth client used by Google Identity Services. \\ \hline
 
 \texttt{VITE\_GITHUB\_CLIENT\_ID} &
 Vercel &
-Identifies the GitHub OAuth application used by the frontend login flow. \\
+Identifies the GitHub OAuth application used by the frontend login flow. \\ \hline
 
 \texttt{VITE\_TEXTBEE\_DEVICE\_ID} and
 \texttt{VITE\_TEXTBEE\_API\_KEY} &
 Vercel &
 Optional client-side references exist in the supplied code. Their use should be
 reviewed because Vite environment values are included in the public browser
-bundle; API secrets should remain backend-only. \\
+bundle; API secrets should remain backend-only. \\ \hline
 
 \texttt{RENDER\_BACKEND\_URL} &
 GitHub Actions &
-Identifies the backend URL requested by the scheduled keep-alive workflow. \\
+Identifies the backend URL requested by the scheduled keep-alive workflow. \\ \hline
 
-\bottomrule
+\hline
 \end{longtable}
 \endgroup
 
@@ -464,61 +452,58 @@ The checks in Table~\ref{tab:deployment-checklist} form an acceptance checklist 
 
 \begingroup
 \small
-\begin{longtable}{
+\begin{longtable}{|
     @{}p{0.22\textwidth}
-    p{0.29\textwidth}
-    p{0.41\textwidth}@{}
-}
+    |p{0.29\textwidth}
+    |p{0.41\textwidth}@{}
+|}
 \caption{End-to-End Production Verification Checklist}
-\label{tab:deployment-checklist}\\
-\toprule
-\textbf{Check} & \textbf{Target} & \textbf{Expected Result} \\
-\midrule
+\label{tab:deployment-checklist}\\ \hline
+\textbf{Check} & \textbf{Target} & \textbf{Expected Result} \\ \hline
 \endfirsthead
 
-\toprule
-\textbf{Check} & \textbf{Target} & \textbf{Expected Result} \\
-\midrule
+\hline
+\textbf{Check} & \textbf{Target} & \textbf{Expected Result} \\ \hline
 \endhead
 
 Root API liveness &
 \texttt{GET https://code-gen-verf-opt.onrender.com/} &
 HTTP 200 with an online JSON response identifying the MACI Backend API and its
-documentation and health locations. \\
+documentation and health locations. \\ \hline
 
 Database connectivity &
 \texttt{GET /api/health} &
 A healthy result reports \texttt{status: "ok"} and
-\texttt{database: "connected"} with the expected PostgreSQL host description. \\
+\texttt{database: "connected"} with the expected PostgreSQL host description. \\ \hline
 
 Python analysis tools &
 \texttt{GET /api/health/tools} &
 HTTP 200 and a successful overall tool result with valid detected versions for
 Python and the required analysis tools. A failed required-tool check must not
-be reported as healthy. \\
+be reported as healthy. \\ \hline
 
 OpenAPI documentation &
 \texttt{GET /swagger} &
-Swagger UI loads and displays the MACI Backend API v1 endpoints. \\
+Swagger UI loads and displays the MACI Backend API v1 endpoints. \\ \hline
 
 Frontend and authentication &
 Open the Vercel production URL and \texttt{\#auth} route &
 The SPA loads without a server-side routing error. Enabled OAuth and OTP
 operations communicate with the configured Render backend and display their
-actual success or failure states. \\
+actual success or failure states. \\ \hline
 
 Browser optimizer &
 Open the optimization step and start an eligible run &
 The worker loads Pyodide 0.26.4 from the configured CDN and executes the
 transformations in the browser. Worker-side results remain distinct from
-backend locked re-verification. \\
+backend locked re-verification. \\ \hline
 
 CI and keep-alive &
 Inspect the relevant GitHub Actions runs &
 The executed jobs and scheduled request display their actual outcomes. No
-successful result is inferred from the mere presence of a workflow file. \\
+successful result is inferred from the mere presence of a workflow file. \\ \hline
 
-\bottomrule
+\hline
 \end{longtable}
 \endgroup
 

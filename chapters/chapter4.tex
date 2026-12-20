@@ -1,13 +1,6 @@
-\setcounter{chapter}{4}
-\setcounter{section}{0}
+\chapter{System Design}
 \setcounter{figure}{0}
 \setcounter{table}{0}
-
-\chapter*{Chapter 4}
-\addcontentsline{toc}{chapter}{Chapter 4}
-\markboth{System Design}{System Design}
-
-\section*{System Design}
 
 This chapter presents the system design of MACI/VeriFlow, an LLM-based Python
 code generation, verification, bounded repair, and performance-optimization
@@ -153,47 +146,45 @@ implemented project.
     \label{tab:technology_stack}
     \small
     \renewcommand{\arraystretch}{1.2}
-    \begin{tabularx}{\textwidth}{p{0.17\textwidth}p{0.29\textwidth}Y}
+    \begin{tabularx}{\textwidth}{|p{0.17\textwidth}|p{0.29\textwidth}Y|}
         \hline
-        \textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
-        \hline
+        \textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\ \hline
 
         Frontend &
         React 19, TypeScript, Vite, Tailwind CSS &
         Component-based workbench, typed pipeline state, responsive light
-        dashboard interface, and static production builds. \\
+        dashboard interface, and static production builds. \\ \hline
 
         Visualization &
         Recharts and custom SVG components &
         Bug-evolution charts, verification gauges, and growth-related
-        optimization displays. \\
+        optimization displays. \\ \hline
 
         Backend &
         ASP.NET Core 10 and C\# &
         REST controllers, asynchronous service orchestration, provider
-        integration, process execution, and verification pipelines. \\
+        integration, process execution, and verification pipelines. \\ \hline
 
         Persistence &
         Entity Framework Core, Npgsql, Neon PostgreSQL, and SQLite &
         Web-user and audit persistence, serialized pipeline state, and
-        normalized experiment-trajectory storage. \\
+        normalized experiment-trajectory storage. \\ \hline
 
         Verification &
         Python 3.11, pytest, Mypy, Radon, Semgrep, Hypothesis, and
         \texttt{tracemalloc} &
         Syntax, import, test, runtime, type, maintainability, security,
-        property-based, and resource-related evidence. \\
+        property-based, and resource-related evidence. \\ \hline
 
         Optimization &
         Pyodide 0.26.4 WebAssembly and Python AST modules &
         Browser-side complexity analysis, rule-based AST transformations,
-        cost-guided candidate search, and differential evaluation. \\
+        cost-guided candidate search, and differential evaluation. \\ \hline
 
         Quality support &
         Vitest, fast-check, xUnit, and Swashbuckle &
         Frontend unit and property-based tests, backend tests, and
-        OpenAPI/Swagger documentation. \\
-        \hline
+        OpenAPI/Swagger documentation. \\ \hline
     \end{tabularx}
 \end{table}
 

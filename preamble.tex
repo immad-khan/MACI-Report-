@@ -17,7 +17,7 @@
 \usepackage{listings}
 
 \usepackage{newtxtext,newtxmath}
-\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
 \usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \addbibresource{references.bib}
@@ -27,7 +27,7 @@
 
 \titleformat{\chapter}[block]
   {\normalfont\LARGE\bfseries}
-  {Chapter \thechapter}
+  {\thechapter}
   {1em}
   {}
 
@@ -36,7 +36,7 @@
 \titleformat{\section}[hang]{\normalfont\Large\bfseries}{\thesection}{1pc}{}
 \titleformat{\subsection}[hang]{\normalfont\large\bfseries}{\thesubsection}{1pc}{}
 \titleformat{\subsubsection}[hang]{\normalfont\normalsize\bfseries}{\thesubsubsection}{1pc}{}
-\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \setcounter{secnumdepth}{3}   % allows numbering for subsubsections
 \setcounter{tocdepth}{3}      % optional: include subsubsections in ToC

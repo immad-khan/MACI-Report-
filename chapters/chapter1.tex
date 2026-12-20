@@ -53,31 +53,27 @@ observed failures, repairs defective programs, and applies controlled
 optimization without knowingly sacrificing functional behaviour. The proposed
 framework consists of the following four stages:
 
-\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
-    \item Code generation: An LLM generates an initial Python solution
-    from a natural-language problem statement. The model, prompt template, and
-    decoding parameters are recorded to support reproducible experimentation.
+The first stage generates an initial Python solution from a natural-language
+problem statement. The model, prompt template, and decoding parameters are
+recorded to support reproducible experimentation.
 
-    \item Code verification and bug detection: A verification module
-    performs Python syntax checks, applies selected static-analysis rules, and
-    executes the program against the available tests in a restricted execution
-    environment. The resulting evidence is mapped to a predefined bug taxonomy.
-    Syntax failures, runtime exceptions, test failures, and static-analysis
-    findings are recorded in a structured verification report.
+The verification and bug-detection stage performs Python syntax checks, applies
+selected static-analysis rules, and executes the program against available tests
+in a restricted execution environment. Evidence is mapped to a predefined bug
+taxonomy, and syntax failures, runtime exceptions, test failures, and
+static-analysis findings are recorded in a structured verification report.
 
-    \item Code repair: Deterministic corrections are applied only to
-    explicitly supported cases, such as permitted formatting transformations.
-    Repairs requiring changes to program logic are delegated to the LLM together
-    with the original problem statement, defective code, and structured
-    verification feedback. The repaired program is then returned to the verifier.
+The repair stage applies deterministic corrections only to explicitly supported
+cases, such as permitted formatting transformations. Repairs requiring changes
+to program logic are delegated to the LLM together with the original problem
+statement, defective code, and structured verification feedback. The repaired
+program is then returned to the verifier.
 
-    \item Code optimization and revalidation: After a candidate passes
-    the available correctness checks, predefined optimization transformations
-    may be applied to improve selected readability, maintainability, or
-    performance measures. The optimized program is tested again, and a
-    transformation is retained only when it satisfies the defined acceptance
-    criteria.
-\end{enumerate}
+After a candidate passes the available correctness checks, the optimization and
+revalidation stage may apply predefined transformations to improve selected
+readability, maintainability, or performance measures. The optimized program is
+tested again, and a transformation is retained only when it satisfies the
+defined acceptance criteria.
 
 The verification--repair process terminates when the candidate passes the
 selected checks or when a predefined iteration limit is reached. If the limit is
@@ -324,36 +320,32 @@ experiment is included before full evaluation so that dataset, execution, and
 metric-collection problems can be identified early. The resulting work
 breakdown structure is shown in Figure~\ref{fig:ex3}.
 
-\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
-    \item Research and planning --- Weeks 1--3:
-    Review the selected literature, define the system requirements and bug
-    taxonomy, obtain the benchmark datasets, document the evaluation protocol,
-    and prepare the initial generation and repair prompts.
+During weeks 1--3, the team will review the selected literature, define system
+requirements and the bug taxonomy, obtain benchmark datasets, document the
+evaluation protocol, and prepare the initial generation and repair prompts.
 
-    \item System design and backend development --- Weeks 4--8:
-    Design the pipeline interfaces and implement the benchmark adapters, LLM
-    client, execution worker, verifier, bug-classification procedure, repair
-    module, optimization transformations, metric collection, and backend API.
-    Conduct a pilot run on a small benchmark subset.
+During weeks 4--8, the team will design pipeline interfaces and implement the
+benchmark adapters, LLM client, execution worker, verifier, bug-classification
+procedure, repair module, optimization transformations, metric collection, and
+backend API. A pilot run will be conducted on a small benchmark subset.
 
-    \item Frontend development and integration --- Weeks 9--11:
-    Implement the problem-input view, code-output view, verification and bug
-    report, repair history, and metrics display. Integrate the frontend with
-    the backend and perform end-to-end testing.
+During weeks 9--11, frontend development and integration will cover the
+problem-input and code-output views, verification and bug report, repair history,
+and metrics display. The frontend will be integrated with the backend and
+subjected to end-to-end testing.
 
-    \item Evaluation and experimentation --- Weeks 12--14:
-    Run the raw-generation baseline and complete pipeline under controlled
-    conditions. Measure generation pass rate, repair success, unresolved bug
-    categories, and selected optimization metrics. Perform ablation experiments
-    by removing individual verification, repair, or optimization components.
-    Examine classification reliability and document failed cases and limitations.
+During weeks 12--14, the team will run the raw-generation baseline and complete
+pipeline under controlled conditions. It will measure generation pass rate,
+repair success, unresolved bug categories, and selected optimization metrics;
+remove individual verification, repair, or optimization components in ablation
+experiments; examine classification reliability; and document failed cases and
+limitations.
 
-    \item Documentation and presentation --- Weeks 15--16:
-    Finalize the analysis, prepare comparison tables and visualizations,
-    complete the project report, and prepare the presentation and demonstration.
-    Experimental configurations and intermediate notes will be documented
-    throughout the project rather than being left entirely to this phase.
-\end{enumerate}
+During weeks 15--16, the team will finalize the analysis, prepare comparison
+tables and visualizations, complete the project report, and prepare the
+presentation and demonstration. Experimental configurations and intermediate
+notes will be documented throughout the project rather than being left entirely
+to this phase.
 
 \begin{figure}[H]
     \centering
@@ -386,41 +378,33 @@ problems.
     \label{tab:project_timeline}
     \begin{tabular}{|p{0.12\textwidth}|p{0.27\textwidth}|p{0.47\textwidth}|}
         \hline
-        \textbf{Weeks} & \textbf{Phase} & \textbf{Main deliverables} \\
-        \hline
+        \textbf{Weeks} & \textbf{Phase} & \textbf{Main deliverables} \\ \hline
         1--3 &
         Research and planning &
         Literature review, requirements, bug taxonomy, benchmark setup,
-        evaluation protocol, and initial prompts \\
-        \hline
+        evaluation protocol, and initial prompts \\ \hline
         4--5 &
         System design &
         Pipeline architecture, module interfaces, data structures, and
-        experiment configuration format \\
-        \hline
+        experiment configuration format \\ \hline
         6--8 &
         Backend development &
         Generation, verification, repair, optimization, execution, storage,
-        API implementation, and pilot experiment \\
-        \hline
+        API implementation, and pilot experiment \\ \hline
         9--10 &
         Frontend development &
         Input and output views, verification report, repair history, and
-        metrics display \\
-        \hline
+        metrics display \\ \hline
         11 &
         Integration and testing &
-        End-to-end integrated system and resolution of integration defects \\
-        \hline
+        End-to-end integrated system and resolution of integration defects \\ \hline
         12--14 &
         Evaluation &
         Baseline and full-pipeline experiments, ablation studies, metric
-        calculation, and failed-case analysis \\
-        \hline
+        calculation, and failed-case analysis \\ \hline
         15--16 &
         Documentation and presentation &
-        Final report, visualizations, presentation, and demonstration \\
-        \hline
+        Final report, visualizations, presentation, and demonstration \\ \hline
     \end{tabular}
 \end{table}
 

@@ -1,10 +1,4 @@
-\chapter*{Chapter 2}
-\markboth{Background Study}{Background Study}
-
-% Retain these commands if your template uses unnumbered chapter headings
-% but requires explicit chapter, section, figure, and table numbering.
-\setcounter{chapter}{2}
-\setcounter{section}{0}
+\chapter{Background Study}
 \setcounter{figure}{0}
 \setcounter{table}{0}
 
@@ -162,17 +156,14 @@ identical searches. The complete query strings and filters are retained in the
     \centering
     \caption{Gross database-search results before deduplication}
     \label{tab:database_search_results}
-    \begin{tabular}{lr}
-        \toprule
-        \textbf{Database} & \textbf{Gross retrievals} \\
-        \midrule
-        IEEE Xplore & 1,403 \\
-        SpringerLink & 2,224 \\
-        Elsevier ScienceDirect & 94 \\
-        ACM Digital Library & 268 \\
-        \midrule
-        \textbf{Total} & \textbf{3,989} \\
-        \bottomrule
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Database} & \textbf{Gross retrievals} \\ \hline
+        IEEE Xplore & 1,403 \\ \hline
+        SpringerLink & 2,224 \\ \hline
+        Elsevier ScienceDirect & 94 \\ \hline
+        ACM Digital Library & 268 \\ \hline
+        \textbf{Total} & \textbf{3,989} \\ \hline
     \end{tabular}
 \end{table}
 
@@ -471,16 +462,14 @@ results are summarized in Table~\ref{tab:screening_results}.
     \centering
     \caption{Completed search and title/abstract-screening results}
     \label{tab:screening_results}
-    \begin{tabular}{p{0.67\textwidth}r}
-        \toprule
-        \textbf{Review stage} & \textbf{Records} \\
-        \midrule
-        Gross records retrieved from four databases & 3,989 \\
-        Records imported into Rayyan & 3,009 \\
-        Unique records remaining after deduplication & 3,009 \\
-        Records excluded during title/abstract screening & 1,431 \\
-        Records advanced to full-text eligibility assessment & 1,578 \\
-        \bottomrule
+    \begin{tabular}{|p{0.67\textwidth}|r|}
+        \hline
+        \textbf{Review stage} & \textbf{Records} \\ \hline
+        Gross records retrieved from four databases & 3,989 \\ \hline
+        Records imported into Rayyan & 3,009 \\ \hline
+        Unique records remaining after deduplication & 3,009 \\ \hline
+        Records excluded during title/abstract screening & 1,431 \\ \hline
+        Records advanced to full-text eligibility assessment & 1,578 \\ \hline
     \end{tabular}
 \end{table}
 
@@ -661,50 +650,48 @@ the project.
     \small
     \caption{Representative benchmarks and their evaluation roles}
     \label{tab:benchmark_summary}
-    \begin{tabularx}{\textwidth}{
+    \begin{tabularx}{\textwidth}{|
         >{\raggedright\arraybackslash}p{0.22\textwidth}
-        >{\raggedright\arraybackslash}p{0.18\textwidth}
-        >{\raggedright\arraybackslash}X}
-        \toprule
+        >{\raggedright\arraybackslash}|p{0.18\textwidth}
+        >{\raggedright\arraybackslash}|X|}
+        \hline
         \textbf{Benchmark} & \textbf{Principal role} &
-        \textbf{Interpretation and limitation} \\
-        \midrule
-        HumanEval/HumanEval+ &
+        \textbf{Interpretation and limitation} \\ \hline
+        HumanEval+ &
         Function-level correctness &
         Controlled and widely used, but limited in repository context;
-        augmented tests improve evaluation strictness. \\
+        augmented tests improve evaluation strictness. \\ \hline
 
         MBPP/MBPP+ &
         Introductory Python correctness &
         Useful for generalization beyond HumanEval, with task difficulty and
-        test-suite characteristics differing from HumanEval. \\
+        test-suite characteristics differing from HumanEval. \\ \hline
 
         APPS &
         Competitive programming &
         Provides more challenging algorithmic tasks and multiple difficulty
-        levels; evaluation cost and test availability require consideration. \\
+        levels; evaluation cost and test availability require consideration. \\ \hline
 
         RWPB &
         Real-world correctness and repair &
         Provides a smaller real-world Python evaluation setting used by Dou et
         al.; suitable for comparison only when experimental conditions are
-        documented. \\
+        documented. \\ \hline
 
         SWE-bench &
         Repository-level issue resolution &
         Evaluates localization, repository context, patching, and regression
-        behaviour rather than isolated function generation. \\
+        behaviour rather than isolated function generation. \\ \hline
 
         LiveCodeBench &
         Contamination-aware holistic evaluation &
         Uses time-segmented problems and supports several code-related tasks;
-        results depend on the selected snapshot. \\
+        results depend on the selected snapshot. \\ \hline
 
         EffiBench &
         Execution efficiency &
         Appropriate for efficiency evaluation, but measurements remain
-        dependent on hardware and execution configuration. \\
-        \bottomrule
+        dependent on hardware and execution configuration. \\ \hline
     \end{tabularx}
 \end{table}
 
@@ -719,78 +706,77 @@ not a universal ranking based on scores obtained under incompatible conditions.
     \scriptsize
     \caption{Critical comparison of representative approaches}
     \label{tab:study_comparison}
-    \begin{tabularx}{\textwidth}{
+    \begin{tabularx}{\textwidth}{|
         >{\raggedright\arraybackslash}p{0.16\textwidth}
-        >{\raggedright\arraybackslash}p{0.25\textwidth}
-        >{\raggedright\arraybackslash}p{0.24\textwidth}
-        >{\raggedright\arraybackslash}X}
-        \toprule
+        >{\raggedright\arraybackslash}|p{0.25\textwidth}
+        >{\raggedright\arraybackslash}|p{0.24\textwidth}
+        >{\raggedright\arraybackslash}|X|}
+        \hline
         \textbf{Approach} & \textbf{Main contribution} &
         \textbf{Feedback and iteration} &
-        \textbf{Relevance or limitation for this project} \\
-        \midrule
+        \textbf{Relevance or limitation for this project} \\ \hline
 
         Self-Debug \cite{R10} &
         Model-guided debugging of generated programs &
         Several feedback configurations; iterative model revision &
         Demonstrates the value of execution-guided repair, but does not
         provide the proposed deterministic verification and optimization
-        workflow. \\
+        workflow. \\ \hline
 
         INTERVENOR \cite{R11} &
         Role-separated coding guidance and repair &
         Compiler-grounded Chain-of-Repair with a bounded conversation &
         Shows that structured interaction can assist repair; its architecture
-        and results differ from the proposed single-model/tool pipeline. \\
+        and results differ from the proposed single-model/tool pipeline. \\ \hline
 
         Dou et al. \cite{R01} &
         Bug taxonomy and taxonomy-informed self-critique &
         Compiler feedback and taxonomy information; two repair iterations &
         Closest conceptual baseline. Taxonomy-guided bounded repair itself
-        cannot therefore be claimed as a new contribution. \\
+        cannot therefore be claimed as a new contribution. \\ \hline
 
         CodeT \cite{R32} &
         Generated tests and execution-based candidate selection &
         Dual execution agreement; no feedback-conditioned iterative repair &
         Provides a useful verification paradigm, but candidate selection is
-        fundamentally different from modifying a faulty candidate. \\
+        fundamentally different from modifying a faulty candidate. \\ \hline
 
         LDB \cite{R33} &
         Block-level runtime-trace debugging &
         Profiling, debugging, and regeneration; typically up to ten rounds &
         Offers richer feedback than an exception message but requires visible
-        tests and a substantially different iteration and token budget. \\
+        tests and a substantially different iteration and token budget. \\ \hline
 
         Reflexion \cite{R30} &
         Verbal reflection supported by generated tests &
         Self-generated tests and episodic reflection &
         Demonstrates both the value and unreliability of self-generated
-        verification; results vary by model and benchmark. \\
+        verification; results vary by model and benchmark. \\ \hline
 
         Clover \cite{R40} &
         Formal consistency checking for code and annotations &
         Deductive checks and reconstruction-based consistency tests &
         Strong verification setting, but dependent on formal annotations and
-        not an implementation of iterative repair. \\
+        not an implementation of iterative repair. \\ \hline
 
         InferFix \cite{R23} &
         Retrieval-augmented repair using static-analysis bug types &
         One-shot generation using analyzer and localization information &
         Shows the value of bug-type annotations, but does not examine
-        iterative repair of LLM-generated Python functions. \\
+        iterative repair of LLM-generated Python functions. \\ \hline
 
         Agentless and AutoCodeRover \cite{R21,R25} &
         Structured repository-level localization and patching &
         Candidate sampling or context retrieval with test-based validation &
         Demonstrate disciplined single-agent workflows, but address a broader
         repository task without the proposed taxonomy-oriented function-level
-        repair loop. \\
+        repair loop. \\ \hline
 
         SemOpt \cite{R13} &
         Rule-guided efficiency optimization &
         Static rule identification and program transformation &
         Relevant to post-repair optimization, but not a substitute for
-        correctness verification and defect repair. \\
+        correctness verification and defect repair. \\ \hline
 
         Proposed framework &
         Integrated Python generation, verification, repair, and revalidated
@@ -799,8 +785,7 @@ not a universal ranking based on scores obtained under incompatible conditions.
         a planned maximum of two repair cycles &
         Its contribution and effectiveness must be established through raw
         generation baselines, component ablations, held-out evaluation, and
-        token/cost measurement. \\
-        \bottomrule
+        token/cost measurement. \\ \hline
     \end{tabularx}
 \end{table}
 
