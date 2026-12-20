@@ -1,58 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="750" y="55" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#17191c">E8 — Compare, Export, Save, Search and Resume</text>
-<line x1="190.0" y1="290" x2="217.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="422.5" y1="290" x2="432.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="637.5" y1="290" x2="647.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="852.5" y1="290" x2="862.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="1067.5" y1="290" x2="1077.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="1282.5" y1="290" x2="1310.0" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="750" y1="367.0" x2="250" y2="599.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="500.0" y="483.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
-<line x1="1180" y1="367.0" x2="1250" y2="599.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="1215.0" y="483.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
-<ellipse cx="105" cy="290" rx="85.0" ry="47.0" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="105" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Open results /</text>
-<text x="105" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">history</text>
-<polygon points="320,213.0 422.5,290 320,367.0 217.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="320" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Choose compare,</text>
-<text x="320" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">export or history</text>
-<text x="320" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">select available</text>
-<text x="320" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">action</text>
-<rect x="432.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="535" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Load actual snapshots</text>
-<text x="535" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">Original and</text>
-<text x="535" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">available Repair 1 /</text>
-<text x="535" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">2</text>
-<polygon points="750,213.0 852.5,290 750,367.0 647.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="750" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Requested data</text>
-<text x="750" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">available?</text>
-<text x="750" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">snapshot / export</text>
-<text x="750" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">/ record</text>
-<rect x="862.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="965" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Compare, export or</text>
-<text x="965" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">restore</text>
-<text x="965" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">actual evidence only;</text>
-<text x="965" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">remove secrets</text>
-<polygon points="1180,213.0 1282.5,290 1180,367.0 1077.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="1180" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">State complete</text>
-<text x="1180" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">and readable?</text>
-<text x="1180" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">keep incomplete</text>
-<text x="1180" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">stages explicit</text>
-<ellipse cx="1395" cy="290" rx="85.0" ry="47.0" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="1395" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Display or resume</text>
-<text x="1395" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">selected state</text>
-<text x="1395" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">no unearned</text>
-<text x="1395" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">success claims</text>
-<rect x="147.5" y="599.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="250" y="638.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Explain unavailable</text>
-<text x="250" y="659.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">item</text>
-<text x="250" y="680.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">refine history search</text>
-<text x="250" y="701.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">or export</text>
-<rect x="1147.5" y="599.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="1250" y="638.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Flag unfinished /</text>
-<text x="1250" y="659.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">failed stages</text>
-<text x="1250" y="680.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">restore available</text>
-<text x="1250" y="701.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">evidence only</text>
+<text x="500" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">E8 — Compare, Export, Save, Search and Resume</text>
+<text x="500" y="77" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555b62">Main path flows downward • labeled side paths show exceptions and recovery</text>
+<line x1="500" y1="215.0" x2="500" y2="257.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="500" y1="423.0" x2="500" y2="462.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="500.0" y="435.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<line x1="500" y1="598.0" x2="500" y2="637.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="500" y1="803.0" x2="500" y2="842.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="500.0" y="815.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<line x1="500" y1="978.0" x2="500" y2="1017.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="500" y1="1183.0" x2="500" y2="1225.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="500.0" y="1197.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<line x1="350.0" y1="720" x2="230" y2="720" stroke="#17191c" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="290.0" y="713.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">No</text>
+<line x1="350.0" y1="1100" x2="230" y2="1100" stroke="#17191c" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="290.0" y="1093.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">No</text>
+<ellipse cx="500" cy="150" rx="180.0" ry="65.0" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="155.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">Open results / history</text>
+<polygon points="500,257.0 650.0,340 500,423.0 350.0,340" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="320.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17191c">Choose compare, export</text>
+<text x="500" y="345.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">or history</text>
+<text x="500" y="370.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">select available action</text>
+<rect x="290.0" y="462.0" width="420" height="136" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="522.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">Load actual snapshots</text>
+<text x="500" y="547.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">Original and available Repair 1 / 2</text>
+<polygon points="500,637.0 650.0,720 500,803.0 350.0,720" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="687.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17191c">Requested data</text>
+<text x="500" y="712.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">available?</text>
+<text x="500" y="737.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">snapshot / export /</text>
+<text x="500" y="762.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">record</text>
+<rect x="290.0" y="842.0" width="420" height="136" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="902.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">Compare, export or restore</text>
+<text x="500" y="927.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">actual evidence only; remove secrets</text>
+<polygon points="500,1017.0 650.0,1100 500,1183.0 350.0,1100" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="1067.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17191c">State complete and</text>
+<text x="500" y="1092.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">readable?</text>
+<text x="500" y="1117.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">keep incomplete stages</text>
+<text x="500" y="1142.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">explicit</text>
+<ellipse cx="500" cy="1290" rx="180.0" ry="65.0" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="1257.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">Display or resume</text>
+<text x="500" y="1282.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">selected state</text>
+<text x="500" y="1307.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">no unearned success</text>
+<text x="500" y="1332.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">claims</text>
+<rect x="10.0" y="651.0" width="220" height="138" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="120" y="687.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17191c">Explain</text>
+<text x="120" y="712.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">unavailable item</text>
+<text x="120" y="737.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">refine history</text>
+<text x="120" y="762.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">search or export</text>
+<path d="M 10 720 L 4 720 L 4 530 L 290.0 530" fill="none" stroke="#17191c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="10.0" y="1031.0" width="220" height="138" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="120" y="1067.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17191c">Flag unfinished /</text>
+<text x="120" y="1092.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">failed stages</text>
+<text x="120" y="1117.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">restore available</text>
+<text x="120" y="1142.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">evidence only</text>
 </svg>

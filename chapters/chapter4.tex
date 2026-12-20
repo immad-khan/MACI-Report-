@@ -250,7 +250,7 @@ tiers, distinguishing their responsibilities and principal interactions.
 \clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[height=0.76\textheight,width=0.99\textwidth,keepaspectratio]
+    \includegraphics[height=0.90\textheight,width=0.99\textwidth,keepaspectratio]
     {figures/chapter4/software_architecture.pdf}
     \caption{Layered VeriFlow architecture: presentation, application services, verification, data, and external systems}
     \label{fig:software_architecture}
@@ -609,88 +609,80 @@ persistence are covered in their respective text sections.
 \subsection{Epic Workflow Diagrams}
 
 Figures~\ref{fig:workflow-epic-E1}--\ref{fig:workflow-epic-E8} provide one
-activity workflow for each of the eight requirements epics. The diagrams show
-the main user/system steps and the validation or preservation conditions that
-constrain progression.
+portrait activity workflow for each of the eight requirements epics. Each
+flow reads from top to bottom; decision diamonds send labeled exception or
+recovery paths to the side, with retry loops returning to the relevant gate.
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E1.pdf}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E1.pdf}
     \caption{Epic E1 workflow: User Authentication, Profile, and Provider Configuration}
     \label{fig:workflow-epic-E1}
 \end{figure}
-\end{landscape}
 \clearpage
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E2.pdf}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E2.pdf}
     \caption{Epic E2 workflow: Task Specification and Interface-Contract Management}
     \label{fig:workflow-epic-E2}
 \end{figure}
-\end{landscape}
 \clearpage
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E3.pdf}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E3.pdf}
     \caption{Epic E3 workflow: Test Generation, Validation, and Locking}
     \label{fig:workflow-epic-E3}
 \end{figure}
-\end{landscape}
 \clearpage
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E4.pdf}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E4.pdf}
     \caption{Epic E4 workflow: Code Generation and Review}
     \label{fig:workflow-epic-E4}
 \end{figure}
-\end{landscape}
 \clearpage
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E5.pdf}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E5.pdf}
     \caption{Epic E5 workflow: Code Verification and Diagnostic Review}
     \label{fig:workflow-epic-E5}
 \end{figure}
-\end{landscape}
 \clearpage
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E6.pdf}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E6.pdf}
     \caption{Epic E6 workflow: Bounded Taxonomy-Guided Repair}
     \label{fig:workflow-epic-E6}
 \end{figure}
-\end{landscape}
 \clearpage
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E7.pdf}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E7.pdf}
     \caption{Epic E7 workflow: Guarded Performance Optimization}
     \label{fig:workflow-epic-E7}
 \end{figure}
-\end{landscape}
 \clearpage
 
-\begin{landscape}
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.94\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E8.pdf}
+    \includegraphics[width=0.94\textwidth,height=0.90\textheight,keepaspectratio]{figures/chapter4/workflow_epic_E8.pdf}
     \caption{Epic E8 workflow: Results, Export, and Pipeline History}
     \label{fig:workflow-epic-E8}
 \end{figure}
-\end{landscape}
 \clearpage
 
 \subsection{User Registration, OAuth 2.0, and OTP Workflow}
