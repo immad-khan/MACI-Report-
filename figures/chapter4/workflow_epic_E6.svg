@@ -1,73 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="750" y="55" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#17191c">E6 — Taxonomy-Guided Bounded Repair</text>
-<line x1="190.0" y1="290" x2="217.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="422.5" y1="290" x2="432.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="637.5" y1="290" x2="647.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="852.5" y1="290" x2="862.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="1067.5" y1="290" x2="1077.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="1282.5" y1="290" x2="1292.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="320" y1="367.0" x2="250" y2="599.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="285.0" y="483.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
-<line x1="965" y1="367.0" x2="1250" y2="599.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="1107.5" y="483.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
-<line x1="1395" y1="367.0" x2="250" y2="819.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="822.5" y="593.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">Yes</text>
-<line x1="1395" y1="367.0" x2="1250" y2="819.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
-<text x="1322.5" y="593.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
-<ellipse cx="105" cy="290" rx="85.0" ry="47.0" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="105" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Failed baseline</text>
-<text x="105" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">available</text>
-<polygon points="320,213.0 422.5,290 320,367.0 217.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="320" y="255.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Actionable</text>
-<text x="320" y="275.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">findings +</text>
-<text x="320" y="295.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">budget?</text>
-<text x="320" y="315.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">maximum two</text>
-<text x="320" y="335.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">iterations</text>
-<rect x="432.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="535" y="242.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Map taxonomy; build</text>
-<text x="535" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">feedback</text>
-<text x="535" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">task + interface +</text>
-<text x="535" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">diagnostics</text>
-<text x="535" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">locked tests</text>
-<text x="535" y="347.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">read-only</text>
-<rect x="647.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="750" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Request and parse</text>
-<text x="750" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">repair</text>
-<text x="750" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">preserve original</text>
-<text x="750" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">baseline</text>
-<polygon points="965,213.0 1067.5,290 965,367.0 862.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="965" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Protected tests</text>
-<text x="965" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">unchanged?</text>
-<text x="965" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">reject test-file</text>
-<text x="965" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">edits</text>
-<rect x="1077.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="1180" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Reverify complete</text>
-<text x="1180" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">candidate</text>
-<text x="1180" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">same locked suite;</text>
-<text x="1180" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">record snapshot</text>
-<polygon points="1395,213.0 1497.5,290 1395,367.0 1292.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
-<text x="1395" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Required gates</text>
-<text x="1395" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">pass?</text>
-<text x="1395" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">accept or retain</text>
-<text x="1395" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">unresolved</text>
-<rect x="147.5" y="599.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="250" y="649.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Stop repair</text>
-<text x="250" y="670.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">no third attempt;</text>
-<text x="250" y="691.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">retain evidence</text>
-<rect x="1147.5" y="599.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="1250" y="649.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Reject candidate</text>
-<text x="1250" y="670.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">explain</text>
-<text x="1250" y="691.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">protected-test change</text>
-<rect x="147.5" y="819.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="250" y="858.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Keep verified</text>
-<text x="250" y="879.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">snapshot</text>
-<text x="250" y="900.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">preserve original +</text>
-<text x="250" y="921.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">repair</text>
-<rect x="1147.5" y="819.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
-<text x="1250" y="858.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Record non-pass</text>
-<text x="1250" y="879.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">result</text>
-<text x="1250" y="900.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">retry only if budget</text>
-<text x="1250" y="921.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">remains</text>
+<text x="500" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">E6 — Taxonomy-Guided Bounded Repair</text>
+<text x="500" y="77" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#555b62">Main path flows downward • labeled side paths show exceptions and recovery</text>
+<line x1="500" y1="215.0" x2="500" y2="257.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="500" y1="423.0" x2="500" y2="462.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="500.0" y="435.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<line x1="500" y1="598.0" x2="500" y2="652.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="500" y1="788.0" x2="500" y2="827.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="500" y1="993.0" x2="500" y2="1032.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="500.0" y="1005.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<line x1="500" y1="1168.0" x2="500" y2="1207.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="350.0" y1="340" x2="230" y2="340" stroke="#17191c" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="290.0" y="333.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">No</text>
+<line x1="350.0" y1="910" x2="230" y2="910" stroke="#17191c" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="290.0" y="903.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">No</text>
+<line x1="350.0" y1="1290" x2="230" y2="1290" stroke="#17191c" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="290.0" y="1283.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<line x1="650.0" y1="1290" x2="770" y2="1290" stroke="#17191c" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="710.0" y="1283.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">No</text>
+<ellipse cx="500" cy="150" rx="180.0" ry="65.0" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="142.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">Failed baseline</text>
+<text x="500" y="167.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">available</text>
+<polygon points="500,257.0 650.0,340 500,423.0 350.0,340" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="320.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17191c">Actionable findings +</text>
+<text x="500" y="345.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">budget?</text>
+<text x="500" y="370.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">maximum two iterations</text>
+<rect x="290.0" y="462.0" width="420" height="136" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="510.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">Map taxonomy; build feedback</text>
+<text x="500" y="535.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">task + interface + diagnostics</text>
+<text x="500" y="560.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">locked tests read-only</text>
+<rect x="290.0" y="652.0" width="420" height="136" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="712.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">Request and parse repair</text>
+<text x="500" y="737.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">preserve original baseline</text>
+<polygon points="500,827.0 650.0,910 500,993.0 350.0,910" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="890.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17191c">Protected tests</text>
+<text x="500" y="915.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">unchanged?</text>
+<text x="500" y="940.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">reject test-file edits</text>
+<rect x="290.0" y="1032.0" width="420" height="136" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="1092.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17191c">Reverify complete candidate</text>
+<text x="500" y="1117.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#17191c">same locked suite; record snapshot</text>
+<polygon points="500,1207.0 650.0,1290 500,1373.0 350.0,1290" fill="#e8eaec" stroke="#30343a" stroke-width="2.4"/>
+<text x="500" y="1270.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17191c">Required gates pass?</text>
+<text x="500" y="1295.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">accept or retain</text>
+<text x="500" y="1320.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">unresolved</text>
+<rect x="10.0" y="271.0" width="220" height="138" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="120" y="320.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17191c">Stop repair</text>
+<text x="120" y="345.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">no third attempt;</text>
+<text x="120" y="370.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">retain evidence</text>
+<rect x="10.0" y="841.0" width="220" height="138" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="120" y="877.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17191c">Reject candidate</text>
+<text x="120" y="902.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">explain</text>
+<text x="120" y="927.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">protected-test</text>
+<text x="120" y="952.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">change</text>
+<rect x="10.0" y="1221.0" width="220" height="138" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="120" y="1257.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17191c">Keep verified</text>
+<text x="120" y="1282.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">snapshot</text>
+<text x="120" y="1307.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">preserve original</text>
+<text x="120" y="1332.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">+ repair</text>
+<rect x="770.0" y="1221.0" width="220" height="138" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="2.4"/>
+<text x="880" y="1257.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17191c">Record non-pass</text>
+<text x="880" y="1282.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">result</text>
+<text x="880" y="1307.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">retry only if</text>
+<text x="880" y="1332.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17191c">budget remains</text>
+<path d="M 990 1290 L 996 1290 L 996 1100 L 710.0 1100" fill="none" stroke="#17191c" stroke-width="1.8" marker-end="url(#arrow)"/>
 </svg>

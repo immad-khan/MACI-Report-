@@ -339,7 +339,7 @@ def epic_workflows():
         ("lock","store","Normalize and hash suite",["SHA-256 digest; immutable", "locked test reference"]),
         ("done","terminal","Suite locked",["reused downstream"] )],
        [("parse","No",560,"Return parse feedback",["edit or regenerate; parse again"]),
-        ("approve","Revise / runner error",1020,"Review and revalidate",["tool errors are not passes"])]),
+        ("approve","Revise / error",1020,"Review and revalidate",["tool errors are not passes"])]),
       ("E4", "Candidate Code Generation and Inspection",
        [("start","terminal","Start code generation",[]),
         ("ready","decision","Task + provider ready?",["confirmed interface; settings"]),
@@ -398,60 +398,94 @@ def epic_workflows():
        [("available","No",790,"Explain unavailable item",["refine history search or export"]),
         ("state","No",1250,"Flag unfinished / failed stages",["restore available evidence only"])]),
     ]
-    main_x = [105, 320, 535, 750, 965, 1180, 1395]
-    main_y = 290
-    dims = {"terminal":(170,94), "process":(205,132), "decision":(205,154), "store":(205,132)}
+    # Portrait flowchart geometry, following conventional activity-diagram
+    # reading order: start at the top, follow the central path downward, and
+    # use side branches for exceptions and revisions.
+    center_x = 500
+    main_y = [150, 340, 530, 720, 910, 1100, 1290]
+    dims = {"terminal": (360, 130), "process": (420, 136),
+            "decision": (300, 166), "store": (390, 136)}
 
-    def draw_node(svg, node, cx, cy):
+    def draw_node(svg, node, cx, cy, branch=False):
         ident, kind, title, detail = node
-        w,h=dims[kind]
-        if kind == "terminal":
-            svg.parts.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{w/2}" ry="{h/2}" fill="{PALE2}" stroke="{BORDER}" stroke-width="3"/>')
-        elif kind == "decision":
-            points=f'{cx},{cy-h/2} {cx+w/2},{cy} {cx},{cy+h/2} {cx-w/2},{cy}'
-            svg.parts.append(f'<polygon points="{points}" fill="{PALE2}" stroke="{BORDER}" stroke-width="3"/>')
-        elif kind == "store":
-            x,y=cx-w/2,cy-h/2
-            svg.parts.append(f'<path d="M {x} {y+13} C {x} {y-5} {x+w} {y-5} {x+w} {y+13} L {x+w} {y+h-13} C {x+w} {y+h+5} {x} {y+h+5} {x} {y+h-13} Z" fill="{PALE2}" stroke="{BORDER}" stroke-width="3"/>')
-            svg.parts.append(f'<path d="M {x} {y+13} C {x} {y+32} {x+w} {y+32} {x+w} {y+13}" fill="none" stroke="{BORDER}" stroke-width="2"/>')
+        w, h = dims[kind]
+        if branch:
+            w, h = 220, 138
+        if kind == "terminal" and not branch:
+            svg.parts.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{w/2}" ry="{h/2}" fill="{PALE2}" stroke="{BORDER}" stroke-width="2.4"/>')
+        elif kind == "decision" and not branch:
+            points = f'{cx},{cy-h/2} {cx+w/2},{cy} {cx},{cy+h/2} {cx-w/2},{cy}'
+            svg.parts.append(f'<polygon points="{points}" fill="{PALE2}" stroke="{BORDER}" stroke-width="2.4"/>')
+        elif kind == "store" and not branch:
+            x, y = cx-w/2, cy-h/2
+            svg.parts.append(f'<path d="M {x} {y+13} C {x} {y-5} {x+w} {y-5} {x+w} {y+13} L {x+w} {y+h-13} C {x+w} {y+h+5} {x} {y+h+5} {x} {y+h-13} Z" fill="{PALE2}" stroke="{BORDER}" stroke-width="2.4"/>')
+            svg.parts.append(f'<path d="M {x} {y+13} C {x} {y+32} {x+w} {y+32} {x+w} {y+13}" fill="none" stroke="{BORDER}" stroke-width="1.8"/>')
         else:
-            svg.parts.append(f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" rx="12" fill="{WHITE}" stroke="{BORDER}" stroke-width="3"/>')
-        limit = 17 if kind in ("terminal", "decision") else 21
-        lines=[]
-        for text in [title]+detail:
-            lines.extend(textwrap.wrap(text, width=limit, break_long_words=False,
+            svg.parts.append(f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" rx="12" fill="{WHITE}" stroke="{BORDER}" stroke-width="2.4"/>')
+        limit = 18 if branch else (24 if kind == "decision" else (24 if kind == "terminal" else 36))
+        lines = []
+        for value in [title] + detail:
+            lines.extend(textwrap.wrap(value, width=limit, break_long_words=False,
                                         break_on_hyphens=False) or [""])
-        step=20 if kind == "decision" else 21
-        font=15 if kind == "decision" else 16
-        y0=cy-(len(lines)-1)*step/2+5
-        for i,line in enumerate(lines):
-            svg.text(cx,y0+i*step,line,font,INK,"middle",i==0)
+        font = 19 if branch else (20 if kind == "decision" else 22)
+        step = 25
+        y0 = cy-(len(lines)-1)*step/2+5
+        for i, line in enumerate(lines):
+            svg.text(cx, y0+i*step, line, font, INK, "middle", i == 0)
 
-    for epic,title,main,branches in specs:
-        svg=SVG(1500,1000,"","")
-        svg.text(750,55,f'{epic} — {title}',27,INK,'middle',True)
-        # Main happy path. Decision labels are shown explicitly on their path.
+    for epic, title, main, branches in specs:
+        svg = SVG(1000, 1400, "", "")
+        svg.text(center_x, 48, f"{epic} — {title}", 25, INK, "middle", True)
+        svg.text(center_x, 77, "Main path flows downward • labeled side paths show exceptions and recovery", 13, MID, "middle")
+
+        # Downward primary route with explicit continuation labels at gates.
         for i in range(len(main)-1):
-            src,dst=main[i],main[i+1]
-            x1=main_x[i]+dims[src[1]][0]/2
-            x2=main_x[i+1]-dims[dst[1]][0]/2
-            svg.line(x1,main_y,x2,main_y,width=3)
-        # Error, retry, and alternate outcomes descend from their gate.
-        branch_nodes=[]
-        for branch_index,(srcid,label,_cx,btitle,bdetail) in enumerate(branches):
-            idx=next(i for i,n in enumerate(main) if n[0]==srcid)
-            source=main[idx]
-            bw,bh=dims['process']
-            # Place exception outcomes in two spacious columns and rows so
-            # multiple results from one gate never collide (notably E5-E7).
-            cx=250 if branch_index % 2 == 0 else 1250
-            by=665 + (branch_index // 2)*220
-            svg.line(main_x[idx],main_y+dims[source[1]][1]/2,cx,by-bh/2,width=2.5)
-            svg.text((main_x[idx]+cx)/2,(main_y+dims[source[1]][1]/2+by-bh/2)/2,label,14,MID)
-            branch_nodes.append(((f'{srcid}-{label}','process',btitle,bdetail),cx,by))
-        for i,node in enumerate(main): draw_node(svg,node,main_x[i],main_y)
-        for node,cx,cy in branch_nodes: draw_node(svg,node,cx,cy)
-        svg.save(f'workflow_epic_{epic}',output)
+            src, dst = main[i], main[i+1]
+            sh = dims[src[1]][1]
+            dh = dims[dst[1]][1]
+            label = "Yes" if src[1] == "decision" else None
+            svg.line(center_x, main_y[i]+sh/2, center_x,
+                     main_y[i+1]-dh/2, label=label, width=2.5)
+
+        # Side outcomes attach to the decision that emits them. Retry/review
+        # outcomes loop back around the outside edge, as in the supplied sample.
+        branch_layout = []
+        per_gate = {}
+        for i, (srcid, label, _old_x, btitle, bdetail) in enumerate(branches):
+            idx = next(j for j, n in enumerate(main) if n[0] == srcid)
+            side_index = per_gate.get(srcid, 0)
+            per_gate[srcid] = side_index + 1
+            side = -1 if side_index == 0 else 1
+            cx = 120 if side < 0 else 880
+            cy = main_y[idx]
+            source = main[idx]
+            edge_x = center_x + side * dims[source[1]][0]/2
+            box_edge = cx - side * 110
+            svg.line(edge_x, cy, box_edge, cy, label=label, width=2.2)
+            branch_node = ((f"{srcid}-{i}", "process", btitle, bdetail), cx, cy)
+            branch_layout.append((branch_node, srcid, idx, side, cy))
+
+        for i, node in enumerate(main):
+            draw_node(svg, node, center_x, main_y[i])
+
+        for (branch_item, srcid, idx, side, cy) in branch_layout:
+            node, branch_cx, _ = branch_item
+            draw_node(svg, node, branch_cx, cy, branch=True)
+            details = " ".join(node[3]).lower()
+            retry_words = ("retry", "refine", "edit", "review", "correct",
+                           "revalidate", "reapply", "regenerate", "retest")
+            if any(word in details for word in retry_words):
+                rail_x = 4 if side < 0 else 996
+                start_x = branch_cx + side * 110
+                target_idx = max(idx - 1, 0)
+                target_node = main[target_idx]
+                target_y = main_y[target_idx]
+                target_x = center_x + side * dims[target_node[1]][0]/2
+                svg.path(f'M {start_x} {cy} L {rail_x} {cy} L {rail_x} {target_y} L {target_x} {target_y}',
+                         width=1.8)
+
+        svg.save(f"workflow_epic_{epic}", output)
+
 
 if __name__ == "__main__":
     architecture()
