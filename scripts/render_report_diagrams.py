@@ -121,44 +121,6 @@ def architecture():
         s.line(550, y1, 550, y2, width=4)
     s.save("software_architecture")
 
-def sequence():
-    """Overall system-boundary sequence, with response arrows pointing left."""
-    s = SVG(1120, 1360, "", "")
-    s.actor(110, 108, "Developer")
-    s.rect(630, 92, 350, 54, "VeriFlow system", fill=PALE2, font=18, weight=700)
-    s.line(805, 146, 805, 1300, arrow=False, dashed=True, color=MID, width=1.6)
-    s.line(110, 220, 110, 1290, arrow=False, dashed=True, color=MID, width=1.6)
-    def msg(y, label, response=False, number=None):
-        start, end = (805, 110) if response else (110, 805)
-        s.line(start, y, end, y, arrow=True, dashed=response, width=1.8)
-        s.text((start + end) / 2, y - 9, f"{number}. {label}" if number else label, 14, INK, "middle")
-    msg(210, "Submit task / benchmark and confirm interface", number="1")
-    msg(270, "Return contract and bind evaluation-suite reference", True, "2")
-    msg(335, "Request code generation", number="3")
-    msg(395, "Return candidate files", True, "4")
-    msg(460, "Start verification with locked-suite reference", number="5")
-    msg(520, "Return verdict, gate outcomes and diagnostics", True, "6")
-    s.rect(80, 555, 755, 285, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
-    s.rect(80, 555, 136, 34, "alt", fill=PALE2, radius=0, font=14, weight=700)
-    s.text(230, 578, "[baseline unresolved]", 14, INK, bold=True)
-    msg(630, "Initiate bounded repair within configured budget", number="7")
-    msg(690, "Return repaired candidate and re-verification evidence", True, "8")
-    s.line(80, 725, 835, 725, arrow=False, dashed=True, color=MID, width=1.4)
-    s.text(230, 750, "[baseline is VERIFIED]", 14, INK, bold=True)
-    msg(785, "Open optional optimization", number="9")
-    s.rect(80, 870, 755, 320, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
-    s.rect(80, 870, 136, 34, "opt", fill=PALE2, radius=0, font=14, weight=700)
-    s.text(230, 893, "[optimization requested for verified baseline]", 14, INK, bold=True)
-    msg(955, "Run browser-worker optimization and differential checks", number="10")
-    msg(1015, "Submit candidate for backend retest using same suite", number="11")
-    msg(1075, "Return retest verdict; apply only if VERIFIED", True, "12")
-    s.line(80, 1110, 835, 1110, arrow=False, dashed=True, color=MID, width=1.4)
-    s.text(230, 1135, "[retest fails / is incomplete]", 14, INK, bold=True)
-    msg(1160, "Retain original verified source; reject candidate", True, "13")
-    msg(1240, "Display or export final evidence and snapshots", True, "14")
-    s.save("system_sequence")
-
-
 def epic_sequences():
     """Create one actor-to-system SSD for each of the eight requirements epics."""
     output = Path(__file__).resolve().parents[1] / "figures" / "chapter4"
@@ -425,7 +387,6 @@ def epic_workflows():
 
 if __name__ == "__main__":
     architecture()
-    sequence()
     workflow()
     persistence()
     postgres_schema()

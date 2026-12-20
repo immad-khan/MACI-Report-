@@ -409,67 +409,6 @@ CREATE TABLE optimization_runs (
 );
 \end{lstlisting}
 
-\subsubsection*{System Sequence Diagram}
-
-Figure~\ref{fig:system_sequence_overview} presents the system-boundary sequence
-diagram, summarizing the main request/response path and its principal
-alternatives. It shows where bounded repair and optional optimization occur
-without implying that every optional check applies to every task.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.82\textwidth]{figures/chapter4/system_sequence.pdf}
-    \caption{System sequence for generation, verification, bounded repair, and optional optimization}
-    \label{fig:system_sequence_overview}
-\end{figure}
-
-\noindentUser authentication, OAuth 2.0, and OTP verification.
-The social-login branch obtains a Google access token or GitHub authorization
-code and synchronizes the resulting identity with the backend user store. The
-registration branch validates user details, dispatches a six-digit OTP, checks
-its validity and expiry, and creates the applicable local and backend account
-records. Browser session creation follows the successful authentication flow.
-
-\noindentTask specification and interface-contract extraction.
-Benchmark mode retrieves a configured problem and its pre-locked evaluation
-suite. Freeform mode sends the prompt to the interface-extraction service,
-parses the returned contract, and allows the developer to review and edit it
-before confirmation.
-
-\noindentIndependent test generation, stub validation, and locking.
-For freeform tasks, candidate pytest tests are generated without solution code.
-The backend then checks syntax and test collection and executes the tests
-against a non-implemented stub. After successful validation and user
-confirmation, the normalized test suite and its SHA-256 digest are stored for
-subsequent read-only use.
-
-\noindentCode synthesis and verification.
-Code generation receives the prompt and confirmed interface but not the locked
-evaluation tests. The generated files are displayed in the code explorer and
-submitted for verification. The backend reapplies the server-side locked suite,
-executes the core and supplementary checks, recomputes the verdict, records the
-run, and returns the diagnostic response.
-
-\noindentTaxonomy-guided bounded repair.
-Each repair request begins by restoring the applicable locked-test context and
-verifying the baseline. Confirmed failures are mapped to taxonomy categories
-and incorporated into a critique prompt. The returned candidate is parsed,
-protected against test-file modification, and re-verified before its iteration
-and bug-evolution evidence are returned.
-
-\noindentPerformance optimization and locked re-verification.
-The browser worker performs AST analysis, growth evaluation, transformation,
-and differential testing. A candidate that satisfies the worker-side gates is
-then submitted to locked backend verification. Only a candidate receiving the
-required verified outcome is applied; otherwise, the pre-optimization code is
-retained.
-
-\noindentPipeline persistence, history restoration, and export.
-Active pipeline state is written to browser storage and can also be persisted
-as a backend snapshot. History restoration retrieves the serialized state,
-while the results stage renders the available Original, Repair~1, and Repair~2
-snapshots. Reports are generated through browser download and print facilities.
-
 \subsection{NoSQL Databases}
 
 No stand-alone NoSQL database server, such as MongoDB or Firestore, is deployed

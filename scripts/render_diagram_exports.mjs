@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'figures', 'chapter4');
 const groups = [
   { output, files: [
-    'software_architecture', 'system_sequence', 'verification_workflow',
+    'software_architecture', 'verification_workflow',
     'persistence_model', 'postgres_schema', 'nosql_semistructured_model',
     ...['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8'].flatMap(id => [`ssd_epic_${id}`, `workflow_epic_${id}`]),
   ] },
