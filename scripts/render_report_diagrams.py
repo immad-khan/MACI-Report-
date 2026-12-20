@@ -49,7 +49,7 @@ class SVG:
 
     def band(self, x, y, w, h, heading, fill=PALE):
         self.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{BORDER}" stroke-width="2"/>')
-        self.parts.append(f'<text x="{x+20}" y="{y+25}" font-family="{FONT}" font-size="15" font-weight="700" fill="{INK}">{escape(heading)}</text>')
+        self.parts.append(f'<text x="{x+24}" y="{y+42}" font-family="{FONT}" font-size="24" font-weight="700" fill="{INK}">{escape(heading)}</text>')
 
     def line(self, x1, y1, x2, y2, label=None, dashed=False, arrow=True, color=INK, width=2):
         dash = ' stroke-dasharray="7 6"' if dashed else ""
@@ -88,35 +88,37 @@ class SVG:
 
 
 def architecture():
-    """Layered web-application architecture; straight arrows between layers."""
-    s = SVG(1500, 900, "", "")
-    s.band(42, 75, 1416, 125, "PRESENTATION")
-    s.rect(75, 112, 1350, 58, "React + TypeScript workbench", [
-        "Prompt / benchmark · contract · test review · code · verify · repair · optimize · results",
-    ], WHITE, font=14, weight=700)
+    """Large, portrait layered architecture with legible labels and connectors."""
+    s = SVG(1100, 1500, "", "")
+    left, width = 55, 990
+    s.band(left, 48, width, 190, "PRESENTATION")
+    s.rect(95, 100, 910, 120, "React + TypeScript workbench", [
+        "Prompt / benchmark · contract · test review · code",
+        "verify · repair · optimize · results",
+    ], WHITE, font=24, weight=700)
 
-    s.band(42, 225, 1416, 170, "APPLICATION SERVICES")
-    s.rect(68, 272, 320, 88, "API and orchestration", ["ASP.NET Core · request validation", "generation / repair coordination"], WHITE, font=13, weight=700)
-    s.rect(414, 272, 320, 88, "LLM integration", ["Provider adapters · prompt construction", "generation and repair requests"], WHITE, font=13, weight=700)
-    s.rect(760, 272, 320, 88, "Benchmark services", ["Task catalogue · suite metadata", "run summaries and API endpoints"], WHITE, font=13, weight=700)
-    s.rect(1106, 272, 320, 88, "Browser optimization", ["Web Worker · Pyodide / WebAssembly", "AST transforms · differential checks"], WHITE, font=13, weight=700)
+    s.band(left, 292, width, 290, "APPLICATION SERVICES")
+    s.rect(95, 360, 430, 88, "API and orchestration", ["ASP.NET Core · validation", "Generation / repair coordination"], WHITE, font=22, weight=700)
+    s.rect(575, 360, 430, 88, "LLM integration", ["Provider adapters · prompts", "Generation / repair requests"], WHITE, font=22, weight=700)
+    s.rect(95, 466, 430, 88, "Benchmark services", ["Task catalogue · suites", "API endpoints · run summaries"], WHITE, font=22, weight=700)
+    s.rect(575, 466, 430, 88, "Browser optimization", ["Pyodide worker · AST transforms", "Differential checks · WebAssembly"], WHITE, font=22, weight=700)
 
-    s.band(42, 420, 1416, 145, "VERIFICATION")
-    s.rect(110, 462, 600, 75, "Python execution runtime", ["Server-managed subprocess / temporary workspace · pytest · Hypothesis when supported"], WHITE, font=13, weight=700)
-    s.rect(790, 462, 600, 75, "Verification gates", ["Locked suite · import / runtime / resource gates · applicable static and property checks"], WHITE, font=13, weight=700)
+    s.band(left, 656, width, 190, "VERIFICATION")
+    s.rect(95, 716, 430, 94, "Python execution runtime", ["Managed subprocess · temp workspace", "pytest · Hypothesis when supported"], WHITE, font=20, weight=700)
+    s.rect(575, 716, 430, 94, "Verification gates", ["Locked-suite and resource gates", "Static / property checks when applicable"], WHITE, font=20, weight=700)
 
-    s.band(42, 590, 1416, 135, "DATA")
-    s.rect(110, 628, 600, 65, "Neon PostgreSQL / EF Core", ["Web accounts · generation snapshots · verification and optimization audit"], WHITE, font=13, weight=700)
-    s.rect(790, 628, 600, 65, "Shared benchmark and taxonomy resources", ["HumanEval+ · MBPP+ · APPS+ · taxonomy and JSON configuration"], WHITE, font=13, weight=700)
+    s.band(left, 920, width, 190, "DATA")
+    s.rect(95, 980, 430, 94, "Web database", ["Neon PostgreSQL · EF Core", "Accounts, snapshots, audit records"], WHITE, font=22, weight=700)
+    s.rect(575, 980, 430, 94, "Benchmarks and taxonomy", ["HumanEval+ · MBPP+ · APPS+", "taxonomy and JSON configuration"], WHITE, font=22, weight=700)
 
-    s.band(42, 750, 1416, 112, "EXTERNAL SYSTEMS")
-    s.rect(75, 780, 410, 55, "LLM APIs", ["Generation and repair"], PALE2, font=13, weight=700)
-    s.rect(545, 780, 410, 55, "Identity / messaging", ["Google / GitHub OAuth · email / SMS OTP"], PALE2, font=13, weight=700)
-    s.rect(1020, 780, 395, 55, "Hosting", ["Vercel frontend · Render API · Neon database"], PALE2, font=13, weight=700)
+    s.band(left, 1184, width, 220, "EXTERNAL SYSTEMS")
+    s.rect(85, 1254, 290, 112, "LLM APIs", ["Generation and repair"], PALE2, font=20, weight=700)
+    s.rect(405, 1254, 290, 112, "Identity / messaging", ["Google / GitHub OAuth", "email / SMS OTP"], PALE2, font=20, weight=700)
+    s.rect(725, 1254, 290, 112, "Hosting", ["Vercel frontend", "Render API · Neon database"], PALE2, font=20, weight=700)
 
-    # The inter-layer flow is deliberately straight, vertical, and centered.
-    for y1, y2 in ((200, 225), (395, 420), (565, 590), (725, 750)):
-        s.line(750, y1, 750, y2)
+    # Prominent straight vertical connectors emphasize flow between every layer.
+    for y1, y2 in ((238, 292), (582, 656), (846, 920), (1110, 1184)):
+        s.line(550, y1, 550, y2, width=4)
     s.save("software_architecture")
 
 def sequence():
