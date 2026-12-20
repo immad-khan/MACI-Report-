@@ -304,7 +304,7 @@ or controller.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.99\textwidth]
-    {figures/chapter4/software_architecture.png}
+    {figures/chapter4/software_architecture.pdf}
     \caption{Software architecture of MACI/VeriFlow, showing the client,
     application, execution, persistence, and external-service tiers}
     \label{fig:software_architecture}
@@ -382,7 +382,7 @@ physically connected.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.99\textwidth]
-    {figures/chapter4/entity_relationship_diagram.png}
+    {figures/chapter4/persistence_model.pdf}
     \caption{Entity relationship diagram for the PostgreSQL web store and the
     independent SQLite experiment store}
     \label{fig:entity_relationship_diagram}
@@ -398,7 +398,7 @@ separate document database.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]
-    {figures/chapter4/database_schema.png}
+    {figures/chapter4/postgres_schema.pdf}
     \caption{Logical database schema of the PostgreSQL web persistence layer}
     \label{fig:database_schema}
 \end{figure}
@@ -465,12 +465,19 @@ CREATE TABLE optimization_runs (
 );
 \end{lstlisting}
 
-\subsubsection*{Sequence Diagrams}
+\subsubsection*{System Sequence Diagram}
 
-Sequence diagrams describe the runtime interaction among users, interface
-components, controllers, services, execution environments, and persistence
-components. The following diagrams correspond to the principal operational
-epics identified in Chapter 3.
+The system sequence diagram below follows the system-boundary style and
+summarizes the main request/response path and its principal alternatives. It
+shows where bounded repair and optional optimization occur without implying
+that every optional check applies to every task.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/chapter4/system_sequence.pdf}
+    \caption{System sequence for generation, verification, bounded repair, and optional optimization}
+    \label{fig:system_sequence_overview}
+\end{figure}
 
 \noindent\textbf{User authentication, OAuth 2.0, and OTP verification.}
 The social-login branch obtains a Google access token or GitHub authorization
@@ -479,29 +486,11 @@ registration branch validates user details, dispatches a six-digit OTP, checks
 its validity and expiry, and creates the applicable local and backend account
 records. Browser session creation follows the successful authentication flow.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/seq01_authentication.png}
-    \caption{Sequence diagram for user authentication, OAuth 2.0, and OTP
-    verification}
-    \label{fig:seq_authentication}
-\end{figure}
-
 \noindent\textbf{Task specification and interface-contract extraction.}
 Benchmark mode retrieves a configured problem and its pre-locked evaluation
 suite. Freeform mode sends the prompt to the interface-extraction service,
 parses the returned contract, and allows the developer to review and edit it
 before confirmation.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/seq02_task_contract.png}
-    \caption{Sequence diagram for task specification, benchmark selection, and
-    interface-contract extraction}
-    \label{fig:seq_task_contract}
-\end{figure}
 
 \noindent\textbf{Independent test generation, stub validation, and locking.}
 For freeform tasks, candidate pytest tests are generated without solution code.
@@ -510,30 +499,12 @@ against a non-implemented stub. After successful validation and user
 confirmation, the normalized test suite and its SHA-256 digest are stored for
 subsequent read-only use.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/seq03_test_lock.png}
-    \caption{Sequence diagram for isolated test generation, stub validation,
-    and SHA-256 test locking}
-    \label{fig:seq_test_lock}
-\end{figure}
-
 \noindent\textbf{Code synthesis and verification.}
 Code generation receives the prompt and confirmed interface but not the locked
 evaluation tests. The generated files are displayed in the code explorer and
 submitted for verification. The backend reapplies the server-side locked suite,
 executes the core and supplementary checks, recomputes the verdict, records the
 run, and returns the diagnostic response.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/seq04_generation_verification.png}
-    \caption{Sequence diagram for code synthesis and the 12-check verification
-    pipeline}
-    \label{fig:seq_generation_verification}
-\end{figure}
 
 \noindent\textbf{Taxonomy-guided bounded repair.}
 Each repair request begins by restoring the applicable locked-test context and
@@ -542,14 +513,6 @@ and incorporated into a critique prompt. The returned candidate is parsed,
 protected against test-file modification, and re-verified before its iteration
 and bug-evolution evidence are returned.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/seq05_repair.png}
-    \caption{Sequence diagram for taxonomy-guided bounded iterative repair}
-    \label{fig:seq_repair}
-\end{figure}
-
 \noindent\textbf{Performance optimization and locked re-verification.}
 The browser worker performs AST analysis, growth evaluation, transformation,
 and differential testing. A candidate that satisfies the worker-side gates is
@@ -557,29 +520,11 @@ then submitted to locked backend verification. Only a candidate receiving the
 required verified outcome is applied; otherwise, the pre-optimization code is
 retained.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/seq06_optimization.png}
-    \caption{Sequence diagram for Pyodide performance optimization and locked
-    backend re-verification}
-    \label{fig:seq_optimization}
-\end{figure}
-
 \noindent\textbf{Pipeline persistence, history restoration, and export.}
 Active pipeline state is written to browser storage and can also be persisted
 as a backend snapshot. History restoration retrieves the serialized state,
 while the results stage renders the available Original, Repair~1, and Repair~2
 snapshots. Reports are generated through browser download and print facilities.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/seq07_history_results.png}
-    \caption{Sequence diagram for pipeline persistence, history restoration,
-    and report export}
-    \label{fig:seq_history_results}
-\end{figure}
 
 \subsection{NoSQL Databases}
 
@@ -674,10 +619,18 @@ pipeline-defined Verification Score.
 \section{Workflow Diagrams}
 
 A workflow describes the activities and decision points required to complete a
-system process. Whereas the sequence diagrams emphasize component-to-component
-messages, the following workflows emphasize user choices, validation branches,
-and the conditions under which the pipeline advances, retries, or retains a
-previous code snapshot.
+system process. The diagram below emphasizes the major user choices, validation
+branches, and conditions under which the pipeline advances, retries, or retains
+a previous code snapshot. It focuses on generation, verification, repair, and
+optimization; authentication, task setup, and persistence are covered in their
+respective text sections.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/verification_workflow.pdf}
+    \caption{Black-and-white workflow for generation, verification, bounded repair, and optimization}
+    \label{fig:workflow_overview}
+\end{figure}
 
 \subsection{User Registration, OAuth 2.0, and OTP Workflow}
 
@@ -690,17 +643,6 @@ selects email or SMS delivery, dispatches a six-digit OTP, and checks its
 validity, expiry, and attempt budget. Invalid email login attempts produce an
 error or password-recovery option rather than an authenticated session.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[
-        width=\textwidth,
-        height=0.84\textheight,
-        keepaspectratio
-    ]{figures/chapter4/wf01_authentication.png}
-    \caption{User registration, OAuth 2.0, login, and OTP verification workflow}
-    \label{fig:wf_authentication}
-\end{figure}
-
 \subsection{Task Input, Benchmark Selection, and Interface-Contract Workflow}
 
 The developer either selects a benchmark problem or enters a freeform task.
@@ -710,14 +652,6 @@ prompt is submitted for interface extraction. The developer reviews or edits
 the extracted function or CLI contract and confirms it before independent test
 generation. Invalid or incomplete input remains at the applicable input or
 contract-review stage.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/wf02_task_contract.png}
-    \caption{Task input, benchmark selection, and interface-contract workflow}
-    \label{fig:wf_task_contract}
-\end{figure}
 
 \subsection{Test Generation, Stub Validation, and SHA-256 Locking Workflow}
 
@@ -730,15 +664,6 @@ validation problems. Once the suite satisfies the configured locking policy,
 the backend normalizes it, computes its SHA-256 digest, and stores the locked
 suite. Benchmark tasks instead display their pre-locked evaluation
 configuration.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/wf03_test_lock.png}
-    \caption{Independent test generation, stub validation, and SHA-256 locking
-    workflow}
-    \label{fig:wf_test_lock}
-\end{figure}
 
 \subsection{Code Synthesis and Verification Workflow}
 
@@ -753,14 +678,6 @@ verdict may be \texttt{VERIFIED}, \texttt{FAIL}, \texttt{NOT\_VERIFIED}, or
 unresolved candidate is presented for repair or further inspection. Tool
 failure or incomplete evidence is not treated as successful verification.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/wf04_generation_verification.png}
-    \caption{Code synthesis and multi-technique verification workflow}
-    \label{fig:wf_generation_verification}
-\end{figure}
-
 \subsection{Taxonomy-Guided Bounded Repair Workflow}
 
 The developer explicitly initiates Repair Iteration~1. The backend verifies the
@@ -772,14 +689,6 @@ the iteration budget permits, the developer may initiate Iteration~2. No third
 iteration is offered within the same configured run. The user can compare the
 available snapshots, inspect bug evolution, and select the candidate to carry
 forward.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/wf05_repair.png}
-    \caption{Taxonomy-guided bounded repair workflow with $k=2$}
-    \label{fig:wf_repair}
-\end{figure}
 
 \subsection{Performance Optimization and Re-Verification Workflow}
 
@@ -793,14 +702,6 @@ candidate undergoes locked backend re-verification and is applied only when the
 required verified verdict is obtained. The user can revert to the exact
 pre-optimization snapshot.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/wf06_optimization.png}
-    \caption{Pyodide performance optimization and re-verification workflow}
-    \label{fig:wf_optimization}
-\end{figure}
-
 \subsection{Results, History Persistence, and Report Export Workflow}
 
 Throughout the pipeline, the active draft is retained in browser storage and
@@ -811,14 +712,6 @@ snapshots where available. The user can export a Markdown session dossier or a
 print-ready PDF. The optimization stage additionally provides JSON snapshot
 and print/PDF export options. Incomplete, failed, or unresolved stages remain
 identifiable in the restored or exported session.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figures/chapter4/wf07_results_history.png}
-    \caption{Results comparison, pipeline history, and report-export workflow}
-    \label{fig:wf_results_history}
-\end{figure}
 
 \section{Third-Party Dependencies}
 

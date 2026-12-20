@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="700.0" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">Persistence Model — Web Application and Research Runner</text>
+<text x="700.0" y="69" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#555b62">Two independent persistence stores; relationships reflect the current EF model and SQLite DDL</text>
+<rect x="45" y="100" width="635" height="680" rx="12" fill="#f3f4f5" stroke="#30343a" stroke-width="2"/>
+<text x="65" y="125" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">WEB APPLICATION — PostgreSQL / EF CORE</text>
+<rect x="720" y="100" width="635" height="680" rx="12" fill="#f3f4f5" stroke="#30343a" stroke-width="2"/>
+<text x="740" y="125" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">EXPERIMENT RUNNER — SQLITE</text>
+<rect x="80" y="160" width="260" height="155" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="80" y="160" width="260" height="34" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="210.0" y="182.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">users</text>
+<text x="92" y="218" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PK Id</text>
+<text x="92" y="237" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">Name, Email (unique), Phone</text>
+<text x="92" y="256" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PasswordHash, Provider / ProviderId</text>
+<text x="92" y="275" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">LLM settings + timestamps</text>
+<rect x="380" y="160" width="260" height="175" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="380" y="160" width="260" height="34" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="510.0" y="182.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">audit_generations</text>
+<text x="392" y="218" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PK Id</text>
+<text x="392" y="237" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">Prompt, model, provider</text>
+<text x="392" y="256" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">GeneratedFilesJson</text>
+<text x="392" y="275" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PipelineStateJson / stage</text>
+<text x="392" y="294" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">UserId (logical; no FK mapped)</text>
+<rect x="80" y="400" width="260" height="175" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="80" y="400" width="260" height="34" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="210.0" y="422.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">verification_runs</text>
+<text x="92" y="458" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PK Id</text>
+<text x="92" y="477" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">OverallVerdict, PassRate</text>
+<text x="92" y="496" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">passed / failed / skipped counts</text>
+<text x="92" y="515" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">TechniquesJson, MetricsJson</text>
+<text x="92" y="534" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">CreatedAt</text>
+<rect x="380" y="400" width="260" height="155" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="380" y="400" width="260" height="34" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="510.0" y="422.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">optimization_runs</text>
+<text x="392" y="458" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PK Id</text>
+<text x="392" y="477" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">OriginalPrompt</text>
+<text x="392" y="496" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">IterationsJson</text>
+<text x="392" y="515" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">RepairSuccessRate</text>
+<text x="392" y="534" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">CreatedAt</text>
+<text x="360" y="665" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555b62">No relationships are configured between these four web entities in the current EF model.</text>
+<rect x="755" y="160" width="260" height="155" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="755" y="160" width="260" height="34" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="885.0" y="182.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">experiment_runs</text>
+<text x="767" y="218" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PK run_id</text>
+<text x="767" y="237" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">created_at, model, mode</text>
+<text x="767" y="256" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">iterations, seed</text>
+<text x="767" y="275" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">config_json</text>
+<rect x="1055" y="360" width="260" height="175" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="1055" y="360" width="260" height="34" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="1185.0" y="382.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">problem_runs</text>
+<text x="1067" y="418" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PK problem_run_id</text>
+<text x="1067" y="437" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">FK run_id</text>
+<text x="1067" y="456" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">benchmark, problem_id</text>
+<text x="1067" y="475" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">pass / round / bug labels</text>
+<text x="1067" y="494" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">duration, completed_at</text>
+<rect x="755" y="560" width="260" height="175" rx="2" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<rect x="755" y="560" width="260" height="34" rx="2" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="885.0" y="582.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">problem_rounds</text>
+<text x="767" y="618" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">PK round_id</text>
+<text x="767" y="637" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">FK problem_run_id</text>
+<text x="767" y="656" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">round_number, prompt / response</text>
+<text x="767" y="675" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">code_snapshot, pass / bug data</text>
+<text x="767" y="694" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#17191c">tokens, duration, created_at</text>
+<path d="M 1015 238 H 1035 V 405 H 1055" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1035" y="320" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">1 → many</text>
+<path d="M 1055 445 H 1035 V 645 H 1015" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1035" y="555" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">1 → many</text>
+<text x="1038" y="745" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#555b62">SQLite foreign keys are defined in SqliteExperimentStorage.cs.</text>
+</svg>

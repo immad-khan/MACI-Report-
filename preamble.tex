@@ -17,18 +17,13 @@
 \usepackage{listings}
 
 \usepackage{newtxtext,newtxmath}
-\usepackage{graphicx}        % for \includegraphics
 \renewcommand{\thefigure}{\thesection.\arabic{figure}}
-\usepackage[table]{xcolor}   % for \cellcolor / \columncolor
-\usepackage{array}           % for >{...} column spec
 \usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \addbibresource{references.bib}
 %\renewcommand{\baselinestretch}{1.5}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
-
-\usepackage{titlesec}
 
 \titleformat{\chapter}[block]
   {\normalfont\LARGE\bfseries}
@@ -47,6 +42,10 @@
 \setcounter{tocdepth}{3}      % optional: include subsubsections in ToC
 \usepackage{enumitem}
 \usepackage{colortbl}
+\usepackage{adjustbox}
+\usepackage{pgfgantt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
 
 % Given--When--Then acceptance criteria
 \newcommand{\Acceptance}[3]{%

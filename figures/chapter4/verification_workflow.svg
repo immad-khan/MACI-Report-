@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1350" viewBox="0 0 1200 1350">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="600.0" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">Generate–Verify–Repair–Optimize Workflow</text>
+<text x="600.0" y="69" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#555b62">White-background monochrome workflow aligned with the current workbench and verification gates</text>
+<rect x="330" y="95" width="540" height="70" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="125.24000000000001" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Choose prompt or benchmark</text>
+<text x="600.0" y="144.28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Provide task and confirm interface contract</text>
+<rect x="290" y="200" width="620" height="72" rx="7" fill="#f3f4f5" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="231.23999999999998" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Prepare evaluation suite</text>
+<text x="600.0" y="250.27999999999997" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Custom tests are validated / locked; benchmarks use prepared suites</text>
+<rect x="290" y="305" width="620" height="72" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="336.24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Generate candidate</text>
+<text x="600.0" y="355.28000000000003" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">The hidden benchmark oracle is not sent to the LLM</text>
+<rect x="290" y="410" width="620" height="78" rx="7" fill="#f3f4f5" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="444.24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Backend verification</text>
+<text x="600.0" y="463.28000000000003" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Locked tests + blocking checks; applicable optional checks</text>
+<line x1="600" y1="165" x2="600" y2="200" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="272" x2="600" y2="305" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="377" x2="600" y2="410" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="488" x2="600" y2="518" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<polygon points="600,518.0 765.0,570 600,622.0 435.0,570" fill="#e8eaec" stroke="#30343a" stroke-width="2"/>
+<text x="600" y="575" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Baseline VERIFIED?</text>
+<rect x="35" y="635" width="345" height="72" rx="7" fill="#f3f4f5" stroke="#30343a" stroke-width="1.7"/>
+<text x="207.5" y="666.24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">FAIL / ERROR / NOT VERIFIED</text>
+<text x="207.5" y="685.28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Show diagnostics; do not claim success</text>
+<rect x="25" y="755" width="275" height="104" rx="7" fill="#f3f4f5" stroke="#30343a" stroke-width="1.7"/>
+<text x="162.5" y="783.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Developer-requested repair</text>
+<text x="162.5" y="802.24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Keep suite locked</text>
+<text x="162.5" y="821.2800000000001" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Enforce iteration budget</text>
+<text x="162.5" y="840.32" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Reverify each candidate</text>
+<path d="M 435 570 H 380 V 671" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="402" y="558" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">No</text>
+<path d="M 207 707 V 730 H 170 V 755" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="78" y="748" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#555b62">If budget remains</text>
+<path d="M 25 807 H 12 V 449 H 290" fill="none" stroke="#17191c" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<polygon points="600,684.0 755.0,730 600,776.0 445.0,730" fill="#e8eaec" stroke="#30343a" stroke-width="2"/>
+<text x="600" y="735" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Optimize?</text>
+<path d="M 600 622 V 684" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="625" y="663" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<rect x="830" y="690" width="330" height="82" rx="7" fill="#f3f4f5" stroke="#30343a" stroke-width="1.7"/>
+<text x="995.0" y="716.72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Use verified baseline</text>
+<text x="995.0" y="735.76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Optimization skipped; show results</text>
+<text x="995.0" y="754.8000000000001" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">and evidence</text>
+<path d="M 755 730 H 830" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="790" y="714" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">No</text>
+<rect x="315" y="830" width="570" height="82" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="866.24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Browser worker</text>
+<text x="600.0" y="885.28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">AST transformations · differential checks · measured A/B timing</text>
+<path d="M 600 776 V 830" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="625" y="810" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<rect x="315" y="940" width="570" height="78" rx="7" fill="#f3f4f5" stroke="#30343a" stroke-width="1.7"/>
+<text x="600.0" y="974.24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Backend locked-suite retest</text>
+<text x="600.0" y="993.28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Reuse the same locked test reference</text>
+<line x1="600" y1="912" x2="600" y2="940" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<polygon points="600,1024.0 755.0,1070 600,1116.0 445.0,1070" fill="#e8eaec" stroke="#30343a" stroke-width="2"/>
+<text x="600" y="1075" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Retest VERIFIED?</text>
+<line x1="600" y1="1018" x2="600" y2="1024" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="60" y="1175" width="470" height="82" rx="7" fill="#f3f4f5" stroke="#30343a" stroke-width="1.7"/>
+<text x="295.0" y="1211.24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Retest failed / incomplete</text>
+<text x="295.0" y="1230.28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Retain original verified baseline; reject rewrite</text>
+<rect x="670" y="1175" width="470" height="82" rx="7" fill="#f3f4f5" stroke="#30343a" stroke-width="1.7"/>
+<text x="905.0" y="1211.24" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Apply verified optimization</text>
+<text x="905.0" y="1230.28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">Record candidate and its verification / timing evidence</text>
+<path d="M 445 1070 H 295 V 1175" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="350" y="1052" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">No</text>
+<path d="M 755 1070 H 905 V 1175" fill="none" stroke="#17191c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="850" y="1052" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555b62">Yes</text>
+<text x="600" y="1305" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555b62">A failing baseline cannot be upgraded by optimization; missing or skipped required evidence is not a pass.</text>
+</svg>

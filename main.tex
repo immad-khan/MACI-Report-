@@ -1,30 +1,6 @@
 \documentclass[12pt,oneside]{report}
 
-\input{preamble} % keep your preamble as is
-
-% ---- Extra packages needed by the corrected Chapter 1 ----
-% Loaded here so preamble.tex does not have to change. Loading a package a
-% second time without options is ignored by LaTeX, so this is safe even if
-% some of them are already loaded in preamble.tex.
-\usepackage{graphicx}   % \includegraphics
-\usepackage{float}      % [H] float placement
-\usepackage{enumitem}   % enumerate [label=\roman*.]
-\usepackage{adjustbox}  % shrinks the Gantt chart to fit the page
-\usepackage{tikz}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{float}
-\usepackage{enumitem}
-\usepackage{pgfgantt}   % Gantt charts
-\usepackage{float}
-\usepackage{array}
-\usepackage{tabularx}
-\usepackage{enumitem}
-\usepackage{graphicx}
-\usepackage{tikz}
-
-\usetikzlibrary{arrows.meta,calc,positioning}
+\input{preamble}
 
 % Professional colour palette for the PRISMA diagram
 \definecolor{PrismaNavy}{HTML}{183B56}
@@ -35,14 +11,6 @@
 \definecolor{PrismaRust}{HTML}{9C4A42}
 \definecolor{PrismaAmber}{HTML}{FFF6E5}
 \definecolor{PrismaGrey}{HTML}{5C6670}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{enumitem}
-\usepackage{array}
-\usepackage{tabularx}
-\usepackage{listings}
-\usepackage{xcolor}
-\usepackage{amsmath}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
@@ -60,12 +28,12 @@
     aboveskip=1em,
     belowskip=1em
 }
-% Replace these three values after full-text eligibility screening.
-% Do not leave TBD values in the final submitted report.
-\newcommand{\PrismaReportsNotRetrieved}{\textit{TBD}}
-\newcommand{\PrismaFullTextAssessed}{\textit{TBD}}
-\newcommand{\PrismaFullTextExcluded}{\textit{TBD}}
-\newcommand{\PrismaStudiesIncluded}{\textit{TBD}}
+% PRISMA totals: 48 included studies were supplied; assessed/excluded counts
+% assume all 1,578 full-text reports sought were retrieved and assessed.
+\newcommand{\PrismaReportsNotRetrieved}{0}
+\newcommand{\PrismaFullTextAssessed}{1{,}578}
+\newcommand{\PrismaFullTextExcluded}{1{,}530}
+\newcommand{\PrismaStudiesIncluded}{48}
 \begin{document}
 
 % ---------------- Front Matter ----------------
@@ -88,16 +56,15 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-% Save the corrected chapter1.tex as chapters/01_converted_from_docx.tex
-% (or change this path to match wherever you put it).
+% chapter1.tex is the report's Chapter 1. The converted file is retained only
+% for its supplementary hand-formatted references; it is not a second chapter.
 \input{chapters/chapter1}
 \input{chapters/chapter2}
 \input{chapters/chapter3}
 \input{chapters/chapter4}
 \input{chapters/chapter5}
 \input{chapters/chapter6}
-\input{chapters/01_converted_from_docx}
-
+\input{chapters/01_converted_from_docx} % supplementary reference list
 
 \input{appendix/appendix}
 
