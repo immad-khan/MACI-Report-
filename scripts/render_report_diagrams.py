@@ -70,12 +70,12 @@ class SVG:
         self.parts.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="{FONT}" font-size="{size}" font-weight="{weight}" fill="{color}">{escape(value)}</text>')
 
     def actor(self, x, y, label):
-        self.parts.append(f'<circle cx="{x}" cy="{y}" r="13" fill="#fff" stroke="{INK}" stroke-width="2"/>')
-        self.parts.append(f'<line x1="{x}" y1="{y+13}" x2="{x}" y2="{y+48}" stroke="{INK}" stroke-width="2"/>')
-        self.parts.append(f'<line x1="{x-19}" y1="{y+26}" x2="{x+19}" y2="{y+26}" stroke="{INK}" stroke-width="2"/>')
-        self.parts.append(f'<line x1="{x}" y1="{y+48}" x2="{x-17}" y2="{y+72}" stroke="{INK}" stroke-width="2"/>')
-        self.parts.append(f'<line x1="{x}" y1="{y+48}" x2="{x+17}" y2="{y+72}" stroke="{INK}" stroke-width="2"/>')
-        self.text(x, y+94, label, 14, INK, "middle", True)
+        self.parts.append(f'<circle cx="{x}" cy="{y}" r="18" fill="#fff" stroke="{INK}" stroke-width="3"/>')
+        self.parts.append(f'<line x1="{x}" y1="{y+18}" x2="{x}" y2="{y+66}" stroke="{INK}" stroke-width="3"/>')
+        self.parts.append(f'<line x1="{x-27}" y1="{y+35}" x2="{x+27}" y2="{y+35}" stroke="{INK}" stroke-width="3"/>')
+        self.parts.append(f'<line x1="{x}" y1="{y+66}" x2="{x-24}" y2="{y+100}" stroke="{INK}" stroke-width="3"/>')
+        self.parts.append(f'<line x1="{x}" y1="{y+66}" x2="{x+24}" y2="{y+100}" stroke="{INK}" stroke-width="3"/>')
+        self.text(x, y+128, label, 20, INK, "middle", True)
 
     def save(self, stem, output_dir=OUT):
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -122,96 +122,87 @@ def architecture():
     s.save("software_architecture")
 
 def epic_sequences():
-    """Create one actor-to-system SSD for each of the eight requirements epics."""
+    """Create print-sized, portrait SSDs for the eight requirements epics."""
     output = Path(__file__).resolve().parents[1] / "figures" / "chapter4"
     cases = [
-        ("E1", "User Authentication, Profile, and Provider Configuration",
-         "Request account access", "Return available sign-in or registration flow",
+        ("E1", "Request account access", "Return available sign-in or registration flow",
          "Submit credentials, OTP, or OAuth result", "Validate identity and session state",
          "[identity valid]", "Return session state and open the workbench",
          "[invalid or expired]", "Return validation error; keep the user unauthenticated",
          "Account and provider state"),
-        ("E2", "Task Specification and Interface-Contract Management",
-         "Enter a task or select a benchmark", "Return task details and extracted contract",
+        ("E2", "Enter a task or select a benchmark", "Return task details and extracted contract",
          "Review or edit the interface contract", "Confirm the contract",
          "[contract valid]", "Save the contract and advance to test setup",
          "[contract missing or invalid]", "Return validation feedback and retain the task stage",
          "Confirmed task and contract"),
-        ("E3", "Test Generation, Validation, and Locking",
-         "Request independent test generation", "Return candidate tests without solution code",
+        ("E3", "Request independent test generation", "Return candidate tests without solution code",
          "Review tests and request validation / lock", "Validate against a stub and compute the digest",
          "[stub validation passes]", "Store the suite and SHA-256 digest",
          "[validation fails]", "Return diagnostics and do not lock the suite",
          "Locked-suite status and digest"),
-        ("E4", "Code Generation and Review",
-         "Request code for the confirmed task", "Return generated candidate files",
+        ("E4", "Request code for the confirmed task", "Return generated candidate files",
          "Inspect files or request regeneration", "Generate a replacement candidate",
          "[generation succeeds]", "Display the new candidate and its metadata",
          "[generation fails]", "Keep prior output and display the failure state",
          "Candidate files and stage state"),
-        ("E5", "Code Verification and Diagnostic Review",
-         "Start verification for a candidate", "Run locked tests and applicable checks",
+        ("E5", "Start verification for a candidate", "Run locked tests and applicable checks",
          "Request verification evidence", "Collect verdict, metrics, logs, and diagnostics",
          "[required checks pass]", "Mark the candidate eligible for the next stage",
          "[failure, unavailable, or error]", "Preserve the non-pass state and its evidence",
          "Verification record and next action"),
-        ("E6", "Bounded Taxonomy-Guided Repair",
-         "Request repair for a failed baseline", "Classify findings and prepare bounded feedback",
+        ("E6", "Request repair for a failed baseline", "Classify findings and prepare bounded feedback",
          "Review the candidate and request re-verification", "Reapply the locked suite and record the iteration",
          "[repair budget remains]", "Record the iteration and permit the next attempt",
          "[budget exhausted or still failing]", "Keep the unresolved result; do not mark it verified",
          "Repair history and verification result"),
-        ("E7", "Guarded Performance Optimization",
-         "Open optimization for a verified baseline", "Show eligible baseline and optimization controls",
+        ("E7", "Open optimization for a verified baseline", "Show eligible baseline and optimization controls",
          "Select a transformation and start the run", "Return worker analysis and differential-check outcome",
          "[backend retest passes]", "Apply the optimized candidate and record evidence",
          "[retest fails or is incomplete]", "Retain the original verified source",
          "Candidate, measurements, and applied / rejected state"),
-        ("E8", "Results, Export, and Pipeline History",
-         "Open results or request session history", "Return stored snapshots and pipeline state",
+        ("E8", "Open results or request session history", "Return stored snapshots and pipeline state",
          "Select a snapshot or request an export", "Generate a report or restore saved state",
          "[complete snapshot available]", "Return export or restore recorded artefacts",
          "[incomplete or failed snapshot]", "Preserve its status; do not imply completion",
          "Results, export, or resumed pipeline"),
     ]
-    for epic, title, request1, response1, request2, response2, guard1, result1, guard2, result2, finish in cases:
-        svg = SVG(1200, 900, "", "")
-        left, right = 130, 850
-        svg.actor(left, 56, "User")
-        svg.rect(660, 42, 380, 54, "VeriFlow system", fill=PALE2, font=18, weight=700)
-        svg.line(left, 130, left, 865, arrow=False, dashed=True, color=MID, width=1.5)
-        svg.line(right, 96, right, 865, arrow=False, dashed=True, color=MID, width=1.5)
+    for epic, request1, response1, request2, response2, guard1, result1, guard2, result2, finish in cases:
+        svg = SVG(1400, 1600, "", "")
+        left, right = 160, 1240
+        svg.actor(left, 58, "User")
+        svg.rect(970, 55, 350, 72, "VeriFlow system", fill=PALE2, font=24, weight=700)
+        svg.line(left, 190, left, 1560, arrow=False, dashed=True, color=MID, width=2)
+        svg.line(right, 127, right, 1560, arrow=False, dashed=True, color=MID, width=2)
         def msg(y, text, response=False):
             x1, x2 = (right, left) if response else (left, right)
-            svg.line(x1, y, x2, y, arrow=True, dashed=response, width=1.8)
-            svg.text((left + right) / 2, y - 9, text, 13, INK, "middle")
-        msg(175, request1)
-        msg(235, response1, True)
-        msg(300, request2)
-        msg(360, response2, True)
+            svg.line(x1, y, x2, y, arrow=True, dashed=response, width=3)
+            svg.text((left + right) / 2, y - 15, text, 23, INK, "middle")
+        msg(235, request1)
+        msg(335, response1, True)
+        msg(435, request2)
+        msg(535, response2, True)
         if epic == "E7":
-            # Centered opt fragment followed by a centered alt fragment.
-            svg.rect(90, 400, 800, 145, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
-            svg.rect(90, 400, 90, 32, "opt", fill=PALE2, radius=0, font=14, weight=700)
-            svg.text(205, 423, "[candidate passes worker-side differential checks]", 13, INK, bold=True)
-            msg(475, "Submit candidate for locked backend re-verification")
-            msg(520, "Return retest verdict", True)
-            alt_y, alt_h = 565, 220
+            svg.rect(90, 580, 1220, 275, "", fill=WHITE, stroke=BORDER, radius=0, dash="10 7")
+            svg.rect(90, 580, 110, 48, "opt", fill=PALE2, radius=0, font=21, weight=700)
+            svg.text(235, 613, "[worker-side differential checks pass]", 20, INK, bold=True)
+            msg(700, "Submit candidate for locked backend re-verification")
+            msg(790, "Return backend retest verdict", True)
+            alt_y, alt_h = 920, 500
+            branch1_y, divider, branch2_y = 1085, 1170, 1310
+            final_y = 1510
         else:
-            alt_y, alt_h = 410, 220
-        svg.rect(90, alt_y, 800, alt_h, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
-        svg.rect(90, alt_y, 90, 32, "alt", fill=PALE2, radius=0, font=14, weight=700)
-        svg.text(205, alt_y + 23, guard1, 13, INK, bold=True)
-        branch1_y = alt_y + 82
-        svg.line(right, branch1_y, left, branch1_y, arrow=True, dashed=True, width=1.8)
-        svg.text((left + right) / 2, branch1_y - 9, result1, 13, INK, "middle")
-        divider = alt_y + 115
-        svg.line(90, divider, 890, divider, arrow=False, dashed=True, color=MID, width=1.3)
-        svg.text(205, divider + 24, guard2, 13, INK, bold=True)
-        branch2_y = alt_y + 178
-        svg.line(right, branch2_y, left, branch2_y, arrow=True, dashed=True, width=1.8)
-        svg.text((left + right) / 2, branch2_y - 9, result2, 13, INK, "middle")
-        final_y = 830 if epic == "E7" else 715
+            alt_y, alt_h = 610, 570
+            branch1_y, divider, branch2_y = 785, 895, 1045
+            final_y = 1325
+        svg.rect(90, alt_y, 1220, alt_h, "", fill=WHITE, stroke=BORDER, radius=0, dash="10 7")
+        svg.rect(90, alt_y, 110, 48, "alt", fill=PALE2, radius=0, font=21, weight=700)
+        svg.text(235, alt_y + 34, guard1, 20, INK, bold=True)
+        svg.line(right, branch1_y, left, branch1_y, arrow=True, dashed=True, width=3)
+        svg.text((left + right) / 2, branch1_y - 15, result1, 21, INK, "middle")
+        svg.line(90, divider, 1310, divider, arrow=False, dashed=True, color=MID, width=2)
+        svg.text(235, divider + 34, guard2, 20, INK, bold=True)
+        svg.line(right, branch2_y, left, branch2_y, arrow=True, dashed=True, width=3)
+        svg.text((left + right) / 2, branch2_y - 15, result2, 21, INK, "middle")
         msg(final_y, f"Review results or continue: {finish}")
         svg.save(f"ssd_epic_{epic}", output)
 
