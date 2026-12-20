@@ -1,24 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1220" viewBox="0 0 1200 1220">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="600" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">E3 · Test Generation, Validation, and Locking</text>
-<rect x="160" y="80" width="880" height="150" rx="7" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="148.20000000000002" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">1. Prepare suite</text>
-<text x="600.0" y="175.40000000000003" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Generate custom tests independently or load benchmark suite</text>
-<line x1="600" y1="230" x2="600" y2="295" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="160" y="305" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="373.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">2. Review candidate tests</text>
-<text x="600.0" y="400.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Edit the freeform suite before validation</text>
-<line x1="600" y1="455" x2="600" y2="520" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="160" y="530" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="598.1999999999999" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">3. Check syntax and collection</text>
-<text x="600.0" y="625.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Return errors to review; do not lock invalid tests</text>
-<line x1="600" y1="680" x2="600" y2="745" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="160" y="755" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="823.1999999999999" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">4. Run against non-implemented stub</text>
-<text x="600.0" y="850.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Identify vacuous passes and validation failures</text>
-<line x1="600" y1="905" x2="600" y2="970" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="160" y="980" width="880" height="150" rx="7" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="1048.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">5. Lock validated suite</text>
-<text x="600.0" y="1075.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Normalize and store suite with its SHA-256 digest</text>
+<text x="750" y="55" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#17191c">E3 — Independent Test Generation, Stub Validation and Locking</text>
+<line x1="190.0" y1="290" x2="217.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="422.5" y1="290" x2="432.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="637.5" y1="290" x2="647.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="852.5" y1="290" x2="862.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1067.5" y1="290" x2="1077.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1282.5" y1="290" x2="1310.0" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="535" y1="367.0" x2="250" y2="599.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="392.5" y="483.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
+<line x1="965" y1="367.0" x2="1250" y2="599.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1107.5" y="483.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">Revise / runner error</text>
+<ellipse cx="105" cy="290" rx="85.0" ry="47.0" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<text x="105" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Confirmed task +</text>
+<text x="105" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">contract</text>
+<rect x="217.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="320" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Generate test draft</text>
+<text x="320" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">task and contract</text>
+<text x="320" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">only</text>
+<text x="320" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">no solution code</text>
+<polygon points="535,213.0 637.5,290 535,367.0 432.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<text x="535" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Tests parse and</text>
+<text x="535" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">are usable?</text>
+<text x="535" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">syntax /</text>
+<text x="535" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">structure check</text>
+<rect x="647.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="750" y="253.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Run stub validation</text>
+<text x="750" y="274.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">non-implemented stub;</text>
+<text x="750" y="295.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">collect</text>
+<text x="750" y="316.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">execution and vacuity</text>
+<text x="750" y="337.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">evidence</text>
+<polygon points="965,213.0 1067.5,290 965,367.0 862.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<text x="965" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Review and checks</text>
+<text x="965" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">pass?</text>
+<text x="965" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">user approves</text>
+<text x="965" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">suite</text>
+<path d="M 1077.5 237.0 C 1077.5 219.0 1282.5 219.0 1282.5 237.0 L 1282.5 343.0 C 1282.5 361.0 1077.5 361.0 1077.5 343.0 Z" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<path d="M 1077.5 237.0 C 1077.5 256.0 1282.5 256.0 1282.5 237.0" fill="none" stroke="#30343a" stroke-width="2"/>
+<text x="1180" y="253.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Normalize and hash</text>
+<text x="1180" y="274.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">suite</text>
+<text x="1180" y="295.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">SHA-256 digest;</text>
+<text x="1180" y="316.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">immutable</text>
+<text x="1180" y="337.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">locked test reference</text>
+<ellipse cx="1395" cy="290" rx="85.0" ry="47.0" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<text x="1395" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Suite locked</text>
+<text x="1395" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">reused downstream</text>
+<rect x="147.5" y="599.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="250" y="649.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Return parse feedback</text>
+<text x="250" y="670.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">edit or regenerate;</text>
+<text x="250" y="691.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">parse again</text>
+<rect x="1147.5" y="599.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="1250" y="649.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Review and revalidate</text>
+<text x="1250" y="670.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">tool errors are not</text>
+<text x="1250" y="691.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">passes</text>
 </svg>

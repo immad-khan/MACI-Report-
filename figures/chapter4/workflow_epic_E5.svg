@@ -1,24 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1220" viewBox="0 0 1200 1220">
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="600" y="48" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">E5 · Code Verification and Diagnostic Review</text>
-<rect x="160" y="80" width="880" height="150" rx="7" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="148.20000000000002" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">1. Select candidate and locked suite</text>
-<text x="600.0" y="175.40000000000003" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Use the server-held test reference</text>
-<line x1="600" y1="230" x2="600" y2="295" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="160" y="305" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="373.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">2. Run mandatory verification gates</text>
-<text x="600.0" y="400.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Execute the configured test and runtime checks</text>
-<line x1="600" y1="455" x2="600" y2="520" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="160" y="530" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="598.1999999999999" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">3. Run applicable supplementary checks</text>
-<text x="600.0" y="625.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Collect static, property, and metric evidence</text>
-<line x1="600" y1="680" x2="600" y2="745" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="160" y="755" width="880" height="150" rx="7" fill="#ffffff" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="823.1999999999999" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">4. Aggregate evidence and verdict</text>
-<text x="600.0" y="850.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Preserve errors, unavailable checks, and incomplete states</text>
-<line x1="600" y1="905" x2="600" y2="970" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
-<rect x="160" y="980" width="880" height="150" rx="7" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
-<text x="600.0" y="1048.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17191c">5. Present next action</text>
-<text x="600.0" y="1075.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17191c">Only a required passing verdict is eligible to continue</text>
+<text x="750" y="55" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#17191c">E5 — Verification and Diagnostic Review</text>
+<line x1="190.0" y1="290" x2="217.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="422.5" y1="290" x2="432.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="637.5" y1="290" x2="647.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="852.5" y1="290" x2="862.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1067.5" y1="290" x2="1077.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1282.5" y1="290" x2="1292.5" y2="290" stroke="#17191c" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="320" y1="367.0" x2="250" y2="599.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="285.0" y="483.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
+<line x1="965" y1="367.0" x2="1250" y2="599.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1107.5" y="483.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
+<line x1="1395" y1="367.0" x2="250" y2="819.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="822.5" y="593.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">Yes</text>
+<line x1="1395" y1="367.0" x2="1250" y2="819.0" stroke="#17191c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1322.5" y="593.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#555b62">No</text>
+<ellipse cx="105" cy="290" rx="85.0" ry="47.0" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<text x="105" y="295.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Select candidate</text>
+<polygon points="320,213.0 422.5,290 320,367.0 217.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<text x="320" y="255.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Candidate +</text>
+<text x="320" y="275.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">locked suite</text>
+<text x="320" y="295.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">ready?</text>
+<text x="320" y="315.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">snapshot and</text>
+<text x="320" y="335.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">digest match</text>
+<rect x="432.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="535" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Prepare isolated run</text>
+<text x="535" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">configured</text>
+<text x="535" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">environment and</text>
+<text x="535" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">limits</text>
+<rect x="647.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="750" y="253.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Execute configured</text>
+<text x="750" y="274.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">checks</text>
+<text x="750" y="295.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">mandatory gates and</text>
+<text x="750" y="316.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">applicable</text>
+<text x="750" y="337.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">supplementary checks</text>
+<polygon points="965,213.0 1067.5,290 965,367.0 862.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<text x="965" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Run complete</text>
+<text x="965" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">within limits?</text>
+<text x="965" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">capture status</text>
+<text x="965" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">for every check</text>
+<rect x="1077.5" y="224.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="1180" y="263.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Aggregate verdict and</text>
+<text x="1180" y="284.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">evidence</text>
+<text x="1180" y="305.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">tests, metrics, logs,</text>
+<text x="1180" y="326.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">diagnostics</text>
+<polygon points="1395,213.0 1497.5,290 1395,367.0 1292.5,290" fill="#e8eaec" stroke="#30343a" stroke-width="3"/>
+<text x="1395" y="265.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#17191c">Required gates</text>
+<text x="1395" y="285.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">pass?</text>
+<text x="1395" y="305.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">only this outcome</text>
+<text x="1395" y="325.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#17191c">permits VERIFIED</text>
+<rect x="147.5" y="599.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="250" y="638.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Return to</text>
+<text x="250" y="659.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">prerequisite</text>
+<text x="250" y="680.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">identify missing</text>
+<text x="250" y="701.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">candidate / lock</text>
+<rect x="1147.5" y="599.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="1250" y="638.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Record unresolved run</text>
+<text x="1250" y="659.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">timeout / crash /</text>
+<text x="1250" y="680.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">runner error</text>
+<text x="1250" y="701.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">is not a pass</text>
+<rect x="147.5" y="819.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="250" y="858.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Record VERIFIED</text>
+<text x="250" y="879.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">evidence</text>
+<text x="250" y="900.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">tie to snapshot and</text>
+<text x="250" y="921.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">digest</text>
+<rect x="1147.5" y="819.0" width="205" height="132" rx="12" fill="#ffffff" stroke="#30343a" stroke-width="3"/>
+<text x="1250" y="858.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17191c">Record FAIL /</text>
+<text x="1250" y="879.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">unresolved</text>
+<text x="1250" y="900.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">retain evidence;</text>
+<text x="1250" y="921.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#17191c">inspect or repair</text>
 </svg>
