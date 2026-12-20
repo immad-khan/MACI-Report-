@@ -65,7 +65,7 @@ depends on the final eligible-study set.
 
 The review was guided by the following research questions:
 
-\begin{enumerate}[label=\textbf{RQ\arabic*:},leftmargin=1.5cm]
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
     \item What significant studies reported within the review window have
     applied LLM-based approaches to code generation, bug detection and
     classification, verification and test generation, iterative self-repair,
@@ -101,39 +101,39 @@ principal contribution are assigned to the appropriate specialized category.
 Where necessary, secondary techniques are recorded during data extraction
 without double-counting the study as a distinct publication.
 
-\begin{enumerate}
-    \item \textbf{General:}
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
+    \item General:
     End-to-end or cross-activity approaches combining several activities, such
     as generation, execution-based verification, repair, and evaluation.
     Repository-level pipelines are included when their architecture is relevant
     to the single-agent perspective.
 
-    \item \textbf{Code Generation:}
+    \item Code Generation:
     Approaches whose principal contribution is generating code from a
     natural-language specification through prompting, structured reasoning,
     planning, in-context learning, or retrieval augmentation.
 
-    \item \textbf{Bug Detection and Classification:}
+    \item Bug Detection and Classification:
     Empirical studies, taxonomies, and classification schemes that characterize
     defects in LLM-generated or LLM-translated code. Observational taxonomy
     studies are distinguished from tools that automatically operationalize a
     taxonomy during repair.
 
-    \item \textbf{Verification and Test Generation:}
+    \item Verification and Test Generation:
     Approaches that establish or estimate program correctness before, or
     independently of, repair. These include generated tests, execution-based
     candidate selection, learned verifiers, runtime instrumentation,
     constraint checking, formal consistency checking, and benchmark test-suite
     augmentation.
 
-    \item \textbf{Iterative Self-Repair:}
+    \item Iterative Self-Repair:
     Methods in which faulty code is revised using feedback such as compiler
     diagnostics, failing tests, execution traces, static-analysis findings,
     natural-language critique, or previously generated candidates. Critical
     empirical evaluations of self-repair are also included because they
     identify conditions under which repair may be ineffective.
 
-    \item \textbf{Optimization and Security:}
+    \item Optimization and Security:
     Methods addressing execution efficiency, maintainability, code smells,
     vulnerability detection, secure prompting, security-oriented model
     adaptation, and mitigation of Common Weakness Enumerations (CWEs).
@@ -154,7 +154,9 @@ search used an abstract-only field restriction because the available search
 interface did not expose an equivalent combined field. Consequently, database
 counts reflect database-specific query capabilities rather than perfectly
 identical searches. The complete query strings and filters are retained in the
-review protocol to support audit and replication.
+    review protocol to support audit and replication. The database-specific
+    retrieval totals are summarized in Table~\ref{tab:database_search_results};
+    the combined count is gross retrievals before deduplication.
 
 \begin{table}[H]
     \centering
@@ -251,41 +253,41 @@ the basis of their title or abstract.
     % ---------------------------------------------------------
 
     \node[mainbox] (identified) {
-        \textbf{Records identified through database searching}\\[2pt]
+        Records identified through database searching\\[2pt]
         IEEE Xplore ($n=1{,}403$);
         SpringerLink ($n=2{,}224$);\\
         Elsevier ScienceDirect ($n=94$);
         ACM Digital Library ($n=268$)\\[3pt]
-        \textbf{Total gross retrievals: $n=3{,}989$}
+        Total gross retrievals: $n=3{,}989$
     };
 
     \node[mainbox, below=0.72cm of identified] (imported) {
-        \textbf{Records imported into Rayyan and retained after
-        deduplication}\\[2pt]
+        Records imported into Rayyan and retained after
+        deduplication\\[2pt]
         $n=3{,}009$ unique records; duplicate detection did not change
         the reported total
     };
 
     \node[mainbox, below=0.72cm of imported] (screened) {
-        \textbf{Records screened by title and abstract}\\[2pt]
+        Records screened by title and abstract\\[2pt]
         $n=3{,}009$\\
         Single-reviewer, AI-assisted pre-screening with human verification;
         uncertain records were conservatively advanced
     };
 
     \node[mainbox, below=0.72cm of screened] (sought) {
-        \textbf{Full-text reports sought for retrieval and eligibility
-        assessment}\\[2pt]
+        Full-text reports sought for retrieval and eligibility
+        assessment\\[2pt]
         $n=1{,}578$
     };
 
     \node[pendingbox, below=0.72cm of sought] (assessed) {
-        \textbf{Full-text reports assessed for eligibility}\\[2pt]
+        Full-text reports assessed for eligibility\\[2pt]
         $n$ = \PrismaFullTextAssessed
     };
 
     \node[includedbox, below=0.72cm of assessed] (included) {
-        \textbf{Studies included in the systematic literature review}\\[2pt]
+        Studies included in the systematic literature review\\[2pt]
         $n$ = \PrismaStudiesIncluded\\
         Final category assignments and aggregate technique frequencies
         are calculated from this eligible-study set
@@ -296,14 +298,14 @@ the basis of their title or abstract.
     % ---------------------------------------------------------
 
     \node[sidebox, right=1.15cm of imported] (notimported) {
-        \textbf{Records not imported into Rayyan}\\[2pt]
+        Records not imported into Rayyan\\[2pt]
         $n=980$\\
         Reported as unavailable for import because required title or
         abstract metadata were missing
     };
 
     \node[sidebox, right=1.15cm of screened] (screenexcluded) {
-        \textbf{Records excluded at title/abstract screening}\\[2pt]
+        Records excluded at title/abstract screening\\[2pt]
         $n=1{,}431$\\[2pt]
         {\scriptsize
         Off-topic: 1,009; surveys/reviews/position papers: 297;
@@ -311,12 +313,12 @@ the basis of their title or abstract.
     };
 
     \node[sidebox, right=1.15cm of sought] (notretrieved) {
-        \textbf{Full-text reports not retrieved}\\[2pt]
+        Full-text reports not retrieved\\[2pt]
         $n$ = \PrismaReportsNotRetrieved
     };
 
     \node[sidebox, right=1.15cm of assessed] (ftexcluded) {
-        \textbf{Full-text reports excluded, with reasons}\\[2pt]
+        Full-text reports excluded, with reasons\\[2pt]
         $n$ = \PrismaFullTextExcluded\\[2pt]
         Excluded for not meeting the review eligibility criteria; a
         reason-by-reason tally was not available in the screening record
@@ -383,33 +385,33 @@ Figure~\ref{fig:prisma_flow}.
 
 Study selection was based on the following six criteria:
 
-\begin{enumerate}
-    \item \textbf{Subject relevance:}
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
+    \item Subject relevance:
     The study had to address at least one review category and contribute to one
     or more research questions. Studies whose principal contribution was
     multi-agent orchestration were retained only as contrast literature.
 
-    \item \textbf{Publication period:}
+    \item Publication period:
     The publication had to fall within 2021--2025, apart from the two
     explicitly documented exceptions described above.
 
-    \item \textbf{Source and publication status:}
+    \item Source and publication status:
     The publication source and venue had to be traceable, and peer-review
     status had to be checked for studies included in the primary-study set.
 
-    \item \textbf{Substantive contribution:}
+    \item Substantive contribution:
     The study had to provide a clearly identifiable technical, empirical, or
     theoretical contribution. Negative results and critical evaluations were
     eligible because they are important for understanding the limitations of
     verification and self-repair.
 
-    \item \textbf{Strength of evaluation:}
+    \item Strength of evaluation:
     Empirical claims had to be supported by an identifiable evaluation method,
     such as benchmark experiments, human assessment, case studies, or ablation
     analysis. Relevant metrics included pass@$k$, repair success, coverage,
     vulnerability counts, execution efficiency, and cost.
 
-    \item \textbf{Duplicate or superseded reports:}
+    \item Duplicate or superseded reports:
     Duplicate records and multiple reports of the same study were consolidated,
     with the most complete applicable version retained. Distinct studies were
     not treated as duplicates merely because they investigated similar
@@ -429,7 +431,7 @@ techniques, verification and repair mechanisms, tools, and benchmarks. For
 verification and repair studies, the following additional fields were
 especially important:
 
-\begin{itemize}
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item the source of feedback, such as a compiler, visible tests, generated
     tests, runtime traces, static analysis, or model-generated critique;
 
@@ -881,7 +883,7 @@ claiming that improvement on one benchmark establishes general superiority.
 The defensible contribution of the project is consequently the design and
 empirical assessment of a modular combination of:
 
-\begin{itemize}
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item deterministic, multi-source verification;
     \item structured taxonomy-oriented repair feedback;
     \item a fixed two-iteration repair protocol;
@@ -897,14 +899,14 @@ empirical question rather than a guaranteed outcome.
 
 The following objectives are derived from the literature review:
 
-\begin{enumerate}
-    \item \textbf{Develop an integrated Python code-processing framework.}
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
+    \item Develop an integrated Python code-processing framework.
     Design and implement a modular single-agent pipeline in which an LLM
     generates and repairs code, while deterministic components perform
     verification, logging, supported transformations, and experimental
     orchestration.
 
-    \item \textbf{Implement structured verification and bug reporting.}
+    \item Implement structured verification and bug reporting.
     Develop a verifier that performs syntax checks, executes available tests
     in a restricted environment, applies selected CodeQL and Semgrep rules,
     and produces a structured report. Map observable evidence to the adopted
@@ -912,7 +914,7 @@ The following objectives are derived from the literature review:
     uncertain semantic diagnoses. Test-based verification will not be described
     as a formal proof of correctness.
 
-    \item \textbf{Implement bounded, feedback-guided repair.}
+    \item Implement bounded, feedback-guided repair.
     Provide the original requirement, candidate program, and structured
     verification report to the repair model for a maximum of two repair cycles.
     Preserve each intermediate candidate and record its test results, model
@@ -921,14 +923,14 @@ The following objectives are derived from the literature review:
     adding missing program logic will not be claimed as a generic heuristic
     operation.
 
-    \item \textbf{Implement correctness-revalidated optimization.}
+    \item Implement correctness-revalidated optimization.
     Apply predefined formatting or code-improvement transformations only when
     their behaviour is documented, and revalidate every transformed candidate.
     Use Radon for supported complexity and maintainability measurements and
     execution experiments for runtime evaluation. A transformation that causes
     previously passing checks to fail will not be accepted.
 
-    \item \textbf{Evaluate correctness and repair under controlled conditions.}
+    \item Evaluate correctness and repair under controlled conditions.
     Evaluate the framework on documented versions of HumanEval+/MBPP+ and RWPB,
     or explicitly justify any necessary benchmark substitution. Report raw
     generation pass@1, final pipeline pass@1, repair success among initially
@@ -936,7 +938,7 @@ The following objectives are derived from the literature review:
     to budget exhaustion. The pass@$k$ metric will be used only when multiple
     candidates are sampled using an appropriate evaluation procedure.
 
-    \item \textbf{Evaluate component contributions and computational cost.}
+    \item Evaluate component contributions and computational cost.
     Compare raw generation, execution-only repair, taxonomy-oriented repair,
     and the complete pipeline under equivalent model and execution settings
     where feasible. Conduct ablations of verification, feedback, and

@@ -31,7 +31,7 @@
         \fbox{%
             \parbox[c][0.23\textheight][c]{0.92\textwidth}{%
                 \centering
-                \textbf{Screenshot required}\par
+                Screenshot required\par
                 \smallskip
                 \small #2
             }%
@@ -142,7 +142,7 @@ service availability. \\
 \end{longtable}
 \endgroup
 
-\noindent\textbf{Step 1: Provision Neon Serverless PostgreSQL and Initialize the Schema}
+\noindentStep 1: Provision Neon Serverless PostgreSQL and Initialize the Schema
 
 The deployment procedure begins by creating a Neon PostgreSQL project and obtaining its SSL-enabled pooled connection string. The value is supplied to the backend through \texttt{DATABASE\_URL}; the connection resolver also supports \texttt{POSTGRES\_URL}. Connection credentials must be masked in deployment screenshots and must not be copied into the report.
 
@@ -163,7 +163,7 @@ This initialization mechanism is suitable for the current deployment procedure, 
 
 Figure~\ref{fig:deployment-neon} should document the Neon project and the database objects visible after backend initialization. Secret connection values should remain hidden. The screenshot provides evidence of the provisioned database, while actual application connectivity is checked separately through the backend health endpoint.
 
-\noindent\textbf{Step 2: Containerize the Backend Using the Multi-Stage Dockerfile}
+\noindentStep 2: Containerize the Backend Using the Multi-Stage Dockerfile
 
 The repository-root Dockerfile separates compilation from runtime execution. The first stage uses the .NET 10 SDK image to restore and publish the backend project. The second stage uses the smaller ASP.NET Core runtime image and adds Python and the verification dependencies required by the backend.
 
@@ -195,7 +195,7 @@ These two images serve different purposes. The production image hosts the API an
 
 Figure~\ref{fig:deployment-docker-build} should show the principal build stages without exposing environment values. A completed image build confirms that the application and dependencies were packaged successfully; it does not by itself confirm database connectivity or successful generated-code verification.
 
-\noindent\textbf{Step 3: Create and Configure the Render Docker Web Service}
+\noindentStep 3: Create and Configure the Render Docker Web Service
 
 A Render Web Service is connected to the GitHub repository
 \texttt{immad-khan/Code-Gen-Verf-Opt}. The repository root is retained as the build context, and the Dockerfile path is set to \texttt{./Dockerfile}. The service configuration uses the Docker runtime and \texttt{/api/health} as its health-check path.
@@ -214,7 +214,7 @@ The container listens on port 10000 by default, while the entrypoint respects Re
 
 Figure~\ref{fig:deployment-render-service} should record the service settings used for deployment. A standard Render Docker Web Service does not provide a nested Docker daemon for the backend. Consequently, the optional \texttt{veriflow-sandbox:3.11} container cannot simply be launched from inside this service. When Docker is unavailable, the current implementation uses its local-command path and the Python tools installed in the backend runtime image. The isolation implications of this fallback are discussed later in this chapter.
 
-\noindent\textbf{Step 4: Configure Backend Environment Variables on Render}
+\noindentStep 4: Configure Backend Environment Variables on Render
 
 Runtime configuration is supplied through Render environment variables rather than committed development \texttt{.env} files. At minimum, the backend requires its database configuration and an appropriate \texttt{ASPNETCORE\_ENVIRONMENT} value. OAuth and OTP features additionally require their respective credentials.
 
@@ -320,15 +320,15 @@ Identifies the backend URL requested by the scheduled keep-alive workflow. \\
 
 Figure~\ref{fig:deployment-render-environment} should display variable names rather than their values. After changing environment variables, the service must be redeployed or restarted according to the platform's configuration behaviour so that the running process receives the updated settings.
 
-\noindent\textbf{Step 5: Verify Backend Deployment, Database Health, and API Documentation}
+\noindentStep 5: Verify Backend Deployment, Database Health, and API Documentation
 
 After deployment, the backend root endpoint provides a basic liveness response and links to the health and Swagger locations. The operational checks are:
 
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Root liveness:} \texttt{GET /} is expected to return an online JSON response identifying the MACI Backend API and linking to \texttt{/swagger} and \texttt{/api/health}.
-    \item \textbf{Database health:} \texttt{GET /api/health}, also exposed through \texttt{/health}, checks PostgreSQL connectivity using \texttt{CanConnectAsync()} and reports the database state, host description, taxonomy version, and timestamp.
-    \item \textbf{Verification-tool health:} \texttt{GET /api/health/tools}, also exposed through \texttt{/health/tools}, checks the Python executable and required analysis tools. The supplied implementation returns an error response when a required tool check fails.
-    \item \textbf{API documentation:} \texttt{/swagger} exposes the Swagger/OpenAPI interface in the current configuration.
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
+    \item Root liveness: \texttt{GET /} is expected to return an online JSON response identifying the MACI Backend API and linking to \texttt{/swagger} and \texttt{/api/health}.
+    \item Database health: \texttt{GET /api/health}, also exposed through \texttt{/health}, checks PostgreSQL connectivity using \texttt{CanConnectAsync()} and reports the database state, host description, taxonomy version, and timestamp.
+    \item Verification-tool health: \texttt{GET /api/health/tools}, also exposed through \texttt{/health/tools}, checks the Python executable and required analysis tools. The supplied implementation returns an error response when a required tool check fails.
+    \item API documentation: \texttt{/swagger} exposes the Swagger/OpenAPI interface in the current configuration.
 \end{itemize}
 
 \begin{figure}[H]
@@ -357,7 +357,7 @@ Figure~\ref{fig:deployment-health} should pair the service logs with the actual 
 
 Figure~\ref{fig:deployment-tools-swagger} provides evidence that the runtime image contains the required analysis tools and that the API documentation is reachable. It does not establish that every verification technique will succeed for every generated program.
 
-\noindent\textbf{Step 6: Deploy the React and Vite Frontend on Vercel}
+\noindentStep 6: Deploy the React and Vite Frontend on Vercel
 
 The repository is imported into Vercel using the repository root as the project location. The supplied \texttt{vercel.json} selects the Vite framework, installs dependencies, executes the production build, and publishes the \texttt{dist} directory. Its SPA rewrite directs application routes to \texttt{index.html}.
 
@@ -376,7 +376,7 @@ The frontend build includes the landing, authentication, workbench, history, and
 
 Figure~\ref{fig:deployment-vercel-build} should document the build configuration before production validation. A successful frontend build confirms that the static application was generated, but backend integration and OAuth still require the environment and origin configuration described below.
 
-\noindent\textbf{Step 7: Configure Vercel Environment Variables and Production Routing}
+\noindentStep 7: Configure Vercel Environment Variables and Production Routing
 
 The Vercel project must define \texttt{VITE\_BACKEND\_URL} with the deployed Render backend URL. The Google and GitHub client identifiers are also configured where those authentication methods are enabled. The frontend API and authentication modules read these values at build time. The supplied production fallback points to the Render backend when an override is not provided, but an explicit environment variable is preferable for environment-specific deployment control.
 
@@ -395,7 +395,7 @@ Because Vite variables are incorporated into the client bundle, they must not be
 
 Figure~\ref{fig:deployment-vercel-environment} should identify the deployed frontend and its configured backend connection. Any ``Ready'' status must be read from the actual dashboard rather than inferred from the repository configuration.
 
-\noindent\textbf{Step 8: Configure OAuth Origins and Callbacks}
+\noindentStep 8: Configure OAuth Origins and Callbacks
 
 After the Vercel and Render URLs are available, the OAuth provider settings must be updated to match the deployed frontend.
 
@@ -403,7 +403,7 @@ For Google authentication, the OAuth client's authorized JavaScript origins incl
 
 The documented origins are:
 
-\begin{itemize}[leftmargin=*,nosep]
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item \url{http://localhost:5173}
     \item \url{http://localhost:5000}
     \item \url{https://code-gen-verf-opt-src.vercel.app}
@@ -424,14 +424,14 @@ Only origins required by the active deployment and development environments shou
 
 Figure~\ref{fig:deployment-oauth} documents provider-side routing configuration. It should be supplemented by an actual authentication check because an apparently correct origin entry does not prove that token exchange, callback handling, and backend persistence all succeed.
 
-\noindent\textbf{Step 9: Integrate Keep-Alive and Regression-Check Workflows}
+\noindentStep 9: Integrate Keep-Alive and Regression-Check Workflows
 
 The deployment includes two keep-alive mechanisms and a separate regression-check workflow.
 
-\begin{enumerate}[leftmargin=*,nosep]
-    \item \textbf{In-process keep-alive:} \texttt{KeepAliveService} is registered as a hosted background service. After its initial startup delay, it resolves \texttt{RENDER\_EXTERNAL\_URL} or \texttt{KEEP\_ALIVE\_URL} and requests \texttt{/api/health} every five minutes with the configured request timeout.
-    \item \textbf{External scheduled request:} \texttt{keep-alive.yml} runs on a ten-minute cron schedule and supports manual \texttt{workflow\_dispatch}. It sends a request to the URL formed from \texttt{RENDER\_BACKEND\_URL} and \texttt{/api/health}.
-    \item \textbf{Regression checks:} \texttt{check.yml} runs on pushes and pull requests. The web job uses Node.js 22 for dependency installation, type checking, tests, and the production build. The verification job uses Python 3.11 and .NET 10, installs the development and preparation requirements, runs Python tests, prepares the specified sample suites, and executes the .NET test solution.
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
+    \item In-process keep-alive: \texttt{KeepAliveService} is registered as a hosted background service. After its initial startup delay, it resolves \texttt{RENDER\_EXTERNAL\_URL} or \texttt{KEEP\_ALIVE\_URL} and requests \texttt{/api/health} every five minutes with the configured request timeout.
+    \item External scheduled request: \texttt{keep-alive.yml} runs on a ten-minute cron schedule and supports manual \texttt{workflow\_dispatch}. It sends a request to the URL formed from \texttt{RENDER\_BACKEND\_URL} and \texttt{/api/health}.
+    \item Regression checks: \texttt{check.yml} runs on pushes and pull requests. The web job uses Node.js 22 for dependency installation, type checking, tests, and the production build. The verification job uses Python 3.11 and .NET 10, installs the development and preparation requirements, runs Python tests, prepares the specified sample suites, and executes the .NET test solution.
 \end{enumerate}
 
 The principal web-side commands are:
@@ -458,7 +458,7 @@ Keep-alive requests can reduce hosting-tier idleness. They do not guarantee avai
 
 Figure~\ref{fig:deployment-github-actions} should show actual workflow outcomes. A scheduled keep-alive response of HTTP 200 can support that individual ping result, while the regression workflow should retain the logs for its type-check, test, build, Python, and .NET stages.
 
-\noindent\textbf{Post-Deployment Verification}
+\noindentPost-Deployment Verification
 
 The checks in Table~\ref{tab:deployment-checklist} form an acceptance checklist for the deployed configuration. They are expected outcomes, not assertions that the checks have already been executed. The final report should replace or supplement this table with dated responses, screenshots, or logs from the production environment.
 
@@ -522,28 +522,28 @@ successful result is inferred from the mere presence of a workflow file. \\
 \end{longtable}
 \endgroup
 
-\noindent\textbf{Deployment Hardening Notes}
+\noindentDeployment Hardening Notes
 
 The repository audit also identified issues that should be addressed before a public or long-term production release. These are remaining tasks, not completed remediations.
 
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Remove and rotate exposed credentials:} Fallback or plaintext credentials for GitHub OAuth, Gmail SMTP, and TextBee were identified in source or documentation. Any real exposed values should be rotated, removed from current source and documentation, and purged from version-control history where necessary. Render and Vercel dashboards should supply only the required configuration.
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
+    \item Remove and rotate exposed credentials: Fallback or plaintext credentials for GitHub OAuth, Gmail SMTP, and TextBee were identified in source or documentation. Any real exposed values should be rotated, removed from current source and documentation, and purged from version-control history where necessary. Render and Vercel dashboards should supply only the required configuration.
 
-    \item \textbf{Do not place secrets in Vite variables:} Values prefixed with \texttt{VITE\_} are available to the browser bundle. Backend-only credentials, including SMS API keys and OAuth client secrets, should not be exposed through frontend environment variables. The optional client-side TextBee references should therefore be reviewed and removed if unnecessary.
+    \item Do not place secrets in Vite variables: Values prefixed with \texttt{VITE\_} are available to the browser bundle. Backend-only credentials, including SMS API keys and OAuth client secrets, should not be exposed through frontend environment variables. The optional client-side TextBee references should therefore be reviewed and removed if unnecessary.
 
-    \item \textbf{Restrict the CORS policy:} The current backend policy permits any origin, method, and header. Production configuration should allow only the deployed Vercel origin and explicitly required development origins. CORS restriction is a browser request-control measure, not a substitute for authentication, authorization, or resource-ownership checks.
+    \item Restrict the CORS policy: The current backend policy permits any origin, method, and header. Production configuration should allow only the deployed Vercel origin and explicitly required development origins. CORS restriction is a browser request-control measure, not a substitute for authentication, authorization, or resource-ownership checks.
 
-    \item \textbf{Align Python and package versions:} The production Dockerfile installs the operating system's default \texttt{python3} package and leaves some package versions unpinned, whereas the local sandbox uses Python 3.11-slim and pins additional tool versions. Python and package versions should be aligned across local verification, CI, and Render to reduce environment-dependent results.
+    \item Align Python and package versions: The production Dockerfile installs the operating system's default \texttt{python3} package and leaves some package versions unpinned, whereas the local sandbox uses Python 3.11-slim and pins additional tool versions. Python and package versions should be aligned across local verification, CI, and Render to reduce environment-dependent results.
 
-    \item \textbf{Address the Render execution-isolation limitation:} A standard Render Docker Web Service does not provide Docker-in-Docker for launching the optional sandbox image. Verification therefore falls back to Python subprocess execution inside the backend container. This is not equivalent to the configured network-disabled, read-only, resource-limited local container. Stronger multi-tenant isolation requires a separate constrained worker or sandbox service with explicit resource, filesystem, network, and lifetime controls.
+    \item Address the Render execution-isolation limitation: A standard Render Docker Web Service does not provide Docker-in-Docker for launching the optional sandbox image. Verification therefore falls back to Python subprocess execution inside the backend container. This is not equivalent to the configured network-disabled, read-only, resource-limited local container. Stronger multi-tenant isolation requires a separate constrained worker or sandbox service with explicit resource, filesystem, network, and lifetime controls.
 
-    \item \textbf{Replace documentation drift:} The backend README still lists .NET 9 prerequisites in the supplied audit, while the Dockerfile and CI configuration use .NET 10. Deployment documentation should consistently identify .NET 10 as the actual build and test target.
+    \item Replace documentation drift: The backend README still lists .NET 9 prerequisites in the supplied audit, while the Dockerfile and CI configuration use .NET 10. Deployment documentation should consistently identify .NET 10 as the actual build and test target.
 
-    \item \textbf{Introduce controlled database release procedures:} \texttt{EnsureCreatedAsync()} followed by conditional column alterations provides the current initialization behaviour, but long-term deployment should use reviewed schema migrations, backups, restoration tests, and rollback procedures. Database availability should also be monitored independently of the keep-alive mechanism.
+    \item Introduce controlled database release procedures: \texttt{EnsureCreatedAsync()} followed by conditional column alterations provides the current initialization behaviour, but long-term deployment should use reviewed schema migrations, backups, restoration tests, and rollback procedures. Database availability should also be monitored independently of the keep-alive mechanism.
 
-    \item \textbf{Review public operational endpoints:} Swagger and health endpoints are exposed by the current configuration. Their production visibility and response detail should be reviewed so that operationally useful monitoring does not disclose unnecessary implementation information.
+    \item Review public operational endpoints: Swagger and health endpoints are exposed by the current configuration. Their production visibility and response detail should be reviewed so that operationally useful monitoring does not disclose unnecessary implementation information.
 
-    \item \textbf{Measure rather than assume production quality:} Keep-alive requests, health endpoints, containerization, and cloud hosting support operation and diagnosis, but they do not demonstrate latency, throughput, availability, scalability, or resistance to hostile generated code. Those properties require separate deployment measurements and security assessment.
+    \item Measure rather than assume production quality: Keep-alive requests, health endpoints, containerization, and cloud hosting support operation and diagnosis, but they do not demonstrate latency, throughput, availability, scalability, or resistance to hostile generated code. Those properties require separate deployment measurements and security assessment.
 \end{itemize}
 
 After these checks and hardening decisions are addressed, the deployment evidence should connect the Vercel frontend, Render backend, Neon database, OAuth and OTP configuration, browser optimizer, and CI workflows into one reproducible release procedure. Any unsuccessful or unexecuted check must remain visible in the deployment record rather than being replaced by an assumed success.

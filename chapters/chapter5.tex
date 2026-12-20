@@ -45,7 +45,7 @@ Consistent coding conventions were used to separate interface responsibilities, 
 
 \subsubsection{Frontend TypeScript and React}
 
-\begin{itemize}[leftmargin=*,nosep]
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item Two-space indentation is used for TypeScript, TSX, JSON, and related frontend configuration files.
     \item Nested JSX elements are indented according to their visual and structural hierarchy.
     \item Conditional rendering and callback functions are formatted so that state transitions remain visible.
@@ -54,7 +54,7 @@ Consistent coding conventions were used to separate interface responsibilities, 
 
 \subsubsection{Backend C\# and Python}
 
-\begin{itemize}[leftmargin=*,nosep]
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item Four-space indentation is used for C\# and Python source files.
     \item Tabs are avoided in Python verification code to prevent inconsistent indentation.
     \item C\# controllers, services, and data-transfer objects remain in separate logical blocks and files.
@@ -66,7 +66,7 @@ Consistent coding conventions were used to separate interface responsibilities, 
 
 \subsubsection{Frontend Naming Standards}
 
-\begin{itemize}[leftmargin=*,nosep]
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item React components use PascalCase, for example \texttt{StepTestsReview}, \texttt{Step3Verification}, and \texttt{ExportModal}.
     \item Component files use names corresponding to their principal components.
     \item Variables and functions use camelCase, while React state setters follow names such as \texttt{setPipelineState} and \texttt{setLoading}.
@@ -77,7 +77,7 @@ Consistent coding conventions were used to separate interface responsibilities, 
 
 \subsubsection{Backend Naming Standards}
 
-\begin{itemize}[leftmargin=*,nosep]
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item C\# classes, methods, properties, and service names use PascalCase, for example \texttt{AuthController}, \texttt{AiService}, \texttt{TestGenerationService}, and \texttt{LockedTestStore}.
     \item Method parameters and local variables use camelCase.
     \item Interfaces use the conventional \texttt{I} prefix where interface-based service abstraction is required.
@@ -90,7 +90,7 @@ Consistent coding conventions were used to separate interface responsibilities, 
 
 The following declaration and statement practices were applied across the implementation:
 
-\begin{itemize}[leftmargin=*,nosep]
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item TypeScript interfaces and C\# data-transfer objects are used at component and service boundaries to make expected data structures explicit.
     \item Controllers delegate generation, test preparation, verification, repair, optimization persistence, and reporting responsibilities to appropriate services.
     \item Asynchronous operations are used for provider requests, backend calls, filesystem operations, and browser-worker communication.
@@ -109,42 +109,42 @@ The development environment follows the deployment and technology decisions desc
 
 \subsection{Frontend}
 
-\begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{React 19.2.6:} Component-based implementation of the authentication interface, eight-step workbench, history view, and profile controls.
-    \item \textbf{TypeScript 5.9.3:} Static typing for component properties, pipeline artefacts, provider settings, and API responses.
-    \item \textbf{Vite 7.3.2:} Development server, module bundling, environment-variable handling, and production builds.
-    \item \textbf{Tailwind CSS 4.1.17:} Utility-based styling for the light SaaS dashboard and responsive component layouts.
-    \item \textbf{Lucide React and Recharts:} Interface icons and selected visualizations, supplemented by custom SVG components where required.
-    \item \textbf{Vitest and fast-check:} Frontend unit and property-based testing support.
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
+    \item React 19.2.6: Component-based implementation of the authentication interface, eight-step workbench, history view, and profile controls.
+    \item TypeScript 5.9.3: Static typing for component properties, pipeline artefacts, provider settings, and API responses.
+    \item Vite 7.3.2: Development server, module bundling, environment-variable handling, and production builds.
+    \item Tailwind CSS 4.1.17: Utility-based styling for the light SaaS dashboard and responsive component layouts.
+    \item Lucide React and Recharts: Interface icons and selected visualizations, supplemented by custom SVG components where required.
+    \item Vitest and fast-check: Frontend unit and property-based testing support.
 \end{itemize}
 
 \subsection{Backend}
 
-\begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{ASP.NET Core targeting \texttt{net10.0}:} Implements authentication, provider integration, test generation and locking, code synthesis, repair orchestration, persistence, and health endpoints.
-    \item \textbf{Entity Framework Core and Npgsql:} Provide object-relational mapping and PostgreSQL connectivity.
-    \item \textbf{Python 3.11 and pytest:} Support generated-test execution and the verification engines.
-    \item \textbf{Mypy, Radon, Semgrep, Hypothesis, SciPy, and NumPy:} Support static analysis, metric collection, security-oriented checks, property-based testing, and numerical processing.
-    \item \textbf{Docker:} Provides the configured verification environment with a read-only mounted working directory, disabled networking, and memory and CPU limits.
-    \item \textbf{Pyodide 0.26.4:} Executes the optimization worker in a WebAssembly environment separate from the browser's main interface thread.
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
+    \item ASP.NET Core targeting \texttt{net10.0}: Implements authentication, provider integration, test generation and locking, code synthesis, repair orchestration, persistence, and health endpoints.
+    \item Entity Framework Core and Npgsql: Provide object-relational mapping and PostgreSQL connectivity.
+    \item Python 3.11 and pytest: Support generated-test execution and the verification engines.
+    \item Mypy, Radon, Semgrep, Hypothesis, SciPy, and NumPy: Support static analysis, metric collection, security-oriented checks, property-based testing, and numerical processing.
+    \item Docker: Provides the configured verification environment with a read-only mounted working directory, disabled networking, and memory and CPU limits.
+    \item Pyodide 0.26.4: Executes the optimization worker in a WebAssembly environment separate from the browser's main interface thread.
 \end{itemize}
 
 The local \texttt{python -I} temporary-directory mechanism is a development compatibility fallback. It is not equivalent to the configured Docker isolation and must not be described as a secure hostile-code sandbox.
 
 \subsection{Database}
 
-\begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Neon Serverless PostgreSQL:} Stores web-application user records, generation audits, verification-run records, and repair or optimization summaries.
-    \item \textbf{SQLite:} Stores experiment runs, problem runs, and problem rounds for \texttt{Maci.ExperimentRunner}.
-    \item \textbf{Browser storage:} Stores session-related data, locally configured users or provider settings where applicable, and the active pipeline draft.
-    \item \textbf{JSON and JSONL artefacts:} Represent taxonomy definitions, benchmark records, generated-file collections, verification techniques, metrics, and serialized pipeline state.
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
+    \item Neon Serverless PostgreSQL: Stores web-application user records, generation audits, verification-run records, and repair or optimization summaries.
+    \item SQLite: Stores experiment runs, problem runs, and problem rounds for \texttt{Maci.ExperimentRunner}.
+    \item Browser storage: Stores session-related data, locally configured users or provider settings where applicable, and the active pipeline draft.
+    \item JSON and JSONL artefacts: Represent taxonomy definitions, benchmark records, generated-file collections, verification techniques, metrics, and serialized pipeline state.
 \end{itemize}
 
 The PostgreSQL and SQLite stores serve different operational and experimental purposes. They are not presented as a single physically integrated database.
 
 \subsection{Third-Party Services}
 
-\begin{itemize}[leftmargin=*,nosep]
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item OpenRouter, OpenAI, DeepSeek, Groq, Anthropic, and Google Gemini provider integrations.
     \item Google Identity Services and the Google UserInfo API for Google authentication.
     \item GitHub OAuth authorization-code and profile-retrieval endpoints.
@@ -220,7 +220,7 @@ FUNCTION CreateBrowserSession(user, remember):
     RETURN session
 \end{lstlisting}
 
-\noindent\textbf{Description:}
+\noindentDescription:
 
 The registration logic normalizes the supplied email address, validates required fields, checks for an existing account, and creates a user record without storing the password as plaintext. The current local-password implementation uses salted SHA-256 with the \texttt{vf::} password prefix. It does not use bcrypt, and no JWT is issued by this flow.
 
@@ -228,7 +228,7 @@ Browser sessions use the \texttt{vf.session} key, with local or session storage 
 
 The implementation also has an important integration limitation: frontend \texttt{signIn()} can validate against browser-stored \texttt{vf.users} records rather than consistently invoking backend login. Backend generation, verification, and repair endpoints do not uniformly enforce authentication and resource ownership, and the \texttt{\#app} route can bypass the normal authentication view. These are unresolved hardening requirements, not a Guest Mode feature.
 
-\noindent\textbf{Test Cases: Local Registration}
+\noindentTest Cases: Local Registration
 
 \TestCase
 {E1-US1-TC1}
@@ -285,7 +285,7 @@ FUNCTION ConfirmContract(contract):
     AdvanceToTestGeneration()
 \end{lstlisting}
 
-\noindent\textbf{Description:}
+\noindentDescription:
 
 The interface step converts the prompt or visible benchmark statement into an explicit generation contract. Function-oriented tasks expose the function name, Python signature, and behavioural documentation for review. Standard-input and standard-output tasks instead retain an input/output-oriented contract.
 
@@ -293,7 +293,7 @@ Confirmation is prevented when the required contract fields are missing or inval
 
 For benchmark tasks, visible problem information and public interface metadata are separated from withheld evaluation material. Selecting a benchmark problem must not cause private benchmark tests or outputs to be inserted into the code-generation context.
 
-\noindent\textbf{Test Cases: Contract Management}
+\noindentTest Cases: Contract Management
 
 \TestCase
 {E2-US2-TC11}
@@ -345,7 +345,7 @@ FUNCTION GenerateAndLockTests(prompt, contract):
     RETURN pipeline.lockedSuite
 \end{lstlisting}
 
-\noindent\textbf{Description:}
+\noindentDescription:
 
 Test generation is performed independently of solution-code synthesis. The generated suite is parsed and evaluated against a contract-derived stub containing \texttt{NotImplementedError} behaviour. This provides sanity and vacuity evidence: a suite that passes against an unimplemented stub cannot be treated as meaningful evidence of implementation correctness.
 
@@ -355,7 +355,7 @@ After preparation, the suite is normalized and identified using a SHA-256 digest
 
 This mechanism improves test integrity, but hashing and storage alone do not prove that generated code cannot exploit weaknesses in the execution environment or test suite.
 
-\noindent\textbf{Test Cases: Test Validation and Locking}
+\noindentTest Cases: Test Validation and Locking
 
 \TestCase
 {E3-US2-TC15}
@@ -403,7 +403,7 @@ FUNCTION GenerateCode(regeneration = false):
     DisplayFileTreeAndSource(files)
 \end{lstlisting}
 
-\noindent\textbf{Description:}
+\noindentDescription:
 
 Code synthesis uses the task statement and confirmed interface contract. Locked evaluation tests are not included in the generation request. The resulting files are displayed through the file-tree and source views, with provider, model, timing, copy, and download information where available.
 
@@ -411,7 +411,7 @@ Regeneration creates a new code baseline and therefore invalidates verification,
 
 The code-output view provides navigation to verification, but it does not itself claim that the generated candidate is correct.
 
-\noindent\textbf{Test Cases: Code Generation}
+\noindentTest Cases: Code Generation
 
 \TestCase
 {E4-US1-TC18}
@@ -475,7 +475,7 @@ FUNCTION VerifyCandidate(candidate, lockedSuite):
     }
 \end{lstlisting}
 
-\noindent\textbf{Description:}
+\noindentDescription:
 
 Verification is implemented as a sequence of independent techniques rather than a single unit-test decision. The supplied backend configuration identifies techniques 1, 2, 3, 4, 8, 9, and 10 as mandatory gates. Additional prompt-example and Hypothesis evidence can be displayed independently where applicable.
 
@@ -483,7 +483,7 @@ Each technique can produce different diagnostic and metric data. Consequently, t
 
 A \texttt{VERIFIED} result is reported only under the configured verdict rules. A failed mandatory check prevents that outcome, while an unavailable or erroneous tool must remain visible as such rather than being silently counted as a pass.
 
-\noindent\textbf{Test Cases: Verification}
+\noindentTest Cases: Verification
 
 \TestCase
 {E5-US1-TC23}
@@ -580,7 +580,7 @@ FUNCTION ApplyRepairSnapshot(snapshot):
     DisplayBugEvolution(pipeline.repairSnapshots)
 \end{lstlisting}
 
-\noindent\textbf{Description:}
+\noindentDescription:
 
 Repair converts verification feedback into a structured correction request rather than repeatedly issuing an unspecified instruction to ``fix the code.'' The \texttt{TaxonomyMapper} maps applicable failure evidence to the shared primary and secondary bug categories, while \texttt{RepairPromptBuilder} combines the active source, interface contract, diagnostics, taxonomy classification, and iteration context.
 
@@ -590,7 +590,7 @@ Snapshots preserve the relationship between the baseline, generated repair, diag
 
 The shared \texttt{taxonomy.v1.json} contract allows the backend, Python components, and experiment records to use consistent category identifiers. Taxonomy-guided feedback is an implementation mechanism, not evidence by itself that repair will succeed or that the approach outperforms existing repair methods.
 
-\noindent\textbf{Test Cases: Bounded Repair}
+\noindentTest Cases: Bounded Repair
 
 \TestCase
 {E6-US1-TC28}
@@ -721,7 +721,7 @@ FUNCTION RevertOptimization():
     DiscardAdoptedOptimizationState()
 \end{lstlisting}
 
-\noindent\textbf{Description:}
+\noindentDescription:
 
 Optimization is performed in a disposable browser Web Worker using Pyodide. This prevents the transformation search and repeated Python executions from monopolizing the browser's main interface thread. The search combines rule-based AST transformations with cost-guided beam selection; it does not invoke an LLM to produce optimized code.
 
@@ -731,7 +731,7 @@ The worker measurements remain environment-dependent performance observations. T
 
 Cancellation terminates the active worker, preserves or restores the pre-optimization baseline, and leaves the user on the optimization screen. Reversion restores the exact saved pre-optimization snapshot rather than merely selecting the most recently displayed candidate. The automatic optimizer path can also be skipped when the baseline does not satisfy its starting conditions, such as when the baseline has failed verification.
 
-\noindent\textbf{Test Cases: Guarded Optimization}
+\noindentTest Cases: Guarded Optimization
 
 \TestCase
 {E7-US1-TC32}
@@ -852,7 +852,7 @@ FUNCTION ExportResults(pipeline, format):
         InvokeWindowPrint()
 \end{lstlisting}
 
-\noindent\textbf{Description:}
+\noindentDescription:
 
 The results view is assembled from artefacts that actually exist. Original code is always distinguished from Repair 1 and Repair 2, and later repair columns are omitted or marked unavailable when those iterations did not run. Verification scores, Passing Rate values, test totals, structured metrics, and verdicts are taken from their corresponding snapshots rather than copied from whichever run was most recently displayed.
 
@@ -862,7 +862,7 @@ Persistence combines a debounced browser draft with available operational audit 
 
 Export is based on the current snapshot and report data. The optimization-stage interface supports JSON snapshot and browser Print/Save PDF behaviour, while the final results interface supports Markdown and PDF-oriented export. Browser printing uses the native print dialog rather than a dedicated PDF-generation library. Exporting a report does not rerun verification or change a failed candidate into a successful one.
 
-\noindent\textbf{Test Cases: Results, History, and Export}
+\noindentTest Cases: Results, History, and Export
 
 \TestCase
 {E8-US1-TC38}
@@ -908,28 +908,28 @@ Export is based on the current snapshot and report data. The optimization-stage 
 
 The implementation required coordination across several execution environments and artefact boundaries. Some challenges were addressed through the mechanisms described above, while others remain limitations that must be considered before production deployment or empirical claims are made.
 
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Maintaining independence between test and code generation:} Allowing solution code to influence test generation, or exposing withheld evaluation tests during synthesis, would weaken the evidential value of later execution. Separate generation operations, contract-derived stubs, server-side locked-suite storage, and explicit generation contexts were used to reduce these risks. Benchmark selection likewise needs to keep withheld evaluation material outside the generation request.
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
+    \item Maintaining independence between test and code generation: Allowing solution code to influence test generation, or exposing withheld evaluation tests during synthesis, would weaken the evidential value of later execution. Separate generation operations, contract-derived stubs, server-side locked-suite storage, and explicit generation contexts were used to reduce these risks. Benchmark selection likewise needs to keep withheld evaluation material outside the generation request.
 
-    \item \textbf{Detecting vacuous generated tests:} Syntactically valid tests are not necessarily meaningful tests. Executing them against a \texttt{NotImplementedError} stub provides an additional sanity and vacuity check. The implementation also has to distinguish behavioural evidence from infrastructure failures so that an unavailable runner is not interpreted as a successful test-validation result.
+    \item Detecting vacuous generated tests: Syntactically valid tests are not necessarily meaningful tests. Executing them against a \texttt{NotImplementedError} stub provides an additional sanity and vacuity check. The implementation also has to distinguish behavioural evidence from infrastructure failures so that an unavailable runner is not interpreted as a successful test-validation result.
 
-    \item \textbf{Combining heterogeneous verification outcomes:} The verification techniques produce different forms of output, including test totals, diagnostics, metrics, skipped states, and execution errors. A common result structure and explicit mandatory-gate handling were necessary to prevent these outcomes from being collapsed into a misleading unit-test percentage. Verification Score and Passing Rate therefore remain separate summaries.
+    \item Combining heterogeneous verification outcomes: The verification techniques produce different forms of output, including test totals, diagnostics, metrics, skipped states, and execution errors. A common result structure and explicit mandatory-gate handling were necessary to prevent these outcomes from being collapsed into a misleading unit-test percentage. Verification Score and Passing Rate therefore remain separate summaries.
 
-    \item \textbf{Preventing unbounded or stale repair behaviour:} Repeated model calls can consume resources without converging, while old results can become misleading after source changes. The two-iteration budget, snapshot model, protected-test rejection, complete candidate re-verification, and downstream-state invalidation address these issues. They do not guarantee that either repair iteration will correct the program.
+    \item Preventing unbounded or stale repair behaviour: Repeated model calls can consume resources without converging, while old results can become misleading after source changes. The two-iteration budget, snapshot model, protected-test rejection, complete candidate re-verification, and downstream-state invalidation address these issues. They do not guarantee that either repair iteration will correct the program.
 
-    \item \textbf{Validating browser-side optimization:} Performance measurements in a browser are sensitive to workload, warm-up, runtime noise, and the host machine. Worker-side differential checks and A/A noise control provide additional evidence, but backend locked re-verification remains necessary before a backend \texttt{VERIFIED} outcome is reported. The design deliberately avoids treating a locally measured speedup as proof of optimality.
+    \item Validating browser-side optimization: Performance measurements in a browser are sensitive to workload, warm-up, runtime noise, and the host machine. Worker-side differential checks and A/A noise control provide additional evidence, but backend locked re-verification remains necessary before a backend \texttt{VERIFIED} outcome is reported. The design deliberately avoids treating a locally measured speedup as proof of optimality.
 
-    \item \textbf{Maintaining interface responsiveness and cancellation:} AST search and repeated Python execution can block an interactive interface if performed on the main browser thread. A disposable Web Worker separates this work from the interface and provides a direct cancellation mechanism. Pyodide's worker boundary improves responsiveness and isolation for this workflow, but it is not described as a complete sandbox for arbitrary hostile code.
+    \item Maintaining interface responsiveness and cancellation: AST search and repeated Python execution can block an interactive interface if performed on the main browser thread. A disposable Web Worker separates this work from the interface and provides a direct cancellation mechanism. Pyodide's worker boundary improves responsiveness and isolation for this workflow, but it is not described as a complete sandbox for arbitrary hostile code.
 
-    \item \textbf{Providing a repeatable verification environment:} Tool versions, filesystem access, networking, and resource consumption can affect generated-code execution. The configured Docker image, read-only working mount, disabled networking, and resource limits reduce environmental variation. The local \texttt{python -I} fallback supports development compatibility but does not provide equivalent isolation and must not be presented as a secure substitute for the container configuration.
+    \item Providing a repeatable verification environment: Tool versions, filesystem access, networking, and resource consumption can affect generated-code execution. The configured Docker image, read-only working mount, disabled networking, and resource limits reduce environmental variation. The local \texttt{python -I} fallback supports development compatibility but does not provide equivalent isolation and must not be presented as a secure substitute for the container configuration.
 
-    \item \textbf{Integrating multiple model providers:} Providers differ in request formats, model availability, response structure, latency, and failure behaviour. Provider-specific adapters and shared pipeline data structures reduce duplication, but model availability and response validity remain run-dependent. Supporting six provider families does not imply deterministic model output or simultaneous use of every provider.
+    \item Integrating multiple model providers: Providers differ in request formats, model availability, response structure, latency, and failure behaviour. Provider-specific adapters and shared pipeline data structures reduce duplication, but model availability and response validity remain run-dependent. Supporting six provider families does not imply deterministic model output or simultaneous use of every provider.
 
-    \item \textbf{Persisting variable pipeline artefacts:} Generated files, verification techniques, repair snapshots, and optimization results do not have identical structures. JSON payloads and versioned snapshot-like state provide flexibility, while the relational tables retain searchable audit summaries. Debounced persistence reduces unnecessary draft writes, but it also means that browser storage, operational audits, and experiment records must not be treated as a single transactionally consistent store.
+    \item Persisting variable pipeline artefacts: Generated files, verification techniques, repair snapshots, and optimization results do not have identical structures. JSON payloads and versioned snapshot-like state provide flexibility, while the relational tables retain searchable audit summaries. Debounced persistence reduces unnecessary draft writes, but it also means that browser storage, operational audits, and experiment records must not be treated as a single transactionally consistent store.
 
-    \item \textbf{Authentication and authorization hardening:} This challenge remains only partially addressed. Local passwords currently use salted SHA-256 rather than an adaptive password-hashing scheme, frontend sign-in can rely on browser-stored records, the \texttt{\#app} route can bypass the normal authentication view, and backend endpoints do not uniformly enforce authentication and resource ownership. These issues require server-side remediation; interface route guards alone are insufficient.
+    \item Authentication and authorization hardening: This challenge remains only partially addressed. Local passwords currently use salted SHA-256 rather than an adaptive password-hashing scheme, frontend sign-in can rely on browser-stored records, the \texttt{\#app} route can bypass the normal authentication view, and backend endpoints do not uniformly enforce authentication and resource ownership. These issues require server-side remediation; interface route guards alone are insufficient.
 
-    \item \textbf{Preserving evaluation scope:} Interactive pipeline state demonstrates behaviour for particular runs, not benchmark-level effectiveness. Corpus-level accuracy, repair success, cost, and comparative performance require the separate experiment runner and a documented evaluation protocol. In particular, the provenance and filtering procedure for the configured 600-problem APPS+ collection must be recorded rather than assuming that it is a standard EvalPlus artefact.
+    \item Preserving evaluation scope: Interactive pipeline state demonstrates behaviour for particular runs, not benchmark-level effectiveness. Corpus-level accuracy, repair success, cost, and comparative performance require the separate experiment runner and a documented evaluation protocol. In particular, the provenance and filtering procedure for the configured 600-problem APPS+ collection must be recorded rather than assuming that it is a standard EvalPlus artefact.
 \end{itemize}
 
 The test tables in this chapter define development-oriented acceptance conditions. They do not assert that every case has already been executed or passed. Executed-test evidence, benchmark measurements, ablation results, and remaining failures should be reported separately using the corresponding logs and experimental records.

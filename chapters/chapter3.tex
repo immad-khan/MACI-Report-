@@ -43,36 +43,36 @@ optimization, and session reporting.
 
 \subsection{E1 -- User Authentication, Profile, and Provider Configuration}
 
-\textbf{Epic:} User Authentication, Profile, and Provider Configuration
+Epic: User Authentication, Profile, and Provider Configuration
 
-\textbf{Description:}
+Description:
 As a system user, I want to access the workbench, manage my profile, recover
 my account, and configure an LLM provider so that I can use the generation
 pipeline with my preferred authentication and model settings.
 
 \subsection{E2 -- Task Specification and Interface-Contract Management}
 
-\textbf{Epic:} Task Specification and Interface-Contract Management
+Epic: Task Specification and Interface-Contract Management
 
-\textbf{Description:}
+Description:
 As a developer or researcher, I want to enter a custom programming task or
 select a benchmark problem and confirm its target interface so that generated
 tests and code are based on an explicit and reviewable specification.
 
 \subsection{E3 -- Test Generation, Validation, and Locking}
 
-\textbf{Epic:} Test Generation, Validation, and Locking
+Epic: Test Generation, Validation, and Locking
 
-\textbf{Description:}
+Description:
 As a developer or researcher, I want tests to be generated independently,
 checked for obvious weaknesses, and locked before solution generation so that
 subsequent verification and repair use a stable evaluation basis.
 
 \subsection{E4 -- Code Generation and Review}
 
-\textbf{Epic:} Code Generation and Review
+Epic: Code Generation and Review
 
-\textbf{Description:}
+Description:
 As a developer, I want to generate Python code from the confirmed task and
 interface, inspect the generated files, and regenerate the candidate when
 necessary so that I can review the solution before examining its verification
@@ -80,9 +80,9 @@ results.
 
 \subsection{E5 -- Code Verification and Diagnostic Review}
 
-\textbf{Epic:} Code Verification and Diagnostic Review
+Epic: Code Verification and Diagnostic Review
 
-\textbf{Description:}
+Description:
 As a developer or researcher, I want the generated code to be checked using
 static and dynamic techniques and presented through structured verdicts,
 scores, test results, and diagnostic evidence so that I can understand its
@@ -90,27 +90,27 @@ correctness and quality limitations.
 
 \subsection{E6 -- Bounded Taxonomy-Guided Repair}
 
-\textbf{Epic:} Bounded Taxonomy-Guided Repair
+Epic: Bounded Taxonomy-Guided Repair
 
-\textbf{Description:}
+Description:
 As a developer or researcher, I want to request up to two feedback-guided
 repair iterations and compare the resulting candidates so that incorrect code
 can be improved without an unbounded or unauditable repair loop.
 
 \subsection{E7 -- Guarded Performance Optimization}
 
-\textbf{Epic:} Guarded Performance Optimization
+Epic: Guarded Performance Optimization
 
-\textbf{Description:}
+Description:
 As a developer, I want to optimize an eligible code snapshot using automatic
 program transformations while preserving its required behaviour so that
 performance improvements do not silently introduce functional defects.
 
 \subsection{E8 -- Results, Export, and Pipeline History}
 
-\textbf{Epic:} Results, Export, and Pipeline History
+Epic: Results, Export, and Pipeline History
 
-\textbf{Description:}
+Description:
 As a developer or researcher, I want to compare code snapshots, export session
 reports, and resume saved pipelines so that I can retain an auditable record
 of the generation, verification, repair, and optimization process.
@@ -124,7 +124,7 @@ cases.
 
 \subsection{E1-US1 -- Email Registration and Login}
 
-\textbf{Description:}
+Description:
 As a user, I want to register and sign in using my email and password so that
 I can access the workbench and my available account information.
 
@@ -136,7 +136,7 @@ opens the workbench; invalid input does not create an authenticated session.}
 
 \subsection{E1-US2 -- Google and GitHub Authentication}
 
-\textbf{Description:}
+Description:
 As a user, I want to sign in through Google or GitHub so that I can access the
 system without creating a separate social-login password.
 
@@ -148,7 +148,7 @@ loads the corresponding workbench session.}
 
 \subsection{E1-US3 -- OTP Verification and Password Recovery}
 
-\textbf{Description:}
+Description:
 As a user, I want to complete six-digit email or SMS verification and recover
 my password so that I can regain access when required.
 
@@ -161,7 +161,7 @@ or password-reset operation to continue.}
 
 \subsection{E1-US4 -- Profile Management and Session Restoration}
 
-\textbf{Description:}
+Description:
 As a registered user, I want to manage my profile and retain my available
 session across page refreshes so that I do not have to repeat profile setup
 and login unnecessarily.
@@ -174,7 +174,7 @@ session and profile state.}
 
 \subsection{E1-US5 -- LLM Provider Configuration}
 
-\textbf{Description:}
+Description:
 As a user, I want to configure and test an LLM provider so that generation and
 repair requests use a working model connection.
 
@@ -187,7 +187,7 @@ selection without exposing secret credentials in reports or activity logs.}
 
 \subsection{E2-US1 -- Enter a Custom Programming Task}
 
-\textbf{Description:}
+Description:
 As a developer, I want to enter a natural-language programming task or use a
 prompt preset so that I can specify the code I want the system to generate.
 
@@ -199,7 +199,7 @@ extraction.}
 
 \subsection{E2-US2 -- Select a Benchmark Problem}
 
-\textbf{Description:}
+Description:
 As a researcher, I want to search and select a benchmark problem so that I can
 evaluate the pipeline using a controlled programming task.
 
@@ -212,7 +212,7 @@ exposing withheld expected outputs to the generation stage.}
 
 \subsection{E2-US3 -- Extract and Edit the Interface Contract}
 
-\textbf{Description:}
+Description:
 As a developer, I want to inspect and edit the proposed target interface so
 that the generated tests and code follow the intended function or CLI
 contract.
@@ -225,7 +225,7 @@ standard-input/standard-output contract, and the user edits it if necessary.}
 
 \subsection{E2-US4 -- Confirm a Valid Contract}
 
-\textbf{Description:}
+Description:
 As a developer, I want incomplete contracts to be identified before proceeding
 so that downstream stages do not use an ambiguous target interface.
 
@@ -238,7 +238,7 @@ message without advancing to test generation.}
 
 \subsection{E3-US1 -- Generate Tests Independently}
 
-\textbf{Description:}
+Description:
 As a researcher, I want pytest tests to be generated separately from solution
 code so that test creation does not depend on an already generated answer.
 
@@ -250,7 +250,7 @@ information and displays them for review.}
 
 \subsection{E3-US2 -- Validate Tests Against a Stub}
 
-\textbf{Description:}
+Description:
 As a researcher, I want generated tests to be checked against a
 non-implemented stub so that vacuously passing tests can be identified before
 locking.
@@ -264,7 +264,7 @@ without a real implementation or otherwise require review.}
 
 \subsection{E3-US3 -- Lock Tests Using SHA-256}
 
-\textbf{Description:}
+Description:
 As a researcher, I want the confirmed test content to be hashed and locked so
 that later verification and repair results refer to the same test suite.
 
@@ -276,7 +276,7 @@ and associates the digest with subsequent verification runs.}
 
 \subsection{E3-US4 -- Preserve Locked and Benchmark Test Integrity}
 
-\textbf{Description:}
+Description:
 As a researcher, I want locked tests and benchmark evaluation data to remain
 unchanged during repair and optimization so that the system cannot improve
 its result by modifying the oracle.
@@ -289,7 +289,7 @@ withheld benchmark information or accept an unapproved test modification.}
 
 \subsection{E4-US1 -- Generate Code from the Confirmed Specification}
 
-\textbf{Description:}
+Description:
 As a developer, I want the system to generate code from the confirmed prompt
 and interface so that the candidate addresses the intended task.
 
@@ -301,7 +301,7 @@ tests as generation input and stores the original code snapshot.}
 
 \subsection{E4-US2 -- Inspect Generated Files}
 
-\textbf{Description:}
+Description:
 As a developer, I want to browse the generated file tree and source view so
 that I can inspect the project structure and individual files.
 
@@ -313,7 +313,7 @@ description where available, and monospaced source content.}
 
 \subsection{E4-US3 -- View File Statistics and File Actions}
 
-\textbf{Description:}
+Description:
 As a developer, I want to see the generated file count and copy or download
 available code so that I can reuse the output outside the workbench.
 
@@ -326,7 +326,7 @@ action applies to the correct file content.}
 
 \subsection{E4-US4 -- Regenerate Code}
 
-\textbf{Description:}
+Description:
 As a developer, I want to regenerate code using the same confirmed prompt and
 interface so that I can request a new candidate when the current one is
 unsatisfactory.
@@ -340,7 +340,7 @@ attributed to the new code.}
 
 \subsection{E4-US5 -- Proceed to Verification}
 
-\textbf{Description:}
+Description:
 As a developer, I want to open the verification stage after code generation
 so that I can inspect the candidate's diagnostic results.
 
@@ -353,7 +353,7 @@ completed, failed, or retry state for the current candidate.}
 
 \subsection{E5-US1 -- Execute Backend Verification Checks}
 
-\textbf{Description:}
+Description:
 As a researcher, I want generated code to be evaluated using the configured
 verification pipeline so that correctness and quality evidence is collected
 systematically.
@@ -367,7 +367,7 @@ and metamorphic checks, or explicitly records an unavailable/error state.}
 
 \subsection{E5-US2 -- View Verification Summary}
 
-\textbf{Description:}
+Description:
 As a developer, I want to see the overall verdict, verification score, and
 unit-test passing rate so that I can understand the verification outcome.
 
@@ -379,7 +379,7 @@ verification score distinct from the percentage of unit tests that passed.}
 
 \subsection{E5-US3 -- Inspect Logs and Root-Cause Diagnostics}
 
-\textbf{Description:}
+Description:
 As a developer, I want to inspect test logs, independent checks, issue
 explanations, and offending code excerpts so that I can understand why a
 candidate failed.
@@ -392,7 +392,7 @@ checks, technique-level outcomes, issue explanations, and source excerpts.}
 
 \subsection{E5-US4 -- Retry Verification and Select the Next Stage}
 
-\textbf{Description:}
+Description:
 As a developer, I want to retry failed verification and proceed according to
 the resulting verdict so that unresolved code is repaired and eligible code
 can be optimized.
@@ -406,7 +406,7 @@ an execution error as a pass.}
 
 \subsection{E6-US1 -- Run Repair Iteration 1}
 
-\textbf{Description:}
+Description:
 As a developer, I want to request the first taxonomy-guided repair iteration
 so that the LLM can revise faulty code using structured verification evidence.
 
@@ -418,7 +418,7 @@ separate snapshot, and re-verifies it before displaying its outcome.}
 
 \subsection{E6-US2 -- Run Repair Iteration 2 Within the Budget}
 
-\textbf{Description:}
+Description:
 As a researcher, I want the option of a second repair iteration but no third
 iteration under the configured budget so that repair remains bounded and
 comparable.
@@ -432,7 +432,7 @@ $2/2$, and does not offer a third repair iteration in the same pipeline run.}
 
 \subsection{E6-US3 -- Compare Repair Snapshots and Feedback}
 
-\textbf{Description:}
+Description:
 As a researcher, I want to compare original and repaired code and inspect the
 applicable critique or repair prompt so that the repair process remains
 reviewable.
@@ -446,7 +446,7 @@ information.}
 
 \subsection{E6-US4 -- Review Bug Evolution and Apply a Snapshot}
 
-\textbf{Description:}
+Description:
 As a developer, I want to inspect finding reductions and select a repaired
 snapshot for optimization so that subsequent processing uses the intended
 code version.
@@ -460,7 +460,7 @@ changes and passes the selected snapshot to the optimization stage.}
 
 \subsection{E7-US1 -- Start the Performance Optimizer}
 
-\textbf{Description:}
+Description:
 As a developer, I want to run the AST-based performance optimizer with optional
 standard input and hints so that I can explore efficiency improvements without
 an additional LLM optimization call.
@@ -475,7 +475,7 @@ state.}
 
 \subsection{E7-US2 -- Monitor Optimization Progress and Transformations}
 
-\textbf{Description:}
+Description:
 As a researcher, I want to inspect progress, transformation evidence, and
 complexity-related visualizations so that I can understand how the optimized
 candidate was produced.
@@ -489,7 +489,7 @@ these displays as proof of correctness.}
 
 \subsection{E7-US3 -- Revalidate Optimized Candidates}
 
-\textbf{Description:}
+Description:
 As a developer, I want optimized candidates to undergo differential checks and
 locked backend re-verification so that an incorrect transformation is not
 accepted as a validated improvement.
@@ -503,7 +503,7 @@ diagnostic evidence.}
 
 \subsection{E7-US4 -- Cancel or Revert Optimization}
 
-\textbf{Description:}
+Description:
 As a developer, I want to cancel a running optimizer or revert its output so
 that I can retain control over the code version being used.
 
@@ -516,7 +516,7 @@ is reported as successful optimization.}
 
 \subsection{E8-US1 -- Compare Final Code Snapshots}
 
-\textbf{Description:}
+Description:
 As a researcher, I want to compare the original and available repair snapshots
 so that I can assess how the pipeline changed correctness and quality outcomes.
 
@@ -529,7 +529,7 @@ metrics, and source files.}
 
 \subsection{E8-US2 -- Export the Final Session Report}
 
-\textbf{Description:}
+Description:
 As a user, I want to export the session dossier as Markdown or PDF so that I
 can retain or share the results.
 
@@ -542,7 +542,7 @@ corpus-level accuracy from a single task.}
 
 \subsection{E8-US3 -- Export Optimization Results}
 
-\textbf{Description:}
+Description:
 As a researcher, I want to export an optimization snapshot or printable report
 from the optimization stage so that I can preserve the transformation and
 verification evidence.
@@ -555,7 +555,7 @@ representing incomplete optimization as completed.}
 
 \subsection{E8-US4 -- Save, Search, and Resume Pipeline History}
 
-\textbf{Description:}
+Description:
 As a user, I want to leave a pipeline, find it in history, and resume its saved
 state so that I can continue multi-stage work later.
 
