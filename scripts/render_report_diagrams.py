@@ -10,6 +10,7 @@ report root, then `npm ci --prefix scripts/diagram_renderer` and
 from __future__ import annotations
 
 from html import escape
+import textwrap
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "figures" / "chapter4"
@@ -303,78 +304,154 @@ def nosql_model():
 
 
 def epic_workflows():
-    """Generate one print-readable activity workflow for each requirements epic."""
+    """Decision-based landscape workflow diagrams for each epic."""
     output = Path(__file__).resolve().parents[1] / "figures" / "chapter4"
-    workflows = [
-        ("E1", "Authentication, Profile, and Provider Configuration", [
-            ("Choose access path", "Email/password or Google / GitHub OAuth"),
-            ("Validate identity", "Check credentials and provider response"),
-            ("Complete OTP when required", "Validate code, expiry, and attempt limit"),
-            ("Load or create account", "Synchronize applicable profile and provider settings"),
-            ("Create authenticated session", "Invalid identity returns to the access form without a session"),
-        ]),
-        ("E2", "Task Specification and Interface-Contract Management", [
-            ("Select task source", "Choose benchmark task or enter a freeform prompt"),
-            ("Load task or extract contract", "Benchmark metadata or proposed function / CLI interface"),
-            ("Review and edit contract", "Keep incomplete or inconsistent contracts in review"),
-            ("Validate confirmed interface", "Require the task and target contract to be usable"),
-            ("Confirm task", "Advance with the task and interface bound to the session"),
-        ]),
-        ("E3", "Test Generation, Validation, and Locking", [
-            ("Prepare suite", "Generate custom tests independently or load benchmark suite"),
-            ("Review candidate tests", "Edit the freeform suite before validation"),
-            ("Check syntax and collection", "Return errors to review; do not lock invalid tests"),
-            ("Run against non-implemented stub", "Identify vacuous passes and validation failures"),
-            ("Lock validated suite", "Normalize and store suite with its SHA-256 digest"),
-        ]),
-        ("E4", "Code Generation and Review", [
-            ("Confirm task and interface", "Do not include the hidden locked benchmark tests"),
-            ("Request code synthesis", "Send the task context to the selected model provider"),
-            ("Parse and validate generated files", "Reject unsafe paths or malformed output"),
-            ("Review candidate", "Inspect generated files and request regeneration if needed"),
-            ("Proceed or retain prior output", "On generation failure, keep previous output and show status"),
-        ]),
-        ("E5", "Code Verification and Diagnostic Review", [
-            ("Select candidate and locked suite", "Use the server-held test reference"),
-            ("Run mandatory verification gates", "Execute the configured test and runtime checks"),
-            ("Run applicable supplementary checks", "Collect static, property, and metric evidence"),
-            ("Aggregate evidence and verdict", "Preserve errors, unavailable checks, and incomplete states"),
-            ("Present next action", "Only a required passing verdict is eligible to continue"),
-        ]),
-        ("E6", "Bounded Taxonomy-Guided Repair", [
-            ("Verify baseline", "Restore the locked test context and inspect confirmed failures"),
-            ("Classify findings", "Build bounded taxonomy-oriented feedback"),
-            ("Generate repair candidate", "Apply the configured iteration budget; maximum two cycles"),
-            ("Protect tests and re-verify", "Reject protected-suite changes and rerun checks"),
-            ("Record iteration outcome", "Accept eligible candidate or retain unresolved evidence"),
-        ]),
-        ("E7", "Guarded Performance Optimization", [
-            ("Check verified baseline eligibility", "Skip optimization when requirements are not met"),
-            ("Analyze and transform in worker", "Use supported AST transformations and bounded search"),
-            ("Run differential and timing checks", "Reject worker-side failures or unreliable candidates"),
-            ("Submit candidate for backend retest", "Reapply the same locked verification suite"),
-            ("Apply only after passing retest", "Otherwise retain the original verified source"),
-        ]),
-        ("E8", "Results, Export, and Pipeline History", [
-            ("Load results or search history", "Retrieve available snapshots and pipeline state"),
-            ("Compare candidate snapshots", "Show Original and available repair / optimization states"),
-            ("Resume or choose export", "Restore saved state or select Markdown, PDF, or JSON"),
-            ("Prepare output", "Include available evidence and exclude provider secrets"),
-            ("Preserve status and provenance", "Incomplete or failed stages remain explicitly identified"),
-        ]),
+    # Each epic has a left-to-right happy path, two explicit validation gates,
+    # and visible exception outcomes. Text is concise so it remains legible on
+    # an A4 landscape page.
+    specs = [
+      ("E1", "Account, Profile, Session and Provider Configuration",
+       [("start","terminal","Open workbench",[]),
+        ("path","decision","Choose access path",["email / password", "Google / GitHub / recovery"]),
+        ("identity","process","Submit account or provider data",["Google profile fields; GitHub code exchange", "or local account form"]),
+        ("otp","decision","OTP required and valid?",["six-digit code; expiry", "attempt limit"]),
+        ("account","process","Load or create user",["create session; load profile", "save supported settings"]),
+        ("provider","decision","Provider setup usable?",["test connection; keep secrets private"]),
+        ("ready","terminal","Workbench ready",[])],
+       [("otp","Invalid / expired",790,"Reject code",["safe error; retry if allowed"]),
+        ("provider","No",1250,"Show provider error",["correct settings and retest"])]),
+      ("E2", "Task Selection and Interface Contract",
+       [("start","terminal","Start task setup",[]),
+        ("source","decision","Choose task source",["custom prompt or benchmark"]),
+        ("select","process","Enter prompt or select problem",["search HumanEval+, MBPP+", "or APPS+; outputs stay hidden"]),
+        ("selected","decision","Task usable?",["non-empty / selected"]),
+        ("contract","process","Extract and review interface",["function name, signature, docs", "or stdin/stdout contract"]),
+        ("valid","decision","Contract complete?",["required fields valid and clear"]),
+        ("done","terminal","Confirm; proceed to E3",[])],
+       [("selected","No",790,"Keep task picker open",["show prompt error or refine search"]),
+        ("valid","No",1250,"Return to contract review",["identify missing fields; do not advance"])]),
+      ("E3", "Independent Test Generation, Stub Validation and Locking",
+       [("start","terminal","Confirmed task + contract",[]),
+        ("generate","process","Generate test draft",["task and contract only", "no solution code"]),
+        ("parse","decision","Tests parse and are usable?",["syntax / structure check"]),
+        ("stub","process","Run stub validation",["non-implemented stub; collect", "execution and vacuity evidence"]),
+        ("approve","decision","Review and checks pass?",["user approves suite"]),
+        ("lock","store","Normalize and hash suite",["SHA-256 digest; immutable", "locked test reference"]),
+        ("done","terminal","Suite locked",["reused downstream"] )],
+       [("parse","No",560,"Return parse feedback",["edit or regenerate; parse again"]),
+        ("approve","Revise / runner error",1020,"Review and revalidate",["tool errors are not passes"])]),
+      ("E4", "Candidate Code Generation and Inspection",
+       [("start","terminal","Start code generation",[]),
+        ("ready","decision","Task + provider ready?",["confirmed interface; settings"]),
+        ("context","process","Build request and call provider",["prompt + interface only", "never locked tests"]),
+        ("response","decision","Usable response and files?",["parse; validate paths"]),
+        ("inspect","process","Store snapshot and inspect",["file tree, metadata, source", "copy / download available"]),
+        ("action","decision","Proceed or regenerate?",["new code invalidates stale evidence"]),
+        ("done","terminal","Proceed to E5",[])],
+       [("ready","No",330,"Complete prerequisites",["task, contract or provider setup"]),
+        ("response","No",790,"Show sanitized failure",["retain prior output; retry"]),
+        ("action","Regenerate",1250,"Replace candidate",["clear dependent verification,", "repair and optimization state"])]),
+      ("E5", "Verification and Diagnostic Review",
+       [("start","terminal","Select candidate",[]),
+        ("ready","decision","Candidate + locked suite ready?",["snapshot and digest match"]),
+        ("prepare","process","Prepare isolated run",["configured environment and limits"]),
+        ("execute","process","Execute configured checks",["mandatory gates and applicable", "supplementary checks"]),
+        ("complete","decision","Run complete within limits?",["capture status for every check"]),
+        ("aggregate","process","Aggregate verdict and evidence",["tests, metrics, logs, diagnostics"]),
+        ("pass","decision","Required gates pass?",["only this outcome permits VERIFIED"] )],
+       [("ready","No",330,"Return to prerequisite",["identify missing candidate / lock"]),
+        ("complete","No",1020,"Record unresolved run",["timeout / crash / runner error", "is not a pass"]),
+        ("pass","Yes",1340,"Record VERIFIED evidence",["tie to snapshot and digest"]),
+        ("pass","No",1200,"Record FAIL / unresolved",["retain evidence; inspect or repair"])]),
+      ("E6", "Taxonomy-Guided Bounded Repair",
+       [("start","terminal","Failed baseline available",[]),
+        ("ready","decision","Actionable findings + budget?",["maximum two iterations"]),
+        ("feedback","process","Map taxonomy; build feedback",["task + interface + diagnostics", "locked tests read-only"]),
+        ("candidate","process","Request and parse repair",["preserve original baseline"]),
+        ("protected","decision","Protected tests unchanged?",["reject test-file edits"]),
+        ("verify","process","Reverify complete candidate",["same locked suite; record snapshot"]),
+        ("pass","decision","Required gates pass?",["accept or retain unresolved"] )],
+       [("ready","No",330,"Stop repair",["no third attempt; retain evidence"]),
+        ("protected","No",1020,"Reject candidate",["explain protected-test change"]),
+        ("pass","Yes",1340,"Keep verified snapshot",["preserve original + repair"]),
+        ("pass","No",1200,"Record non-pass result",["retry only if budget remains"])]),
+      ("E7", "Optimization, Revalidation, Cancel and Revert",
+       [("start","terminal","Open optimizer",[]),
+        ("eligible","decision","Verified baseline + lock?",["eligible starting state"]),
+        ("capture","store","Capture exact baseline",["preserve code and evidence"]),
+        ("worker","process","Run worker transformations",["AST search; differential + timing", "checks; show progress"]),
+        ("gates","decision","Worker gates pass?",["candidate is not yet VERIFIED"]),
+        ("backend","process","Run locked-suite backend retest",["same protected test reference"]),
+        ("pass","decision","Backend verdict VERIFIED?",["only then apply candidate"] )],
+       [("eligible","No",330,"Skip / block",["explain unmet baseline requirement"]),
+        ("gates","No / cancel",1020,"Reject or terminate worker",["retain baseline; mark cancelled", "or failed, never success"]),
+        ("pass","Yes",1340,"Apply verified candidate",["revert restores exact baseline"]),
+        ("pass","No",1200,"Retain original baseline",["record retest evidence"])]),
+      ("E8", "Compare, Export, Save, Search and Resume",
+       [("start","terminal","Open results / history",[]),
+        ("action","decision","Choose compare, export or history",["select available action"]),
+        ("load","process","Load actual snapshots",["Original and available Repair 1 / 2"]),
+        ("available","decision","Requested data available?",["snapshot / export / record"]),
+        ("prepare","process","Compare, export or restore",["actual evidence only; remove secrets"]),
+        ("state","decision","State complete and readable?",["keep incomplete stages explicit"]),
+        ("done","terminal","Display or resume selected state",["no unearned success claims"] )],
+       [("available","No",790,"Explain unavailable item",["refine history search or export"]),
+        ("state","No",1250,"Flag unfinished / failed stages",["restore available evidence only"])]),
     ]
-    for epic, title, stages in workflows:
-        s = SVG(1200, 1220, "", "")
-        s.text(600, 48, f"{epic} · {title}", 25, INK, "middle", True)
-        x, w, h = 160, 880, 150
-        ys = [80, 305, 530, 755, 980]
-        for index, ((heading, detail), y) in enumerate(zip(stages, ys), 1):
-            s.rect(x, y, w, h, f"{index}. {heading}", [detail],
-                   PALE2 if index in (1, 5) else WHITE, font=20, weight=700)
-            if index < len(ys):
-                s.line(600, y + h, 600, ys[index] - 10, width=3)
-        s.save(f"workflow_epic_{epic}", output)
+    main_x = [105, 320, 535, 750, 965, 1180, 1395]
+    main_y = 290
+    dims = {"terminal":(170,94), "process":(205,132), "decision":(205,154), "store":(205,132)}
 
+    def draw_node(svg, node, cx, cy):
+        ident, kind, title, detail = node
+        w,h=dims[kind]
+        if kind == "terminal":
+            svg.parts.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{w/2}" ry="{h/2}" fill="{PALE2}" stroke="{BORDER}" stroke-width="3"/>')
+        elif kind == "decision":
+            points=f'{cx},{cy-h/2} {cx+w/2},{cy} {cx},{cy+h/2} {cx-w/2},{cy}'
+            svg.parts.append(f'<polygon points="{points}" fill="{PALE2}" stroke="{BORDER}" stroke-width="3"/>')
+        elif kind == "store":
+            x,y=cx-w/2,cy-h/2
+            svg.parts.append(f'<path d="M {x} {y+13} C {x} {y-5} {x+w} {y-5} {x+w} {y+13} L {x+w} {y+h-13} C {x+w} {y+h+5} {x} {y+h+5} {x} {y+h-13} Z" fill="{PALE2}" stroke="{BORDER}" stroke-width="3"/>')
+            svg.parts.append(f'<path d="M {x} {y+13} C {x} {y+32} {x+w} {y+32} {x+w} {y+13}" fill="none" stroke="{BORDER}" stroke-width="2"/>')
+        else:
+            svg.parts.append(f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" rx="12" fill="{WHITE}" stroke="{BORDER}" stroke-width="3"/>')
+        limit = 17 if kind in ("terminal", "decision") else 21
+        lines=[]
+        for text in [title]+detail:
+            lines.extend(textwrap.wrap(text, width=limit, break_long_words=False,
+                                        break_on_hyphens=False) or [""])
+        step=20 if kind == "decision" else 21
+        font=15 if kind == "decision" else 16
+        y0=cy-(len(lines)-1)*step/2+5
+        for i,line in enumerate(lines):
+            svg.text(cx,y0+i*step,line,font,INK,"middle",i==0)
+
+    for epic,title,main,branches in specs:
+        svg=SVG(1500,1000,"","")
+        svg.text(750,55,f'{epic} — {title}',27,INK,'middle',True)
+        # Main happy path. Decision labels are shown explicitly on their path.
+        for i in range(len(main)-1):
+            src,dst=main[i],main[i+1]
+            x1=main_x[i]+dims[src[1]][0]/2
+            x2=main_x[i+1]-dims[dst[1]][0]/2
+            svg.line(x1,main_y,x2,main_y,width=3)
+        # Error, retry, and alternate outcomes descend from their gate.
+        branch_nodes=[]
+        for branch_index,(srcid,label,_cx,btitle,bdetail) in enumerate(branches):
+            idx=next(i for i,n in enumerate(main) if n[0]==srcid)
+            source=main[idx]
+            bw,bh=dims['process']
+            # Place exception outcomes in two spacious columns and rows so
+            # multiple results from one gate never collide (notably E5-E7).
+            cx=250 if branch_index % 2 == 0 else 1250
+            by=665 + (branch_index // 2)*220
+            svg.line(main_x[idx],main_y+dims[source[1]][1]/2,cx,by-bh/2,width=2.5)
+            svg.text((main_x[idx]+cx)/2,(main_y+dims[source[1]][1]/2+by-bh/2)/2,label,14,MID)
+            branch_nodes.append(((f'{srcid}-{label}','process',btitle,bdetail),cx,by))
+        for i,node in enumerate(main): draw_node(svg,node,main_x[i],main_y)
+        for node,cx,cy in branch_nodes: draw_node(svg,node,cx,cy)
+        svg.save(f'workflow_epic_{epic}',output)
 
 if __name__ == "__main__":
     architecture()

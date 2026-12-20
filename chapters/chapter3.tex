@@ -927,167 +927,170 @@ failed stage, and does not mark the pipeline as verified or complete.}
 
 \section{User Interface Design}
 
-The interface is described below by functional area and user-story
-traceability. Each area now has a clearly marked placeholder for an authentic
-MACI/VeriFlow screenshot. The supplied visual examples show CareerMate screens,
-so they are not presented as screenshots of this code-generation system. The
-placeholders must be replaced with captures from the actual application before
-they are treated as implementation evidence. The main workbench contains eight
-sequential stages, with supporting authentication, provider configuration,
-history, and profile views.
+The following figures show the supplied VeriFlow interface captures. They are
+included only for screens present in the provided \texttt{ui/} folder. UI5
+(Test Review and Locking), UI9 (Performance Optimization), UI10 (Results and
+Export), and UI11 (History and Resume) are omitted because no corresponding
+screenshots were supplied.
 
 \subsection{UI1 -- Authentication, OTP, and Account Recovery}
 
-This interface supports email-based registration and login, Google and GitHub
-authentication, OTP verification, and password recovery. It displays the
-relevant validation, OTP-expiry, resend, and provider-error states.
-\UIPlaceholder{ui01}{UI1: Authentication, OTP, and Account Recovery}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui01-login.png}
+    \caption{VeriFlow login and account creation interface}
+    \label{fig:ui-login}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui01-otp.png}
+    \caption{One-time passcode verification screen}
+    \label{fig:ui-otp}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui01-account-recovery.png}
+    \caption{Password recovery screen; personal account information redacted}
+    \label{fig:ui-account-recovery}
+\end{figure}
 
 \subsection{UI2 -- Profile and Provider Settings}
 
-This interface provides supported profile and security functions together
-with LLM-provider configuration. The provider dialog supports connection
-testing and provider selection without exposing secret values in reports.
-\UIPlaceholder{ui02}{UI2: Profile and Provider Settings}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui02-profile.png}
+    \caption{Profile and account settings}
+    \label{fig:ui-profile}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui02-provider-settings.png}
+    \caption{LLM provider settings; credential value redacted}
+    \label{fig:ui-provider-settings}
+\end{figure}
 
 \subsection{UI3 -- Prompt and Benchmark Selection}
 
-This screen contains the prompt editor, available presets, generation controls,
-and benchmark picker. Users can enter a custom task or search the configured
-benchmark collections before proceeding to contract extraction.
-\UIPlaceholder{ui03}{UI3: Prompt and Benchmark Selection}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui03-prompt-input.png}
+    \caption{Custom task prompt entry}
+    \label{fig:ui-prompt-input}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui03-benchmark-selection.png}
+    \caption{Benchmark problem selection}
+    \label{fig:ui-benchmark-selection}
+\end{figure}
 
 \subsection{UI4 -- Interface-Contract Review}
 
-This screen presents the extracted function name, signature, and documentation,
-or the applicable standard-input/standard-output contract. Users can edit and
-confirm the contract before test generation.
-\UIPlaceholder{ui04}{UI4: Interface-Contract Review}
-
-\subsection{UI5 -- Test Review, Stub Validation, and Locking}
-
-This interface displays candidate tests, stub-validation results, and lock
-status. It allows users to review the applicable test evidence before the
-SHA-256 digest is locked for downstream processing.
-\UIPlaceholder{ui05}{UI5: Test Review, Stub Validation, and Locking}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui04-interface-contract.png}
+    \caption{Target interface and contract review}
+    \label{fig:ui-interface-contract}
+\end{figure}
 
 \subsection{UI6 -- Generated Code Explorer}
 
-This interface provides file-tree and source tabs, file metadata, the generated
-file count, and available copy/download actions. Its primary navigation actions
-are Regenerate and View Verification.
-\UIPlaceholder{ui06}{UI6: Generated Code Explorer}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui06-code-explorer.png}
+    \caption{Generated Python project and source explorer}
+    \label{fig:ui-code-explorer}
+\end{figure}
 
 \subsection{UI7 -- Verification and Diagnostics}
 
-This screen displays the overall verdict, verification score, passing rate,
-pytest evidence, independent checks, root-cause diagnostics, and the expandable
-technique-level pipeline log. It also provides retry and verdict-based
-navigation controls.
-\UIPlaceholder{ui07}{UI7: Verification and Diagnostics}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui07-verification.png}
+    \caption{Verification verdict and diagnostic checks}
+    \label{fig:ui-verification}
+\end{figure}
 
 \subsection{UI8 -- Bounded Repair Workspace}
 
-This interface displays the $k=2$ repair budget, original and repaired code
-views, critique or repair-prompt evidence, finding reductions, and bug
-evolution. Each repair iteration is explicitly initiated by the user.
-\UIPlaceholder{ui08}{UI8: Bounded Repair Workspace}
-
-\subsection{UI9 -- Guarded Performance Optimization}
-
-This screen provides optimizer inputs, progress logs, transformation evidence,
-growth-related visualizations, differential-check results, and locked
-re-verification status. It also contains Cancel Run, Revert, and export
-controls.
-\UIPlaceholder{ui09}{UI9: Guarded Performance Optimization}
-
-\subsection{UI10 -- Final Results and Session Export}
-
-This screen compares Original, Repair 1, and Repair 2 snapshots where available.
-It displays snapshot-level verification information and provides Markdown and
-PDF session-report exports.
-\UIPlaceholder{ui10}{UI10: Final Results and Session Export}
-
-\subsection{UI11 -- Pipeline History and Resume}
-
-This interface lists saved sessions and provides search and resume controls.
-Restored sessions identify their completed, unfinished, and failed stages
-rather than displaying only the original prompt.
-\UIPlaceholder{ui11}{UI11: Pipeline History and Resume}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter3/ui08-repair.png}
+    \caption{Bounded repair and candidate comparison workspace}
+    \label{fig:ui-repair}
+\end{figure}
 
 \section{Traceability Matrix}
 
 Table~\ref{tab:requirements_traceability} maps the user stories to their
-individual test-case specifications and associated interface. Epic, story, and
-UI cells are grouped where values are shared, following the supplied matrix
-layout. This table documents requirements coverage; it does not show that the
-test cases have been executed or passed.
+individual test-case specifications. UI screenshots are included in the
+preceding section only for the screens represented by supplied captures. This
+table documents requirements coverage; it does not show that the test cases
+have been executed or passed.
 
 {
 \small
 \renewcommand{\arraystretch}{1.35}
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{|p{0.08\textwidth}|p{0.18\textwidth}|p{0.50\textwidth}|p{0.18\textwidth}|}
-\caption{Traceability matrix linking epics, user stories, test cases, and UIs}
+\begin{longtable}{|p{0.10\textwidth}|p{0.22\textwidth}|p{0.62\textwidth}|}
+\caption{Traceability matrix linking epics, user stories, and test cases}
 \label{tab:requirements_traceability} \\ \hline
-\textbf{Epic} & \textbf{User Story} & \textbf{Test Case} & \textbf{UI} \\ \hline
+\textbf{Epic} & \textbf{User Story} & \textbf{Test Case} \\ \hline
 \endfirsthead
 
-\multicolumn{4}{c}{\tablename\ \thetable\ -- continued from previous page} \\ \hline
-\textbf{Epic} & \textbf{User Story} & \textbf{Test Case} & \textbf{UI} \\ \hline
+\multicolumn{3}{c}{\tablename\ \thetable\ -- continued from previous page} \\ \hline
+\textbf{Epic} & \textbf{User Story} & \textbf{Test Case} \\ \hline
 \endhead
 
 \hline
-\multicolumn{4}{r}{Continued on next page} \\ \hline
+\multicolumn{3}{r}{Continued on next page} \\ \hline
 \endfoot
 
 \hline
 \endlastfoot
 
-\multirow{8}{*}{E1} & \multirow{2}{*}{E1-US1} & E1-US1-TC1 & \multirow{2}{*}{E1-US1-UI1} \\*[1pt]\cline{3-3}
- &  & E1-US1-TC2 &  \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E1-US2} & E1-US2-TC3 & \multirow{1}{*}{E1-US2-UI1} \\*[2pt]\cline{2-4}
- & \multirow{2}{*}{E1-US3} & E1-US3-TC4 & \multirow{2}{*}{E1-US3-UI1} \\*[1pt]\cline{3-3}
- &  & E1-US3-TC5 &  \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E1-US4} & E1-US4-TC6 & \multirow{1}{*}{E1-US4-UI2} \\*[2pt]\cline{2-4}
- & \multirow{2}{*}{E1-US5} & E1-US5-TC7 & \multirow{2}{*}{E1-US5-UI2} \\*[1pt]\cline{3-3}
- &  & E1-US5-TC8 &  \\[4pt]\hline
-\multirow{5}{*}{E2} & \multirow{2}{*}{E2-US1} & E2-US1-TC9 & \multirow{2}{*}{E2-US1-UI3} \\*[1pt]\cline{3-3}
- &  & E2-US1-TC10 &  \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E2-US2} & E2-US2-TC11 & \multirow{1}{*}{E2-US2-UI3} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E2-US3} & E2-US3-TC12 & \multirow{1}{*}{E2-US3-UI4} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E2-US4} & E2-US4-TC13 & \multirow{1}{*}{E2-US4-UI4} \\[4pt]\hline
-\multirow{4}{*}{E3} & \multirow{1}{*}{E3-US1} & E3-US1-TC14 & \multirow{1}{*}{E3-US1-UI5} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E3-US2} & E3-US2-TC15 & \multirow{1}{*}{E3-US2-UI5} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E3-US3} & E3-US3-TC16 & \multirow{1}{*}{E3-US3-UI5} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E3-US4} & E3-US4-TC17 & \multirow{1}{*}{E3-US4-UI5} \\[4pt]\hline
-\multirow{5}{*}{E4} & \multirow{1}{*}{E4-US1} & E4-US1-TC18 & \multirow{1}{*}{E4-US1-UI6} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E4-US2} & E4-US2-TC19 & \multirow{1}{*}{E4-US2-UI6} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E4-US3} & E4-US3-TC20 & \multirow{1}{*}{E4-US3-UI6} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E4-US4} & E4-US4-TC21 & \multirow{1}{*}{E4-US4-UI6} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E4-US5} & E4-US5-TC22 & \multirow{1}{*}{E4-US5-UI6} \\[4pt]\hline
-\multirow{5}{*}{E5} & \multirow{1}{*}{E5-US1} & E5-US1-TC23 & \multirow{1}{*}{E5-US1-UI7} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E5-US2} & E5-US2-TC24 & \multirow{1}{*}{E5-US2-UI7} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E5-US3} & E5-US3-TC25 & \multirow{1}{*}{E5-US3-UI7} \\*[2pt]\cline{2-4}
- & \multirow{2}{*}{E5-US4} & E5-US4-TC26 & \multirow{2}{*}{E5-US4-UI7} \\*[1pt]\cline{3-3}
- &  & E5-US4-TC27 &  \\[4pt]\hline
-\multirow{4}{*}{E6} & \multirow{1}{*}{E6-US1} & E6-US1-TC28 & \multirow{1}{*}{E6-US1-UI8} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E6-US2} & E6-US2-TC29 & \multirow{1}{*}{E6-US2-UI8} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E6-US3} & E6-US3-TC30 & \multirow{1}{*}{E6-US3-UI8} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E6-US4} & E6-US4-TC31 & \multirow{1}{*}{E6-US4-UI8} \\[4pt]\hline
-\multirow{6}{*}{E7} & \multirow{1}{*}{E7-US1} & E7-US1-TC32 & \multirow{1}{*}{E7-US1-UI9} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E7-US2} & E7-US2-TC33 & \multirow{1}{*}{E7-US2-UI9} \\*[2pt]\cline{2-4}
- & \multirow{2}{*}{E7-US3} & E7-US3-TC34 & \multirow{2}{*}{E7-US3-UI9} \\*[1pt]\cline{3-3}
- &  & E7-US3-TC35 &  \\*[2pt]\cline{2-4}
- & \multirow{2}{*}{E7-US4} & E7-US4-TC36 & \multirow{2}{*}{E7-US4-UI9} \\*[1pt]\cline{3-3}
- &  & E7-US4-TC37 &  \\[4pt]\hline
-\multirow{5}{*}{E8} & \multirow{1}{*}{E8-US1} & E8-US1-TC38 & \multirow{1}{*}{E8-US1-UI10} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E8-US2} & E8-US2-TC39 & \multirow{1}{*}{E8-US2-UI10} \\*[2pt]\cline{2-4}
- & \multirow{1}{*}{E8-US3} & E8-US3-TC40 & \multirow{1}{*}{E8-US3-UI9} \\*[2pt]\cline{2-4}
- & \multirow{2}{*}{E8-US4} & E8-US4-TC41 & \multirow{2}{*}{E8-US4-UI11} \\*[1pt]\cline{3-3}
- &  & E8-US4-TC42 &  \\[4pt]\hline
-
-\end{longtable}
+\multirow{8}{*}{E1} & \multirow{2}{*}{E1-US1} & E1-US1-TC1 \\*[1pt]\cline{3-3}
+ &  & E1-US1-TC2\\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E1-US2} & E1-US2-TC3 \\*[2pt]\cline{2-3}
+ & \multirow{2}{*}{E1-US3} & E1-US3-TC4 \\*[1pt]\cline{3-3}
+ &  & E1-US3-TC5\\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E1-US4} & E1-US4-TC6 \\*[2pt]\cline{2-3}
+ & \multirow{2}{*}{E1-US5} & E1-US5-TC7 \\*[1pt]\cline{3-3}
+ &  & E1-US5-TC8\\[4pt]\hline
+\multirow{5}{*}{E2} & \multirow{2}{*}{E2-US1} & E2-US1-TC9 \\*[1pt]\cline{3-3}
+ &  & E2-US1-TC10\\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E2-US2} & E2-US2-TC11 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E2-US3} & E2-US3-TC12 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E2-US4} & E2-US4-TC13 \\[4pt]\hline
+\multirow{4}{*}{E3} & \multirow{1}{*}{E3-US1} & E3-US1-TC14 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E3-US2} & E3-US2-TC15 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E3-US3} & E3-US3-TC16 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E3-US4} & E3-US4-TC17 \\[4pt]\hline
+\multirow{5}{*}{E4} & \multirow{1}{*}{E4-US1} & E4-US1-TC18 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E4-US2} & E4-US2-TC19 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E4-US3} & E4-US3-TC20 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E4-US4} & E4-US4-TC21 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E4-US5} & E4-US5-TC22 \\[4pt]\hline
+\multirow{5}{*}{E5} & \multirow{1}{*}{E5-US1} & E5-US1-TC23 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E5-US2} & E5-US2-TC24 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E5-US3} & E5-US3-TC25 \\*[2pt]\cline{2-3}
+ & \multirow{2}{*}{E5-US4} & E5-US4-TC26 \\*[1pt]\cline{3-3}
+ &  & E5-US4-TC27\\[4pt]\hline
+\multirow{4}{*}{E6} & \multirow{1}{*}{E6-US1} & E6-US1-TC28 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E6-US2} & E6-US2-TC29 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E6-US3} & E6-US3-TC30 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E6-US4} & E6-US4-TC31 \\[4pt]\hline
+\multirow{6}{*}{E7} & \multirow{1}{*}{E7-US1} & E7-US1-TC32 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E7-US2} & E7-US2-TC33 \\*[2pt]\cline{2-3}
+ & \multirow{2}{*}{E7-US3} & E7-US3-TC34 \\*[1pt]\cline{3-3}
+ &  & E7-US3-TC35\\*[2pt]\cline{2-3}
+ & \multirow{2}{*}{E7-US4} & E7-US4-TC36 \\*[1pt]\cline{3-3}
+ &  & E7-US4-TC37\\[4pt]\hline
+\multirow{5}{*}{E8} & \multirow{1}{*}{E8-US1} & E8-US1-TC38 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E8-US2} & E8-US2-TC39 \\*[2pt]\cline{2-3}
+ & \multirow{1}{*}{E8-US3} & E8-US3-TC40 \\*[2pt]\cline{2-3}
+ & \multirow{2}{*}{E8-US4} & E8-US4-TC41 \\*[1pt]\cline{3-3}
+ &  & E8-US4-TC42\\[4pt]\hline\end{longtable}
 }
 
 \setcounter{chapter}{3}
