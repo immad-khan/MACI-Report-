@@ -49,7 +49,7 @@ class SVG:
 
     def band(self, x, y, w, h, heading, fill=PALE):
         self.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{BORDER}" stroke-width="2"/>')
-        self.parts.append(f'<text x="{x+20}" y="{y+25}" font-family="{FONT}" font-size="15" font-weight="700" fill="{INK}">{escape(heading)}</text>')
+        self.parts.append(f'<text x="{x+24}" y="{y+42}" font-family="{FONT}" font-size="24" font-weight="700" fill="{INK}">{escape(heading)}</text>')
 
     def line(self, x1, y1, x2, y2, label=None, dashed=False, arrow=True, color=INK, width=2):
         dash = ' stroke-dasharray="7 6"' if dashed else ""
@@ -88,35 +88,37 @@ class SVG:
 
 
 def architecture():
-    """Layered web-application architecture; straight arrows between layers."""
-    s = SVG(1500, 900, "", "")
-    s.band(42, 75, 1416, 125, "PRESENTATION")
-    s.rect(75, 112, 1350, 58, "React + TypeScript workbench", [
-        "Prompt / benchmark · contract · test review · code · verify · repair · optimize · results",
-    ], WHITE, font=14, weight=700)
+    """Large, portrait layered architecture with legible labels and connectors."""
+    s = SVG(1100, 1500, "", "")
+    left, width = 55, 990
+    s.band(left, 48, width, 190, "PRESENTATION")
+    s.rect(95, 100, 910, 120, "React + TypeScript workbench", [
+        "Prompt / benchmark · contract · test review · code",
+        "verify · repair · optimize · results",
+    ], WHITE, font=24, weight=700)
 
-    s.band(42, 225, 1416, 170, "APPLICATION SERVICES")
-    s.rect(68, 272, 320, 88, "API and orchestration", ["ASP.NET Core · request validation", "generation / repair coordination"], WHITE, font=13, weight=700)
-    s.rect(414, 272, 320, 88, "LLM integration", ["Provider adapters · prompt construction", "generation and repair requests"], WHITE, font=13, weight=700)
-    s.rect(760, 272, 320, 88, "Benchmark services", ["Task catalogue · suite metadata", "run summaries and API endpoints"], WHITE, font=13, weight=700)
-    s.rect(1106, 272, 320, 88, "Browser optimization", ["Web Worker · Pyodide / WebAssembly", "AST transforms · differential checks"], WHITE, font=13, weight=700)
+    s.band(left, 292, width, 290, "APPLICATION SERVICES")
+    s.rect(95, 360, 430, 88, "API and orchestration", ["ASP.NET Core · validation", "Generation / repair coordination"], WHITE, font=22, weight=700)
+    s.rect(575, 360, 430, 88, "LLM integration", ["Provider adapters · prompts", "Generation / repair requests"], WHITE, font=22, weight=700)
+    s.rect(95, 466, 430, 88, "Benchmark services", ["Task catalogue · suites", "API endpoints · run summaries"], WHITE, font=22, weight=700)
+    s.rect(575, 466, 430, 88, "Browser optimization", ["Pyodide worker · AST transforms", "Differential checks · WebAssembly"], WHITE, font=22, weight=700)
 
-    s.band(42, 420, 1416, 145, "VERIFICATION")
-    s.rect(110, 462, 600, 75, "Python execution runtime", ["Server-managed subprocess / temporary workspace · pytest · Hypothesis when supported"], WHITE, font=13, weight=700)
-    s.rect(790, 462, 600, 75, "Verification gates", ["Locked suite · import / runtime / resource gates · applicable static and property checks"], WHITE, font=13, weight=700)
+    s.band(left, 656, width, 190, "VERIFICATION")
+    s.rect(95, 716, 430, 94, "Python execution runtime", ["Managed subprocess · temp workspace", "pytest · Hypothesis when supported"], WHITE, font=20, weight=700)
+    s.rect(575, 716, 430, 94, "Verification gates", ["Locked-suite and resource gates", "Static / property checks when applicable"], WHITE, font=20, weight=700)
 
-    s.band(42, 590, 1416, 135, "DATA")
-    s.rect(110, 628, 600, 65, "Neon PostgreSQL / EF Core", ["Web accounts · generation snapshots · verification and optimization audit"], WHITE, font=13, weight=700)
-    s.rect(790, 628, 600, 65, "Shared benchmark and taxonomy resources", ["HumanEval+ · MBPP+ · APPS+ · taxonomy and JSON configuration"], WHITE, font=13, weight=700)
+    s.band(left, 920, width, 190, "DATA")
+    s.rect(95, 980, 430, 94, "PostgreSQL + Redis cache", ["EF Core · durable accounts / audit", "Redis · non-sensitive lookups"], WHITE, font=22, weight=700)
+    s.rect(575, 980, 430, 94, "Benchmarks and taxonomy", ["HumanEval+ · MBPP+ · APPS+", "taxonomy and JSON configuration"], WHITE, font=22, weight=700)
 
-    s.band(42, 750, 1416, 112, "EXTERNAL SYSTEMS")
-    s.rect(75, 780, 410, 55, "LLM APIs", ["Generation and repair"], PALE2, font=13, weight=700)
-    s.rect(545, 780, 410, 55, "Identity / messaging", ["Google / GitHub OAuth · email / SMS OTP"], PALE2, font=13, weight=700)
-    s.rect(1020, 780, 395, 55, "Hosting", ["Vercel frontend · Render API · Neon database"], PALE2, font=13, weight=700)
+    s.band(left, 1184, width, 220, "EXTERNAL SYSTEMS")
+    s.rect(85, 1254, 290, 112, "LLM APIs", ["Generation and repair"], PALE2, font=20, weight=700)
+    s.rect(405, 1254, 290, 112, "Identity / messaging", ["Google / GitHub OAuth", "email / SMS OTP"], PALE2, font=20, weight=700)
+    s.rect(725, 1254, 290, 112, "Hosting", ["Vercel frontend", "Render API · Neon database"], PALE2, font=20, weight=700)
 
-    # The inter-layer flow is deliberately straight, vertical, and centered.
-    for y1, y2 in ((200, 225), (395, 420), (565, 590), (725, 750)):
-        s.line(750, y1, 750, y2)
+    # Prominent straight vertical connectors emphasize flow between every layer.
+    for y1, y2 in ((238, 292), (582, 656), (846, 920), (1110, 1184)):
+        s.line(550, y1, 550, y2, width=4)
     s.save("software_architecture")
 
 def sequence():
@@ -159,7 +161,7 @@ def sequence():
 
 def epic_sequences():
     """Create one actor-to-system SSD for each of the eight requirements epics."""
-    output = Path(__file__).resolve().parents[1] / "figures" / "chapter3"
+    output = Path(__file__).resolve().parents[1] / "figures" / "chapter4"
     cases = [
         ("E1", "User Authentication, Profile, and Provider Configuration",
          "Request account access", "Return available sign-in or registration flow",
@@ -326,6 +328,101 @@ def postgres_schema():
     s.save("postgres_schema")
 
 
+def nosql_model():
+    """Illustrate actual semi-structured stores without inventing DB relations."""
+    s = SVG(1200, 850, "", "")
+    s.text(600, 58, "NoSQL-STYLE DOCUMENT MODEL", 28, INK, "middle", True)
+    cards = [
+        (55, "PostgreSQL JSON", ["PipelineStateJson", "TechniquesJson · MetricsJson", "IterationsJson"]),
+        (435, "Browser storage", ["vf.session · vf.users", "active pipeline draft", "provider settings"]),
+        (815, "JSON / JSONL files", ["taxonomy.v1.json", "HumanEval+ · MBPP+ · APPS+", "benchmark records"]),
+    ]
+    for x, title, fields in cards:
+        s.band(x, 110, 330, 390, title, PALE)
+        s.rect(x + 25, 195, 280, 230, "", fill=WHITE, radius=5)
+        for i, field in enumerate(fields):
+            s.text(x + 165, 250 + i * 60, field, 18, INK, "middle")
+    s.rect(110, 580, 980, 160, "No standalone NoSQL database server is deployed", [
+        "These JSON documents remain in their respective PostgreSQL, browser, or file-based stores.",
+        "The diagram groups data formats; it does not imply foreign keys or cross-store transactions.",
+    ], PALE2, font=21, weight=700)
+    s.save("nosql_semistructured_model")
+
+
+def epic_workflows():
+    """Generate one print-readable activity workflow for each requirements epic."""
+    output = Path(__file__).resolve().parents[1] / "figures" / "chapter4"
+    workflows = [
+        ("E1", "Authentication, Profile, and Provider Configuration", [
+            ("Choose access path", "Email/password or Google / GitHub OAuth"),
+            ("Validate identity", "Check credentials and provider response"),
+            ("Complete OTP when required", "Validate code, expiry, and attempt limit"),
+            ("Load or create account", "Synchronize applicable profile and provider settings"),
+            ("Create authenticated session", "Invalid identity returns to the access form without a session"),
+        ]),
+        ("E2", "Task Specification and Interface-Contract Management", [
+            ("Select task source", "Choose benchmark task or enter a freeform prompt"),
+            ("Load task or extract contract", "Benchmark metadata or proposed function / CLI interface"),
+            ("Review and edit contract", "Keep incomplete or inconsistent contracts in review"),
+            ("Validate confirmed interface", "Require the task and target contract to be usable"),
+            ("Confirm task", "Advance with the task and interface bound to the session"),
+        ]),
+        ("E3", "Test Generation, Validation, and Locking", [
+            ("Prepare suite", "Generate custom tests independently or load benchmark suite"),
+            ("Review candidate tests", "Edit the freeform suite before validation"),
+            ("Check syntax and collection", "Return errors to review; do not lock invalid tests"),
+            ("Run against non-implemented stub", "Identify vacuous passes and validation failures"),
+            ("Lock validated suite", "Normalize and store suite with its SHA-256 digest"),
+        ]),
+        ("E4", "Code Generation and Review", [
+            ("Confirm task and interface", "Do not include the hidden locked benchmark tests"),
+            ("Request code synthesis", "Send the task context to the selected model provider"),
+            ("Parse and validate generated files", "Reject unsafe paths or malformed output"),
+            ("Review candidate", "Inspect generated files and request regeneration if needed"),
+            ("Proceed or retain prior output", "On generation failure, keep previous output and show status"),
+        ]),
+        ("E5", "Code Verification and Diagnostic Review", [
+            ("Select candidate and locked suite", "Use the server-held test reference"),
+            ("Run mandatory verification gates", "Execute the configured test and runtime checks"),
+            ("Run applicable supplementary checks", "Collect static, property, and metric evidence"),
+            ("Aggregate evidence and verdict", "Preserve errors, unavailable checks, and incomplete states"),
+            ("Present next action", "Only a required passing verdict is eligible to continue"),
+        ]),
+        ("E6", "Bounded Taxonomy-Guided Repair", [
+            ("Verify baseline", "Restore the locked test context and inspect confirmed failures"),
+            ("Classify findings", "Build bounded taxonomy-oriented feedback"),
+            ("Generate repair candidate", "Apply the configured iteration budget; maximum two cycles"),
+            ("Protect tests and re-verify", "Reject protected-suite changes and rerun checks"),
+            ("Record iteration outcome", "Accept eligible candidate or retain unresolved evidence"),
+        ]),
+        ("E7", "Guarded Performance Optimization", [
+            ("Check verified baseline eligibility", "Skip optimization when requirements are not met"),
+            ("Analyze and transform in worker", "Use supported AST transformations and bounded search"),
+            ("Run differential and timing checks", "Reject worker-side failures or unreliable candidates"),
+            ("Submit candidate for backend retest", "Reapply the same locked verification suite"),
+            ("Apply only after passing retest", "Otherwise retain the original verified source"),
+        ]),
+        ("E8", "Results, Export, and Pipeline History", [
+            ("Load results or search history", "Retrieve available snapshots and pipeline state"),
+            ("Compare candidate snapshots", "Show Original and available repair / optimization states"),
+            ("Resume or choose export", "Restore saved state or select Markdown, PDF, or JSON"),
+            ("Prepare output", "Include available evidence and exclude provider secrets"),
+            ("Preserve status and provenance", "Incomplete or failed stages remain explicitly identified"),
+        ]),
+    ]
+    for epic, title, stages in workflows:
+        s = SVG(1200, 1220, "", "")
+        s.text(600, 48, f"{epic} · {title}", 25, INK, "middle", True)
+        x, w, h = 160, 880, 150
+        ys = [80, 305, 530, 755, 980]
+        for index, ((heading, detail), y) in enumerate(zip(stages, ys), 1):
+            s.rect(x, y, w, h, f"{index}. {heading}", [detail],
+                   PALE2 if index in (1, 5) else WHITE, font=20, weight=700)
+            if index < len(ys):
+                s.line(600, y + h, 600, ys[index] - 10, width=3)
+        s.save(f"workflow_epic_{epic}", output)
+
+
 if __name__ == "__main__":
     architecture()
     sequence()
@@ -333,3 +430,5 @@ if __name__ == "__main__":
     persistence()
     postgres_schema()
     epic_sequences()
+    nosql_model()
+    epic_workflows()

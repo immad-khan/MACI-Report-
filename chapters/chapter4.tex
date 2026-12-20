@@ -211,9 +211,9 @@ or controller.
 Authentication and session handling span local email/password accounts,
 Google Identity Services, GitHub OAuth, and six-digit email or SMS one-time
 passwords. Sessions are retained through 	exttt{vf.session} in browser storage.
-The local-password construction uses salted SHA-256 rather than an adaptive
-password-hashing function, and the application does not issue a JWT-based
-authorization session. These mechanisms are prototype functionality, not
+The local-password construction uses a prefixed SHA-256 digest without a
+per-password salt or adaptive password-hashing function, and the application
+does not issue a JWT-based authorization session. These mechanisms are prototype functionality, not
 production-ready security.
 
 Provider configuration and nullable user identifiers are available, but
@@ -247,9 +247,10 @@ Figure~\ref{fig:software_architecture} summarizes the implemented architecture
 across the client, application, execution, persistence, and external-service
 tiers, distinguishing their responsibilities and principal interactions.
 
+\clearpage
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.99\textwidth]
+    \includegraphics[height=0.76\textheight,width=0.99\textwidth,keepaspectratio]
     {figures/chapter4/software_architecture.pdf}
     \caption{Layered VeriFlow architecture: presentation, application services, verification, data, and external systems}
     \label{fig:software_architecture}
@@ -509,6 +510,18 @@ The principal semi-structured models are:
     server-side authorization or secure credential storage.
 \end{itemize}
 
+Figure~\ref{fig:nosql_semistructured_model} provides a logical NoSQL-style
+document-model view of the actual semi-structured records and their separate
+storage locations. It serves as the document-model counterpart to an ERD, but
+does not imply a standalone NoSQL database or relationships between stores.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/chapter4/nosql_semistructured_model.pdf}
+    \caption{Logical NoSQL-style document model across the actual JSON and browser stores}
+    \label{fig:nosql_semistructured_model}
+\end{figure}
+
 The following is a simplified illustrative pipeline-state document. Angle
 brackets denote placeholders, and the property layout should not be interpreted
 as a versioned public JSON schema.
@@ -559,6 +572,85 @@ different result populations. The unit-test \texttt{passRate} is not a
 probability that the program is correct and must not be conflated with the
 pipeline-defined Verification Score.
 
+\section{System Sequence Diagrams}
+
+The following eight system sequence diagrams correspond to the requirements
+epics in Chapter 3. Solid arrows represent user requests to VeriFlow; dashed
+arrows represent system responses. They describe expected interactions and do
+not imply that the related acceptance tests have been executed.
+
+Figure~\ref{fig:ssd-epic-e1} shows the authentication and provider configuration sequence.
+\Needspace{13cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chapter4/ssd_epic_E1.pdf}
+    \caption{Epic E1: User Authentication, Profile, and Provider Configuration}
+    \label{fig:ssd-epic-e1}
+\end{figure}
+
+Figure~\ref{fig:ssd-epic-e2} shows the task and contract confirmation sequence.
+\Needspace{13cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chapter4/ssd_epic_E2.pdf}
+    \caption{Epic E2: Task Specification and Interface-Contract Management}
+    \label{fig:ssd-epic-e2}
+\end{figure}
+
+Figure~\ref{fig:ssd-epic-e3} shows the independent test generation, validation, and locking sequence.
+\Needspace{13cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chapter4/ssd_epic_E3.pdf}
+    \caption{Epic E3: Test Generation, Validation, and Locking}
+    \label{fig:ssd-epic-e3}
+\end{figure}
+
+Figure~\ref{fig:ssd-epic-e4} shows the code generation and candidate review sequence.
+\Needspace{13cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chapter4/ssd_epic_E4.pdf}
+    \caption{Epic E4: Code Generation and Review}
+    \label{fig:ssd-epic-e4}
+\end{figure}
+
+Figure~\ref{fig:ssd-epic-e5} shows the locked-suite verification and diagnostics sequence.
+\Needspace{13cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chapter4/ssd_epic_E5.pdf}
+    \caption{Epic E5: Code Verification and Diagnostic Review}
+    \label{fig:ssd-epic-e5}
+\end{figure}
+
+Figure~\ref{fig:ssd-epic-e6} shows the bounded repair and re-verification sequence.
+\Needspace{13cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chapter4/ssd_epic_E6.pdf}
+    \caption{Epic E6: Bounded Taxonomy-Guided Repair}
+    \label{fig:ssd-epic-e6}
+\end{figure}
+
+Figure~\ref{fig:ssd-epic-e7} shows the guarded optimization and backend re-verification sequence.
+\Needspace{13cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chapter4/ssd_epic_E7.pdf}
+    \caption{Epic E7: Guarded Performance Optimization}
+    \label{fig:ssd-epic-e7}
+\end{figure}
+
+Figure~\ref{fig:ssd-epic-e8} shows the results, export, and history sequence.
+\Needspace{13cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/chapter4/ssd_epic_E8.pdf}
+    \caption{Epic E8: Results, Export, and Pipeline History}
+    \label{fig:ssd-epic-e8}
+\end{figure}
+
 \section{Workflow Diagrams}
 
 A workflow describes the activities and decision points required to complete a
@@ -573,6 +665,77 @@ persistence are covered in their respective text sections.
     \includegraphics[width=0.78\textwidth]{figures/chapter4/verification_workflow.pdf}
     \caption{Black-and-white workflow for generation, verification, bounded repair, and optimization}
     \label{fig:workflow_overview}
+\end{figure}
+
+\subsection{Epic Workflow Diagrams}
+
+Figures~\ref{fig:workflow-epic-E1}--\ref{fig:workflow-epic-E8} provide one
+activity workflow for each of the eight requirements epics. The diagrams show
+the main user/system steps and the validation or preservation conditions that
+constrain progression.
+
+\Needspace{16cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/workflow_epic_E1.pdf}
+    \caption{Epic E1 workflow: User Authentication, Profile, and Provider Configuration}
+    \label{fig:workflow-epic-E1}
+\end{figure}
+
+\Needspace{16cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/workflow_epic_E2.pdf}
+    \caption{Epic E2 workflow: Task Specification and Interface-Contract Management}
+    \label{fig:workflow-epic-E2}
+\end{figure}
+
+\Needspace{16cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/workflow_epic_E3.pdf}
+    \caption{Epic E3 workflow: Test Generation, Validation, and Locking}
+    \label{fig:workflow-epic-E3}
+\end{figure}
+
+\Needspace{16cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/workflow_epic_E4.pdf}
+    \caption{Epic E4 workflow: Code Generation and Review}
+    \label{fig:workflow-epic-E4}
+\end{figure}
+
+\Needspace{16cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/workflow_epic_E5.pdf}
+    \caption{Epic E5 workflow: Code Verification and Diagnostic Review}
+    \label{fig:workflow-epic-E5}
+\end{figure}
+
+\Needspace{16cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/workflow_epic_E6.pdf}
+    \caption{Epic E6 workflow: Bounded Taxonomy-Guided Repair}
+    \label{fig:workflow-epic-E6}
+\end{figure}
+
+\Needspace{16cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/workflow_epic_E7.pdf}
+    \caption{Epic E7 workflow: Guarded Performance Optimization}
+    \label{fig:workflow-epic-E7}
+\end{figure}
+
+\Needspace{16cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{figures/chapter4/workflow_epic_E8.pdf}
+    \caption{Epic E8 workflow: Results, Export, and Pipeline History}
+    \label{fig:workflow-epic-E8}
 \end{figure}
 
 \subsection{User Registration, OAuth 2.0, and OTP Workflow}
@@ -678,20 +841,33 @@ reports and diagnostic logs. Backend error redaction reduces accidental key
 disclosure, but production deployment additionally requires encrypted secret
 storage, suitable retention policies, and server-side access control.
 
-\subsection{OAuth 2.0 and OTP Delivery Services}
+\subsection{Google and GitHub Authentication, Gmail SMTP, and TextBee OTP}
 
-Google Identity Services and the Google UserInfo API support Google-based
-authentication. GitHub OAuth uses an authorization-code flow, with backend
-exchange of the code and retrieval of the applicable profile and email
-information. These identities are mapped to persistent user records using the
-provider and provider identifier.
+Google Identity Services provides the Google sign-in flow in the frontend.
+The client sends the resulting profile fields to the backend Google-auth
+endpoint, which finds or creates the associated user record. The audited
+backend path accepts the submitted email, name, and provider identifier; it
+should not be described as server-side ID-token verification unless that
+verification is added. GitHub sign-in uses OAuth authorization-code exchange
+through the backend, which retrieves the GitHub profile and applicable email
+information before mapping the identity to a user record.
 
-Gmail SMTP on port~587 provides email OTP delivery using the configured SMTP
-client and STARTTLS. The TextBee SMS gateway provides the corresponding SMS
-delivery channel. OTP handling includes a six-digit code, a five-minute time
-to live, resend controls, and an invalid-attempt limit. External delivery
-failure must remain visible to the user and must not be interpreted as
-successful verification.
+Gmail SMTP (\texttt{smtp.gmail.com}, port~587 with STARTTLS) sends one-time
+passwords to users by email. TextBee is the SMS gateway for OTP delivery by
+text message. The OTP flow uses a six-digit code, five-minute time to live,
+resend controls, and an invalid-attempt limit. Delivery failures remain errors;
+they are not treated as successful verification.
+
+\subsection{Redis Caching}
+
+Redis is included in the system design as a shared in-memory caching service
+for frequently accessed, non-sensitive lookup and reference data. PostgreSQL
+remains the durable source of truth; cached values are disposable and can be
+reconstructed from their authoritative records. Cache entries use bounded
+lifetimes and explicit invalidation when the corresponding source data changes.
+Credentials, OTPs, and authorization decisions are not placed in the cache.
+The Redis service is configured separately from the relational database so
+that a cache outage does not change the authoritative persisted state.
 
 \subsection{Neon PostgreSQL, Npgsql, and SQLite}
 
@@ -760,5 +936,3 @@ Health checks and the keep-alive service support operational monitoring and
 reduce hosting-tier idleness, but production readiness additionally requires
 secret management, authorization hardening, backup policies, and appropriate
 execution isolation.
-
-\setcounter{chapter}{4}
