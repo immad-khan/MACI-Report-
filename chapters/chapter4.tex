@@ -841,20 +841,33 @@ reports and diagnostic logs. Backend error redaction reduces accidental key
 disclosure, but production deployment additionally requires encrypted secret
 storage, suitable retention policies, and server-side access control.
 
-\subsection{OAuth 2.0 and OTP Delivery Services}
+\subsection{Google and GitHub Authentication, Gmail SMTP, and TextBee OTP}
 
-Google Identity Services and the Google UserInfo API support Google-based
-authentication. GitHub OAuth uses an authorization-code flow, with backend
-exchange of the code and retrieval of the applicable profile and email
-information. These identities are mapped to persistent user records using the
-provider and provider identifier.
+Google Identity Services provides the Google sign-in flow in the frontend.
+The client sends the resulting profile fields to the backend Google-auth
+endpoint, which finds or creates the associated user record. The audited
+backend path accepts the submitted email, name, and provider identifier; it
+should not be described as server-side ID-token verification unless that
+verification is added. GitHub sign-in uses OAuth authorization-code exchange
+through the backend, which retrieves the GitHub profile and applicable email
+information before mapping the identity to a user record.
 
-Gmail SMTP on port~587 provides email OTP delivery using the configured SMTP
-client and STARTTLS. The TextBee SMS gateway provides the corresponding SMS
-delivery channel. OTP handling includes a six-digit code, a five-minute time
-to live, resend controls, and an invalid-attempt limit. External delivery
-failure must remain visible to the user and must not be interpreted as
-successful verification.
+Gmail SMTP (\texttt{smtp.gmail.com}, port~587 with STARTTLS) sends one-time
+passwords to users by email. TextBee is the SMS gateway for OTP delivery by
+text message. The OTP flow uses a six-digit code, five-minute time to live,
+resend controls, and an invalid-attempt limit. Delivery failures remain errors;
+they are not treated as successful verification.
+
+\subsection{Redis Caching}
+
+Redis is a candidate distributed cache for a future deployment, but it is not
+currently integrated in the audited implementation: the backend has no Redis
+client registration, connection configuration, or Redis service dependency.
+Existing experiment-catalog memoization is process-local and uses in-memory
+collections; it is not Redis caching. If Redis is adopted, it could cache
+non-sensitive, reproducible lookup data with explicit expiry and invalidation
+rules. OTPs, provider credentials, and authorization decisions must not be
+moved into a shared cache without a separately reviewed security design.
 
 \subsection{Neon PostgreSQL, Npgsql, and SQLite}
 
@@ -923,5 +936,3 @@ Health checks and the keep-alive service support operational monitoring and
 reduce hosting-tier idleness, but production readiness additionally requires
 secret management, authorization hardening, backup policies, and appropriate
 execution isolation.
-
-\setcounter{chapter}{4}
