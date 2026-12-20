@@ -29,8 +29,9 @@ class SVG:
         self.parts = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
             '<rect width="100%" height="100%" fill="#fff"/>',
-            f'<text x="{width/2}" y="42" text-anchor="middle" font-family="{FONT}" font-size="25" font-weight="700" fill="{INK}">{escape(title)}</text>',
         ]
+        if title:
+            self.parts.append(f'<text x="{width/2}" y="42" text-anchor="middle" font-family="{FONT}" font-size="25" font-weight="700" fill="{INK}">{escape(title)}</text>')
         if subtitle:
             self.parts.append(f'<text x="{width/2}" y="69" text-anchor="middle" font-family="{FONT}" font-size="13" fill="{MID}">{escape(subtitle)}</text>')
 
@@ -76,95 +77,182 @@ class SVG:
         self.parts.append(f'<line x1="{x}" y1="{y+48}" x2="{x+17}" y2="{y+72}" stroke="{INK}" stroke-width="2"/>')
         self.text(x, y+94, label, 14, INK, "middle", True)
 
-    def save(self, stem):
+    def save(self, stem, output_dir=OUT):
+        output_dir.mkdir(parents=True, exist_ok=True)
         self.parts.insert(1, '<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>')
         self.parts.append("</svg>")
         svg = "\n".join(self.parts)
-        svg_path = OUT / f"{stem}.svg"
+        svg_path = output_dir / f"{stem}.svg"
         svg_path.write_text(svg, encoding="utf-8")
         print(f"wrote {svg_path.name}")
 
 
 def architecture():
-    s = SVG(1500, 1040, "MACI / VeriFlow — Software Architecture", "Logical component view checked against the application and experiment-runner source")
-    s.band(42, 100, 1416, 145, "CLIENT / PRESENTATION")
-    s.rect(75, 140, 850, 78, "React + TypeScript workbench", ["Prompt / benchmark · interface contract · test review and lock", "Code explorer · verification / repair · results, history and export"], PALE2, font=14, weight=700)
-    s.rect(975, 140, 440, 78, "Browser optimizer worker", ["Pyodide / WebAssembly · AST and cost-guided search", "Differential checks · performance measurements"], WHITE, font=13, weight=700)
+    """Layered web-application architecture; straight arrows between layers."""
+    s = SVG(1500, 900, "", "")
+    s.band(42, 75, 1416, 125, "PRESENTATION")
+    s.rect(75, 112, 1350, 58, "React + TypeScript workbench", [
+        "Prompt / benchmark · contract · test review · code · verify · repair · optimize · results",
+    ], WHITE, font=14, weight=700)
 
-    s.band(42, 275, 1416, 178, "APPLICATION SERVICES — ASP.NET CORE WEB API")
-    s.rect(70, 325, 300, 92, "API and orchestration", ["Controllers · request validation", "generation / repair coordination"], WHITE, font=13, weight=700)
-    s.rect(405, 325, 300, 92, "LLM provider integration", ["Provider adapters and prompt builders", "generation and repair requests"], WHITE, font=13, weight=700)
-    s.rect(740, 325, 300, 92, "Verification services", ["Syntax · imports · locked pytest", "runtime / resources · strict web gates"], WHITE, font=13, weight=700)
-    s.rect(1075, 325, 340, 92, "Benchmark services", ["Task catalogue · run metadata", "summaries and report endpoints"], WHITE, font=13, weight=700)
+    s.band(42, 225, 1416, 170, "APPLICATION SERVICES")
+    s.rect(68, 272, 320, 88, "API and orchestration", ["ASP.NET Core · request validation", "generation / repair coordination"], WHITE, font=13, weight=700)
+    s.rect(414, 272, 320, 88, "LLM integration", ["Provider adapters · prompt construction", "generation and repair requests"], WHITE, font=13, weight=700)
+    s.rect(760, 272, 320, 88, "Benchmark services", ["Task catalogue · suite metadata", "run summaries and API endpoints"], WHITE, font=13, weight=700)
+    s.rect(1106, 272, 320, 88, "Browser optimization", ["Web Worker · Pyodide / WebAssembly", "AST transforms · differential checks"], WHITE, font=13, weight=700)
 
-    s.band(42, 485, 1416, 165, "PYTHON VERIFICATION AND RESEARCH RUNTIME")
-    s.rect(70, 530, 410, 82, "Python test runtime", ["Server-managed subprocess / temporary workspace", "Pytest · Hypothesis when supported"], WHITE, font=13, weight=700)
-    s.rect(545, 530, 410, 82, "Verification gates", ["Locked suite · import / runtime / resource gates", "overfitting rules · applicable PBT / metamorphic checks"], WHITE, font=13, weight=700)
-    s.rect(1020, 530, 395, 82, "TIVR research runner", ["Offline benchmark cohorts · manifests · caching", "paired-run summaries and artifacts"], WHITE, font=13, weight=700)
+    s.band(42, 420, 1416, 145, "VERIFICATION")
+    s.rect(110, 462, 600, 75, "Python execution runtime", ["Server-managed subprocess / temporary workspace · pytest · Hypothesis when supported"], WHITE, font=13, weight=700)
+    s.rect(790, 462, 600, 75, "Verification gates", ["Locked suite · import / runtime / resource gates · applicable static and property checks"], WHITE, font=13, weight=700)
 
-    s.band(42, 680, 1416, 150, "PERSISTENCE, CONFIGURATION AND INPUT DATA")
-    s.rect(70, 720, 410, 78, "Neon PostgreSQL / EF Core", ["Web accounts and pipeline snapshots", "verification / optimization audit records"], WHITE, font=13, weight=700)
-    s.rect(545, 720, 410, 78, "SQLite experiment store", ["experiment_runs → problem_runs → problem_rounds", "Independent experiment persistence"], WHITE, font=13, weight=700)
-    s.rect(1020, 720, 395, 78, "Benchmark and shared resources", ["HumanEval+ · MBPP+ · APPS+ suites", "taxonomy and JSON / JSONL configuration"], WHITE, font=13, weight=700)
+    s.band(42, 590, 1416, 135, "DATA")
+    s.rect(110, 628, 600, 65, "Neon PostgreSQL / EF Core", ["Web accounts · generation snapshots · verification and optimization audit"], WHITE, font=13, weight=700)
+    s.rect(790, 628, 600, 65, "Shared benchmark and taxonomy resources", ["HumanEval+ · MBPP+ · APPS+ · taxonomy and JSON configuration"], WHITE, font=13, weight=700)
 
-    s.band(42, 860, 1416, 128, "EXTERNAL SYSTEMS")
-    s.rect(75, 900, 410, 66, "Configured LLM APIs", ["Used for generation and repair"], PALE2, font=13, weight=700)
-    s.rect(545, 900, 410, 66, "Identity / messaging providers", ["Google / GitHub OAuth · email / SMS OTP"], PALE2, font=13, weight=700)
-    s.rect(1020, 900, 395, 66, "Hosting services", ["Vercel frontend · Render API · Neon database"], PALE2, font=13, weight=700)
+    s.band(42, 750, 1416, 112, "EXTERNAL SYSTEMS")
+    s.rect(75, 780, 410, 55, "LLM APIs", ["Generation and repair"], PALE2, font=13, weight=700)
+    s.rect(545, 780, 410, 55, "Identity / messaging", ["Google / GitHub OAuth · email / SMS OTP"], PALE2, font=13, weight=700)
+    s.rect(1020, 780, 395, 55, "Hosting", ["Vercel frontend · Render API · Neon database"], PALE2, font=13, weight=700)
 
-    # Layer connectors stay in whitespace between the bands; subsystem links
-    # are documented in the sequence and workflow figures, not drawn as guesses.
-    for x in (750,):
-        s.line(x, 245, x, 275)
-        s.line(x, 453, x, 485)
-        s.line(x, 650, x, 680)
-        s.line(x, 830, x, 860)
-    s.text(750, 1018, "Backend subprocess verification is not a hardened multi-tenant sandbox.", 12, MID, "middle")
+    # The inter-layer flow is deliberately straight, vertical, and centered.
+    for y1, y2 in ((200, 225), (395, 420), (565, 590), (725, 750)):
+        s.line(750, y1, 750, y2)
     s.save("software_architecture")
 
-
 def sequence():
-    s = SVG(1120, 1360, "System Sequence Diagram — Generate, Verify and Improve", "System boundary interactions; optional and failure paths are shown explicitly")
-    # Actor / system lifelines
+    """Overall system-boundary sequence, with response arrows pointing left."""
+    s = SVG(1120, 1360, "", "")
     s.actor(110, 108, "Developer")
-    s.rect(630, 92, 350, 54, "MACI / VeriFlow system", fill=PALE2, font=18, weight=700)
+    s.rect(630, 92, 350, 54, "VeriFlow system", fill=PALE2, font=18, weight=700)
     s.line(805, 146, 805, 1300, arrow=False, dashed=True, color=MID, width=1.6)
     s.line(110, 220, 110, 1290, arrow=False, dashed=True, color=MID, width=1.6)
     def msg(y, label, response=False, number=None):
-        a, b = (805,110) if response else (110,805)
-        s.line(a, y, b, y, arrow=True, dashed=response, width=1.8)
-        s.text((a+b)/2, y-9, f"{number}. {label}" if number else label, 14, INK, "middle")
-    msg(210, "Submit task / select benchmark and confirm interface", number="1")
-    msg(270, "Confirm interface; bind suite while keeping benchmark oracle private", True, "2")
+        start, end = (805, 110) if response else (110, 805)
+        s.line(start, y, end, y, arrow=True, dashed=response, width=1.8)
+        s.text((start + end) / 2, y - 9, f"{number}. {label}" if number else label, 14, INK, "middle")
+    msg(210, "Submit task / benchmark and confirm interface", number="1")
+    msg(270, "Return contract and bind evaluation-suite reference", True, "2")
     msg(335, "Request code generation", number="3")
     msg(395, "Return candidate files", True, "4")
     msg(460, "Start verification with locked-suite reference", number="5")
     msg(520, "Return verdict, gate outcomes and diagnostics", True, "6")
-    # Alt block
-    s.rect(250, 555, 720, 285, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
-    s.rect(250, 555, 136, 34, "alt", fill=PALE2, radius=0, font=14, weight=700)
-    s.text(405, 578, "[baseline unresolved]", 14, INK, bold=True)
-    msg(630, "Initiate bounded repair (up to configured iteration budget)", number="7")
+    s.rect(80, 555, 755, 285, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
+    s.rect(80, 555, 136, 34, "alt", fill=PALE2, radius=0, font=14, weight=700)
+    s.text(230, 578, "[baseline unresolved]", 14, INK, bold=True)
+    msg(630, "Initiate bounded repair within configured budget", number="7")
     msg(690, "Return repaired candidate and re-verification evidence", True, "8")
-    s.line(250, 725, 970, 725, arrow=False, dashed=True, color=MID, width=1.4)
-    s.text(405, 750, "[baseline is VERIFIED]", 14, INK, bold=True)
+    s.line(80, 725, 835, 725, arrow=False, dashed=True, color=MID, width=1.4)
+    s.text(230, 750, "[baseline is VERIFIED]", 14, INK, bold=True)
     msg(785, "Open optional optimization", number="9")
-    s.rect(250, 870, 720, 320, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
-    s.rect(250, 870, 136, 34, "opt", fill=PALE2, radius=0, font=14, weight=700)
-    s.text(405, 893, "[optimization requested for verified baseline]", 14, INK, bold=True)
+    s.rect(80, 870, 755, 320, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
+    s.rect(80, 870, 136, 34, "opt", fill=PALE2, radius=0, font=14, weight=700)
+    s.text(230, 893, "[optimization requested for verified baseline]", 14, INK, bold=True)
     msg(955, "Run browser-worker optimization and differential checks", number="10")
     msg(1015, "Submit candidate for backend retest using same suite", number="11")
     msg(1075, "Return retest verdict; apply only if VERIFIED", True, "12")
-    s.line(250, 1110, 970, 1110, arrow=False, dashed=True, color=MID, width=1.4)
-    s.text(405, 1135, "[retetest fails / is incomplete]", 14, INK, bold=True)
-    msg(1160, "Keep original verified source; report rejected candidate", True, "13")
-    msg(1240, "Display or export final evidence and available snapshots", True, "14")
-    s.text(560, 1320, "Locked tests remain server-side; the diagram does not imply every optional check runs for every task.", 12, MID, "middle")
+    s.line(80, 1110, 835, 1110, arrow=False, dashed=True, color=MID, width=1.4)
+    s.text(230, 1135, "[retest fails / is incomplete]", 14, INK, bold=True)
+    msg(1160, "Retain original verified source; reject candidate", True, "13")
+    msg(1240, "Display or export final evidence and snapshots", True, "14")
     s.save("system_sequence")
 
 
+def epic_sequences():
+    """Create one actor-to-system SSD for each of the eight requirements epics."""
+    output = Path(__file__).resolve().parents[1] / "figures" / "chapter3"
+    cases = [
+        ("E1", "User Authentication, Profile, and Provider Configuration",
+         "Request account access", "Return available sign-in or registration flow",
+         "Submit credentials, OTP, or OAuth result", "Validate identity and session state",
+         "[identity valid]", "Return session state and open the workbench",
+         "[invalid or expired]", "Return validation error; keep the user unauthenticated",
+         "Account and provider state"),
+        ("E2", "Task Specification and Interface-Contract Management",
+         "Enter a task or select a benchmark", "Return task details and extracted contract",
+         "Review or edit the interface contract", "Confirm the contract",
+         "[contract valid]", "Save the contract and advance to test setup",
+         "[contract missing or invalid]", "Return validation feedback and retain the task stage",
+         "Confirmed task and contract"),
+        ("E3", "Test Generation, Validation, and Locking",
+         "Request independent test generation", "Return candidate tests without solution code",
+         "Review tests and request validation / lock", "Validate against a stub and compute the digest",
+         "[stub validation passes]", "Store the suite and SHA-256 digest",
+         "[validation fails]", "Return diagnostics and do not lock the suite",
+         "Locked-suite status and digest"),
+        ("E4", "Code Generation and Review",
+         "Request code for the confirmed task", "Return generated candidate files",
+         "Inspect files or request regeneration", "Generate a replacement candidate",
+         "[generation succeeds]", "Display the new candidate and its metadata",
+         "[generation fails]", "Keep prior output and display the failure state",
+         "Candidate files and stage state"),
+        ("E5", "Code Verification and Diagnostic Review",
+         "Start verification for a candidate", "Run locked tests and applicable checks",
+         "Request verification evidence", "Collect verdict, metrics, logs, and diagnostics",
+         "[required checks pass]", "Mark the candidate eligible for the next stage",
+         "[failure, unavailable, or error]", "Preserve the non-pass state and its evidence",
+         "Verification record and next action"),
+        ("E6", "Bounded Taxonomy-Guided Repair",
+         "Request repair for a failed baseline", "Classify findings and prepare bounded feedback",
+         "Review the candidate and request re-verification", "Reapply the locked suite and record the iteration",
+         "[repair budget remains]", "Record the iteration and permit the next attempt",
+         "[budget exhausted or still failing]", "Keep the unresolved result; do not mark it verified",
+         "Repair history and verification result"),
+        ("E7", "Guarded Performance Optimization",
+         "Open optimization for a verified baseline", "Show eligible baseline and optimization controls",
+         "Select a transformation and start the run", "Return worker analysis and differential-check outcome",
+         "[backend retest passes]", "Apply the optimized candidate and record evidence",
+         "[retest fails or is incomplete]", "Retain the original verified source",
+         "Candidate, measurements, and applied / rejected state"),
+        ("E8", "Results, Export, and Pipeline History",
+         "Open results or request session history", "Return stored snapshots and pipeline state",
+         "Select a snapshot or request an export", "Generate a report or restore saved state",
+         "[complete snapshot available]", "Return export or restore recorded artefacts",
+         "[incomplete or failed snapshot]", "Preserve its status; do not imply completion",
+         "Results, export, or resumed pipeline"),
+    ]
+    for epic, title, request1, response1, request2, response2, guard1, result1, guard2, result2, finish in cases:
+        svg = SVG(1200, 900, "", "")
+        left, right = 130, 850
+        svg.actor(left, 56, "User")
+        svg.rect(660, 42, 380, 54, "VeriFlow system", fill=PALE2, font=18, weight=700)
+        svg.line(left, 130, left, 865, arrow=False, dashed=True, color=MID, width=1.5)
+        svg.line(right, 96, right, 865, arrow=False, dashed=True, color=MID, width=1.5)
+        def msg(y, text, response=False):
+            x1, x2 = (right, left) if response else (left, right)
+            svg.line(x1, y, x2, y, arrow=True, dashed=response, width=1.8)
+            svg.text((left + right) / 2, y - 9, text, 13, INK, "middle")
+        msg(175, request1)
+        msg(235, response1, True)
+        msg(300, request2)
+        msg(360, response2, True)
+        if epic == "E7":
+            # Centered opt fragment followed by a centered alt fragment.
+            svg.rect(90, 400, 800, 145, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
+            svg.rect(90, 400, 90, 32, "opt", fill=PALE2, radius=0, font=14, weight=700)
+            svg.text(205, 423, "[candidate passes worker-side differential checks]", 13, INK, bold=True)
+            msg(475, "Submit candidate for locked backend re-verification")
+            msg(520, "Return retest verdict", True)
+            alt_y, alt_h = 565, 220
+        else:
+            alt_y, alt_h = 410, 220
+        svg.rect(90, alt_y, 800, alt_h, "", fill=WHITE, stroke=BORDER, radius=0, dash="8 5")
+        svg.rect(90, alt_y, 90, 32, "alt", fill=PALE2, radius=0, font=14, weight=700)
+        svg.text(205, alt_y + 23, guard1, 13, INK, bold=True)
+        branch1_y = alt_y + 82
+        svg.line(right, branch1_y, left, branch1_y, arrow=True, dashed=True, width=1.8)
+        svg.text((left + right) / 2, branch1_y - 9, result1, 13, INK, "middle")
+        divider = alt_y + 115
+        svg.line(90, divider, 890, divider, arrow=False, dashed=True, color=MID, width=1.3)
+        svg.text(205, divider + 24, guard2, 13, INK, bold=True)
+        branch2_y = alt_y + 178
+        svg.line(right, branch2_y, left, branch2_y, arrow=True, dashed=True, width=1.8)
+        svg.text((left + right) / 2, branch2_y - 9, result2, 13, INK, "middle")
+        final_y = 830 if epic == "E7" else 715
+        msg(final_y, f"Review results or continue: {finish}")
+        svg.save(f"ssd_epic_{epic}", output)
+
 def workflow():
-    s = SVG(1200, 1350, "Generate–Verify–Repair–Optimize Workflow", "White-background monochrome workflow aligned with the current workbench and verification gates")
+    s = SVG(1200, 1350, "", "")
     def box(x,y,w,h,title,details=None,fill=WHITE):
         s.rect(x,y,w,h,title,details or [],fill,font=14,weight=700)
     def diamond(cx,cy,w,h,label):
@@ -201,35 +289,28 @@ def workflow():
     box(670,1175,470,82,"Apply verified optimization",["Record candidate and its verification / timing evidence"],PALE)
     s.path("M 445 1070 H 295 V 1175",label="No",lx=350,ly=1052)
     s.path("M 755 1070 H 905 V 1175",label="Yes",lx=850,ly=1052)
-    s.text(600,1305,"A failing baseline cannot be upgraded by optimization; missing or skipped required evidence is not a pass.",12,MID,"middle")
     s.save("verification_workflow")
 
 
 def persistence():
-    s = SVG(1400, 900, "Persistence Model — Web Application and Research Runner", "Two independent persistence stores; relationships reflect the current EF model and SQLite DDL")
-    # two stores
-    s.band(45, 100, 635, 680, "WEB APPLICATION — PostgreSQL / EF CORE", fill=PALE)
-    s.band(720, 100, 635, 680, "EXPERIMENT RUNNER — SQLITE", fill=PALE)
-    def entity(x,y,w,title,fields,h=145):
-        s.rect(x,y,w,h,"",fill=WHITE,radius=2)
-        s.rect(x,y,w,34,title,fill=PALE2,radius=2,font=15,weight=700)
-        for i,f in enumerate(fields): s.text(x+12,y+58+i*19,f,12,INK)
-    entity(80,160,260,"users",["PK Id", "Name, Email (unique), Phone", "PasswordHash, Provider / ProviderId", "LLM settings + timestamps"],155)
-    entity(380,160,260,"audit_generations",["PK Id", "Prompt, model, provider", "GeneratedFilesJson", "PipelineStateJson / stage", "UserId (logical; no FK mapped)"],175)
-    entity(80,400,260,"verification_runs",["PK Id", "OverallVerdict, PassRate", "passed / failed / skipped counts", "TechniquesJson, MetricsJson", "CreatedAt"],175)
-    entity(380,400,260,"optimization_runs",["PK Id", "OriginalPrompt", "IterationsJson", "RepairSuccessRate", "CreatedAt"],155)
-    s.text(360,665,"No relationships are configured between these four web entities in the current EF model.",12,MID,"middle")
-    entity(755,160,260,"experiment_runs",["PK run_id", "created_at, model, mode", "iterations, seed", "config_json"],155)
-    entity(1055,360,260,"problem_runs",["PK problem_run_id", "FK run_id", "benchmark, problem_id", "pass / round / bug labels", "duration, completed_at"],175)
-    entity(755,560,260,"problem_rounds",["PK round_id", "FK problem_run_id", "round_number, prompt / response", "code_snapshot, pass / bug data", "tokens, duration, created_at"],175)
-    s.path("M 1015 238 H 1035 V 405 H 1055", label="1 → many", lx=1035, ly=320)
-    s.path("M 1055 445 H 1035 V 645 H 1015", label="1 → many", lx=1035, ly=555)
-    s.text(1038,745,"SQLite foreign keys are defined in SqliteExperimentStorage.cs.",11,MID,"middle")
+    """ERD-style view limited to the four PostgreSQL EF entities."""
+    s = SVG(900, 620, "", "")
+    def entity(x, y, title, fields):
+        s.rect(x, y, 350, 205, "", fill=WHITE, radius=2)
+        s.rect(x, y, 350, 38, title, fill=PALE2, radius=2, font=15, weight=700)
+        s.line(x + 12, y + 48, x + 338, y + 48, arrow=False, color=MID, width=1)
+        for i, field in enumerate(fields):
+            s.text(x + 15, y + 75 + i * 24, field, 12, INK)
+    entity(65, 55, "users", ["PK Id", "Email — unique index", "Name · Phone · PasswordHash", "Provider / LLM settings · timestamps"])
+    entity(485, 55, "audit_generations", ["PK Id", "Prompt · model · provider", "GeneratedFilesJson · PipelineStateJson", "PipelineStage · nullable UserId · CreatedAt"])
+    entity(65, 340, "verification_runs", ["PK Id", "OverallVerdict · PassRate", "Passed / failed / skipped counts", "TechniquesJson · MetricsJson · CreatedAt"])
+    entity(485, 340, "optimization_runs", ["PK Id", "OriginalPrompt", "IterationsJson · RepairSuccessRate", "CreatedAt"])
+    # The EF model defines no foreign keys or navigation relationships among
+    # these entities, so drawing connector lines would falsely imply relations.
     s.save("persistence_model")
 
-
 def postgres_schema():
-    s = SVG(1400, 780, "PostgreSQL Web Schema — Current EF Entities", "Field summaries from Backend/Data/Entities and AppDbContext; JSON payloads use text columns")
+    s = SVG(1400, 780, "", "")
     cards = [
         (45,"users",["PK Id: uuid", "Name / Email (unique)", "Phone, PasswordHash", "Provider / ProviderId", "LlmProvider / LlmModel", "LlmApiKey / ApiSettingsJson", "CreatedAt / UpdatedAt"]),
         (390,"audit_generations",["PK Id: uuid", "Prompt, ModelUsed, Provider", "GeneratedFilesJson: text", "PipelineStateJson: text", "PipelineStage", "ProcessingTimeMs", "UserId: nullable uuid (no FK)", "CreatedAt"]),
@@ -242,8 +323,6 @@ def postgres_schema():
         s.rect(x,145,300,46,title,fill=PALE2,radius=2,font=16,weight=700)
         for i,f in enumerate(fields): s.text(x+16,225+i*42,f,13,INK)
         s.line(x+12,202,x+288,202,arrow=False,color=MID,width=1)
-    s.text(700,630,"The EF model configures a unique index on users.Email; no cross-entity FK is configured here.",13,MID,"middle")
-    s.text(700,665,"This is a field-level summary, not a migration or a claim about production schema drift.",12,MID,"middle")
     s.save("postgres_schema")
 
 
@@ -253,3 +332,4 @@ if __name__ == "__main__":
     workflow()
     persistence()
     postgres_schema()
+    epic_sequences()

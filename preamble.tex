@@ -6,10 +6,13 @@
 \usepackage{titlesec}
 \usepackage{graphicx}
 \usepackage{caption}
+\captionsetup[figure]{font=small}
 \usepackage{subcaption}
 \usepackage{float}
+\usepackage{needspace}
 \usepackage{amsmath,amssymb}
 \usepackage{longtable}
+\usepackage{multirow}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage[table]{xcolor}
@@ -17,7 +20,7 @@
 \usepackage{listings}
 
 \usepackage{newtxtext,newtxmath}
-\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
 \usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
 \usepackage[backend=biber,style=ieee]{biblatex}
 \addbibresource{references.bib}
@@ -27,7 +30,7 @@
 
 \titleformat{\chapter}[block]
   {\normalfont\LARGE\bfseries}
-  {Chapter \thechapter}
+  {\thechapter}
   {1em}
   {}
 
@@ -36,7 +39,7 @@
 \titleformat{\section}[hang]{\normalfont\Large\bfseries}{\thesection}{1pc}{}
 \titleformat{\subsection}[hang]{\normalfont\large\bfseries}{\thesubsection}{1pc}{}
 \titleformat{\subsubsection}[hang]{\normalfont\normalsize\bfseries}{\thesubsubsection}{1pc}{}
-\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \setcounter{secnumdepth}{3}   % allows numbering for subsubsections
 \setcounter{tocdepth}{3}      % optional: include subsubsections in ToC
@@ -55,37 +58,68 @@
     \noindent\textbf{Then:} #3\par
 }
 
-% Test-case table formatted consistently with the supplied example
+% Keep each test case in source order, prevent case floats from jumping across
+% sections, and limit the layout to three test-case tables per page.
+\newcounter{testcasesonpage}
+\newcounter{testcasepage}
 \newcommand{\TestCase}[6]{%
-\begin{table}[h!]
-    \centering
-    \caption{#3}
-    \label{tab:#1}
-    \small
-    \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{|p{0.465\textwidth}|p{0.465\textwidth}|}
-        \hline
-        \textbf{Test ID:} #1 &
-        \textbf{US ID:} #2 \\
-        \hline
+    \ifnum\value{page}=\value{testcasepage}\relax
+    \else
+        \setcounter{testcasesonpage}{0}%
+        \setcounter{testcasepage}{\value{page}}%
+    \fi
+    \ifnum\value{testcasesonpage}>2\relax
+        \clearpage
+        \setcounter{testcasesonpage}{0}%
+        \setcounter{testcasepage}{\value{page}}%
+    \fi
+    \Needspace{5cm}%
+    \stepcounter{testcasesonpage}%
+    \begin{table}[H]
+        \centering
+        \caption{#3}
+        \label{tab:#1}
+        \small
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{|p{0.465\textwidth}|p{0.465\textwidth}|}
+            \hline
+            \textbf{Test ID:} #1 &
+            \textbf{US ID:} #2 \\
+            \hline
+            \multicolumn{2}{|p{0.955\textwidth}|}{%
+                \textbf{Test Case Description:} #4
+            } \\
+            \hline
+            \multicolumn{2}{|p{0.955\textwidth}|}{%
+                \textbf{Inputs:} #5
+            } \\
+            \hline
+            \rowcolor{gray!25}
+            \multicolumn{2}{|p{0.955\textwidth}|}{%
+                \textbf{Expected Result:} #6
+            } \\
+            \hline
+        \end{tabular}
+    \end{table}%
+}
 
-        \multicolumn{2}{|p{0.955\textwidth}|}{%
-            \textbf{Test Case Description:} #4
-        } \\
-        \hline
-
-        \multicolumn{2}{|p{0.955\textwidth}|}{%
-            \textbf{Inputs:} #5
-        } \\
-        \hline
-
-        \rowcolor{gray!25}
-        \multicolumn{2}{|p{0.955\textwidth}|}{%
-            \textbf{Expected Result:} #6
-        } \\
-        \hline
-    \end{tabular}
-\end{table}
+% A clearly marked, compile-safe slot for a genuine captured MACI/VeriFlow UI.
+% Replace each framed slot with a project screenshot before claiming evidence.
+\newcommand{\UIPlaceholder}[2]{%
+    \par\noindent Figure~\ref{fig:ui-placeholder-#1} reserves a slot for a
+    verified capture of the corresponding MACI/VeriFlow interface.\par
+    \Needspace{4.5cm}%
+    \begin{figure}[H]
+        \centering
+        \fbox{\begin{minipage}[c][3.3cm][c]{0.84\textwidth}
+            \centering
+            Screenshot placeholder\\[0.5em]
+            #2\\[0.35em]
+            Replace with a genuine project capture; no mock screenshot is shown.
+        \end{minipage}}
+        \caption{Placeholder for a verified MACI/VeriFlow screenshot: #2}
+        \label{fig:ui-placeholder-#1}
+    \end{figure}%
 }
 
 %------------ Fancy Header/Footer for All Pages ------------

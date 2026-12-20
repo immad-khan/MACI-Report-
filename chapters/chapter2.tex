@@ -1,10 +1,4 @@
-\chapter*{Chapter 2}
-\markboth{Background Study}{Background Study}
-
-% Retain these commands if your template uses unnumbered chapter headings
-% but requires explicit chapter, section, figure, and table numbering.
-\setcounter{chapter}{2}
-\setcounter{section}{0}
+\chapter{Background Study}
 \setcounter{figure}{0}
 \setcounter{table}{0}
 
@@ -65,7 +59,7 @@ depends on the final eligible-study set.
 
 The review was guided by the following research questions:
 
-\begin{enumerate}[label=\textbf{RQ\arabic*:},leftmargin=1.5cm]
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
     \item What significant studies reported within the review window have
     applied LLM-based approaches to code generation, bug detection and
     classification, verification and test generation, iterative self-repair,
@@ -101,43 +95,36 @@ principal contribution are assigned to the appropriate specialized category.
 Where necessary, secondary techniques are recorded during data extraction
 without double-counting the study as a distinct publication.
 
-\begin{enumerate}
-    \item \textbf{General:}
-    End-to-end or cross-activity approaches combining several activities, such
-    as generation, execution-based verification, repair, and evaluation.
-    Repository-level pipelines are included when their architecture is relevant
-    to the single-agent perspective.
+General approaches combine several activities, such as code generation,
+execution-based verification, repair, and evaluation. Repository-level
+pipelines are included when their architecture is relevant to the single-agent
+perspective.
 
-    \item \textbf{Code Generation:}
-    Approaches whose principal contribution is generating code from a
-    natural-language specification through prompting, structured reasoning,
-    planning, in-context learning, or retrieval augmentation.
+Code-generation studies focus on producing programs from natural-language
+specifications through prompting, structured reasoning, planning, in-context
+learning, or retrieval augmentation.
 
-    \item \textbf{Bug Detection and Classification:}
-    Empirical studies, taxonomies, and classification schemes that characterize
-    defects in LLM-generated or LLM-translated code. Observational taxonomy
-    studies are distinguished from tools that automatically operationalize a
-    taxonomy during repair.
+Bug-detection and classification studies characterize defects in LLM-generated
+or LLM-translated code through empirical observations, taxonomies, and
+classification schemes. Observational taxonomy studies are distinguished from
+tools that operationalize a taxonomy during repair.
 
-    \item \textbf{Verification and Test Generation:}
-    Approaches that establish or estimate program correctness before, or
-    independently of, repair. These include generated tests, execution-based
-    candidate selection, learned verifiers, runtime instrumentation,
-    constraint checking, formal consistency checking, and benchmark test-suite
-    augmentation.
+Verification and test-generation studies establish or estimate program
+correctness before, or independently of, repair. Their methods include generated
+tests, execution-based candidate selection, learned verifiers, runtime
+instrumentation, constraint checking, formal consistency checking, and
+benchmark test-suite augmentation.
 
-    \item \textbf{Iterative Self-Repair:}
-    Methods in which faulty code is revised using feedback such as compiler
-    diagnostics, failing tests, execution traces, static-analysis findings,
-    natural-language critique, or previously generated candidates. Critical
-    empirical evaluations of self-repair are also included because they
-    identify conditions under which repair may be ineffective.
+Iterative self-repair studies revise faulty code using feedback such as
+compiler diagnostics, failing tests, execution traces, static-analysis
+findings, natural-language critique, or previously generated candidates.
+Critical empirical evaluations are also included because they identify
+conditions under which repair may be ineffective.
 
-    \item \textbf{Optimization and Security:}
-    Methods addressing execution efficiency, maintainability, code smells,
-    vulnerability detection, secure prompting, security-oriented model
-    adaptation, and mitigation of Common Weakness Enumerations (CWEs).
-\end{enumerate}
+Optimization and security studies address execution efficiency,
+maintainability, code smells, vulnerability detection, secure prompting,
+security-oriented model adaptation, and mitigation of Common Weakness
+Enumerations (CWEs).
 
 \subsubsection{Review Protocol and Search Strategy}
 
@@ -154,23 +141,22 @@ search used an abstract-only field restriction because the available search
 interface did not expose an equivalent combined field. Consequently, database
 counts reflect database-specific query capabilities rather than perfectly
 identical searches. The complete query strings and filters are retained in the
-review protocol to support audit and replication.
+review protocol to support audit and replication. The database-specific
+retrieval totals are summarized in Table~\ref{tab:database_search_results};
+    the combined count is gross retrievals before deduplication.
 
 \begin{table}[H]
     \centering
     \caption{Gross database-search results before deduplication}
     \label{tab:database_search_results}
-    \begin{tabular}{lr}
-        \toprule
-        \textbf{Database} & \textbf{Gross retrievals} \\
-        \midrule
-        IEEE Xplore & 1,403 \\
-        SpringerLink & 2,224 \\
-        Elsevier ScienceDirect & 94 \\
-        ACM Digital Library & 268 \\
-        \midrule
-        \textbf{Total} & \textbf{3,989} \\
-        \bottomrule
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Database} & \textbf{Gross retrievals} \\ \hline
+        IEEE Xplore & 1,403 \\ \hline
+        SpringerLink & 2,224 \\ \hline
+        Elsevier ScienceDirect & 94 \\ \hline
+        ACM Digital Library & 268 \\ \hline
+        \textbf{Total} & \textbf{3,989} \\ \hline
     \end{tabular}
 \end{table}
 
@@ -251,41 +237,41 @@ the basis of their title or abstract.
     % ---------------------------------------------------------
 
     \node[mainbox] (identified) {
-        \textbf{Records identified through database searching}\\[2pt]
+        Records identified through database searching\\[2pt]
         IEEE Xplore ($n=1{,}403$);
         SpringerLink ($n=2{,}224$);\\
         Elsevier ScienceDirect ($n=94$);
         ACM Digital Library ($n=268$)\\[3pt]
-        \textbf{Total gross retrievals: $n=3{,}989$}
+        Total gross retrievals: $n=3{,}989$
     };
 
     \node[mainbox, below=0.72cm of identified] (imported) {
-        \textbf{Records imported into Rayyan and retained after
-        deduplication}\\[2pt]
+        Records imported into Rayyan and retained after
+        deduplication\\[2pt]
         $n=3{,}009$ unique records; duplicate detection did not change
         the reported total
     };
 
     \node[mainbox, below=0.72cm of imported] (screened) {
-        \textbf{Records screened by title and abstract}\\[2pt]
+        Records screened by title and abstract\\[2pt]
         $n=3{,}009$\\
         Single-reviewer, AI-assisted pre-screening with human verification;
         uncertain records were conservatively advanced
     };
 
     \node[mainbox, below=0.72cm of screened] (sought) {
-        \textbf{Full-text reports sought for retrieval and eligibility
-        assessment}\\[2pt]
+        Full-text reports sought for retrieval and eligibility
+        assessment\\[2pt]
         $n=1{,}578$
     };
 
     \node[pendingbox, below=0.72cm of sought] (assessed) {
-        \textbf{Full-text reports assessed for eligibility}\\[2pt]
+        Full-text reports assessed for eligibility\\[2pt]
         $n$ = \PrismaFullTextAssessed
     };
 
     \node[includedbox, below=0.72cm of assessed] (included) {
-        \textbf{Studies included in the systematic literature review}\\[2pt]
+        Studies included in the systematic literature review\\[2pt]
         $n$ = \PrismaStudiesIncluded\\
         Final category assignments and aggregate technique frequencies
         are calculated from this eligible-study set
@@ -296,14 +282,14 @@ the basis of their title or abstract.
     % ---------------------------------------------------------
 
     \node[sidebox, right=1.15cm of imported] (notimported) {
-        \textbf{Records not imported into Rayyan}\\[2pt]
+        Records not imported into Rayyan\\[2pt]
         $n=980$\\
         Reported as unavailable for import because required title or
         abstract metadata were missing
     };
 
     \node[sidebox, right=1.15cm of screened] (screenexcluded) {
-        \textbf{Records excluded at title/abstract screening}\\[2pt]
+        Records excluded at title/abstract screening\\[2pt]
         $n=1{,}431$\\[2pt]
         {\scriptsize
         Off-topic: 1,009; surveys/reviews/position papers: 297;
@@ -311,12 +297,12 @@ the basis of their title or abstract.
     };
 
     \node[sidebox, right=1.15cm of sought] (notretrieved) {
-        \textbf{Full-text reports not retrieved}\\[2pt]
+        Full-text reports not retrieved\\[2pt]
         $n$ = \PrismaReportsNotRetrieved
     };
 
     \node[sidebox, right=1.15cm of assessed] (ftexcluded) {
-        \textbf{Full-text reports excluded, with reasons}\\[2pt]
+        Full-text reports excluded, with reasons\\[2pt]
         $n$ = \PrismaFullTextExcluded\\[2pt]
         Excluded for not meeting the review eligibility criteria; a
         reason-by-reason tally was not available in the screening record
@@ -383,38 +369,28 @@ Figure~\ref{fig:prisma_flow}.
 
 Study selection was based on the following six criteria:
 
-\begin{enumerate}
-    \item \textbf{Subject relevance:}
-    The study had to address at least one review category and contribute to one
-    or more research questions. Studies whose principal contribution was
-    multi-agent orchestration were retained only as contrast literature.
+A study was eligible when it addressed at least one review category and
+contributed to one or more research questions. Studies focused principally on
+multi-agent orchestration were retained only as contrast literature.
 
-    \item \textbf{Publication period:}
-    The publication had to fall within 2021--2025, apart from the two
-    explicitly documented exceptions described above.
+Eligible publications fell within 2021--2025, apart from the two explicitly
+documented exceptions described above. Publication sources and venues had to
+be traceable, and peer-review status was checked for studies included in the
+primary-study set.
 
-    \item \textbf{Source and publication status:}
-    The publication source and venue had to be traceable, and peer-review
-    status had to be checked for studies included in the primary-study set.
+Each study had to provide a clearly identifiable technical, empirical, or
+theoretical contribution. Negative results and critical evaluations were
+eligible because they help characterize limitations in verification and
+self-repair.
 
-    \item \textbf{Substantive contribution:}
-    The study had to provide a clearly identifiable technical, empirical, or
-    theoretical contribution. Negative results and critical evaluations were
-    eligible because they are important for understanding the limitations of
-    verification and self-repair.
+Empirical claims had to be supported by an identifiable evaluation method, such
+as benchmark experiments, human assessment, case studies, or ablation analysis.
+Relevant measures included pass@$k$, repair success, coverage, vulnerability
+counts, execution efficiency, and cost.
 
-    \item \textbf{Strength of evaluation:}
-    Empirical claims had to be supported by an identifiable evaluation method,
-    such as benchmark experiments, human assessment, case studies, or ablation
-    analysis. Relevant metrics included pass@$k$, repair success, coverage,
-    vulnerability counts, execution efficiency, and cost.
-
-    \item \textbf{Duplicate or superseded reports:}
-    Duplicate records and multiple reports of the same study were consolidated,
-    with the most complete applicable version retained. Distinct studies were
-    not treated as duplicates merely because they investigated similar
-    techniques.
-\end{enumerate}
+Duplicate records and multiple reports of the same study were consolidated,
+retaining the most complete applicable version. Distinct studies were not
+treated as duplicates solely because they investigated similar techniques.
 
 Quality assessment examined whether claims were supported by evidence, whether
 validation procedures were appropriate, whether models and datasets were
@@ -429,7 +405,7 @@ techniques, verification and repair mechanisms, tools, and benchmarks. For
 verification and repair studies, the following additional fields were
 especially important:
 
-\begin{itemize}
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item the source of feedback, such as a compiler, visible tests, generated
     tests, runtime traces, static analysis, or model-generated critique;
 
@@ -469,16 +445,14 @@ results are summarized in Table~\ref{tab:screening_results}.
     \centering
     \caption{Completed search and title/abstract-screening results}
     \label{tab:screening_results}
-    \begin{tabular}{p{0.67\textwidth}r}
-        \toprule
-        \textbf{Review stage} & \textbf{Records} \\
-        \midrule
-        Gross records retrieved from four databases & 3,989 \\
-        Records imported into Rayyan & 3,009 \\
-        Unique records remaining after deduplication & 3,009 \\
-        Records excluded during title/abstract screening & 1,431 \\
-        Records advanced to full-text eligibility assessment & 1,578 \\
-        \bottomrule
+    \begin{tabular}{|p{0.67\textwidth}|r|}
+        \hline
+        \textbf{Review stage} & \textbf{Records} \\ \hline
+        Gross records retrieved from four databases & 3,989 \\ \hline
+        Records imported into Rayyan & 3,009 \\ \hline
+        Unique records remaining after deduplication & 3,009 \\ \hline
+        Records excluded during title/abstract screening & 1,431 \\ \hline
+        Records advanced to full-text eligibility assessment & 1,578 \\ \hline
     \end{tabular}
 \end{table}
 
@@ -659,50 +633,48 @@ the project.
     \small
     \caption{Representative benchmarks and their evaluation roles}
     \label{tab:benchmark_summary}
-    \begin{tabularx}{\textwidth}{
+    \begin{tabularx}{\textwidth}{|
         >{\raggedright\arraybackslash}p{0.22\textwidth}
-        >{\raggedright\arraybackslash}p{0.18\textwidth}
-        >{\raggedright\arraybackslash}X}
-        \toprule
+        >{\raggedright\arraybackslash}|p{0.18\textwidth}
+        >{\raggedright\arraybackslash}|X|}
+        \hline
         \textbf{Benchmark} & \textbf{Principal role} &
-        \textbf{Interpretation and limitation} \\
-        \midrule
-        HumanEval/HumanEval+ &
+        \textbf{Interpretation and limitation} \\ \hline
+        HumanEval+ &
         Function-level correctness &
         Controlled and widely used, but limited in repository context;
-        augmented tests improve evaluation strictness. \\
+        augmented tests improve evaluation strictness. \\ \hline
 
         MBPP/MBPP+ &
         Introductory Python correctness &
         Useful for generalization beyond HumanEval, with task difficulty and
-        test-suite characteristics differing from HumanEval. \\
+        test-suite characteristics differing from HumanEval. \\ \hline
 
         APPS &
         Competitive programming &
         Provides more challenging algorithmic tasks and multiple difficulty
-        levels; evaluation cost and test availability require consideration. \\
+        levels; evaluation cost and test availability require consideration. \\ \hline
 
         RWPB &
         Real-world correctness and repair &
         Provides a smaller real-world Python evaluation setting used by Dou et
         al.; suitable for comparison only when experimental conditions are
-        documented. \\
+        documented. \\ \hline
 
         SWE-bench &
         Repository-level issue resolution &
         Evaluates localization, repository context, patching, and regression
-        behaviour rather than isolated function generation. \\
+        behaviour rather than isolated function generation. \\ \hline
 
         LiveCodeBench &
         Contamination-aware holistic evaluation &
         Uses time-segmented problems and supports several code-related tasks;
-        results depend on the selected snapshot. \\
+        results depend on the selected snapshot. \\ \hline
 
         EffiBench &
         Execution efficiency &
         Appropriate for efficiency evaluation, but measurements remain
-        dependent on hardware and execution configuration. \\
-        \bottomrule
+        dependent on hardware and execution configuration. \\ \hline
     \end{tabularx}
 \end{table}
 
@@ -717,78 +689,77 @@ not a universal ranking based on scores obtained under incompatible conditions.
     \scriptsize
     \caption{Critical comparison of representative approaches}
     \label{tab:study_comparison}
-    \begin{tabularx}{\textwidth}{
+    \begin{tabularx}{\textwidth}{|
         >{\raggedright\arraybackslash}p{0.16\textwidth}
-        >{\raggedright\arraybackslash}p{0.25\textwidth}
-        >{\raggedright\arraybackslash}p{0.24\textwidth}
-        >{\raggedright\arraybackslash}X}
-        \toprule
+        >{\raggedright\arraybackslash}|p{0.25\textwidth}
+        >{\raggedright\arraybackslash}|p{0.24\textwidth}
+        >{\raggedright\arraybackslash}|X|}
+        \hline
         \textbf{Approach} & \textbf{Main contribution} &
         \textbf{Feedback and iteration} &
-        \textbf{Relevance or limitation for this project} \\
-        \midrule
+        \textbf{Relevance or limitation for this project} \\ \hline
 
         Self-Debug \cite{R10} &
         Model-guided debugging of generated programs &
         Several feedback configurations; iterative model revision &
         Demonstrates the value of execution-guided repair, but does not
         provide the proposed deterministic verification and optimization
-        workflow. \\
+        workflow. \\ \hline
 
         INTERVENOR \cite{R11} &
         Role-separated coding guidance and repair &
         Compiler-grounded Chain-of-Repair with a bounded conversation &
         Shows that structured interaction can assist repair; its architecture
-        and results differ from the proposed single-model/tool pipeline. \\
+        and results differ from the proposed single-model/tool pipeline. \\ \hline
 
         Dou et al. \cite{R01} &
         Bug taxonomy and taxonomy-informed self-critique &
         Compiler feedback and taxonomy information; two repair iterations &
         Closest conceptual baseline. Taxonomy-guided bounded repair itself
-        cannot therefore be claimed as a new contribution. \\
+        cannot therefore be claimed as a new contribution. \\ \hline
 
         CodeT \cite{R32} &
         Generated tests and execution-based candidate selection &
         Dual execution agreement; no feedback-conditioned iterative repair &
         Provides a useful verification paradigm, but candidate selection is
-        fundamentally different from modifying a faulty candidate. \\
+        fundamentally different from modifying a faulty candidate. \\ \hline
 
         LDB \cite{R33} &
         Block-level runtime-trace debugging &
         Profiling, debugging, and regeneration; typically up to ten rounds &
         Offers richer feedback than an exception message but requires visible
-        tests and a substantially different iteration and token budget. \\
+        tests and a substantially different iteration and token budget. \\ \hline
 
         Reflexion \cite{R30} &
         Verbal reflection supported by generated tests &
         Self-generated tests and episodic reflection &
         Demonstrates both the value and unreliability of self-generated
-        verification; results vary by model and benchmark. \\
+        verification; results vary by model and benchmark. \\ \hline
 
         Clover \cite{R40} &
         Formal consistency checking for code and annotations &
         Deductive checks and reconstruction-based consistency tests &
         Strong verification setting, but dependent on formal annotations and
-        not an implementation of iterative repair. \\
+        not an implementation of iterative repair. \\ \hline
 
         InferFix \cite{R23} &
         Retrieval-augmented repair using static-analysis bug types &
         One-shot generation using analyzer and localization information &
         Shows the value of bug-type annotations, but does not examine
-        iterative repair of LLM-generated Python functions. \\
+        iterative repair of LLM-generated Python functions. \\ \hline
 
         Agentless and AutoCodeRover \cite{R21,R25} &
         Structured repository-level localization and patching &
         Candidate sampling or context retrieval with test-based validation &
         Demonstrate disciplined single-agent workflows, but address a broader
         repository task without the proposed taxonomy-oriented function-level
-        repair loop. \\
+        repair loop. \\ \hline
 
         SemOpt \cite{R13} &
         Rule-guided efficiency optimization &
         Static rule identification and program transformation &
         Relevant to post-repair optimization, but not a substitute for
-        correctness verification and defect repair. \\
+        correctness verification and defect repair. \\ \hline
 
         Proposed framework &
         Integrated Python generation, verification, repair, and revalidated
@@ -797,8 +768,7 @@ not a universal ranking based on scores obtained under incompatible conditions.
         a planned maximum of two repair cycles &
         Its contribution and effectiveness must be established through raw
         generation baselines, component ablations, held-out evaluation, and
-        token/cost measurement. \\
-        \bottomrule
+        token/cost measurement. \\ \hline
     \end{tabularx}
 \end{table}
 
@@ -881,7 +851,7 @@ claiming that improvement on one benchmark establishes general superiority.
 The defensible contribution of the project is consequently the design and
 empirical assessment of a modular combination of:
 
-\begin{itemize}
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item deterministic, multi-source verification;
     \item structured taxonomy-oriented repair feedback;
     \item a fixed two-iteration repair protocol;
@@ -897,54 +867,49 @@ empirical question rather than a guaranteed outcome.
 
 The following objectives are derived from the literature review:
 
-\begin{enumerate}
-    \item \textbf{Develop an integrated Python code-processing framework.}
-    Design and implement a modular single-agent pipeline in which an LLM
-    generates and repairs code, while deterministic components perform
-    verification, logging, supported transformations, and experimental
-    orchestration.
+The project will develop an integrated Python code-processing framework. The
+framework will use a modular single-agent pipeline in which an LLM generates
+and repairs code while deterministic components perform verification, logging,
+supported transformations, and experimental orchestration.
 
-    \item \textbf{Implement structured verification and bug reporting.}
-    Develop a verifier that performs syntax checks, executes available tests
-    in a restricted environment, applies selected CodeQL and Semgrep rules,
-    and produces a structured report. Map observable evidence to the adopted
-    bug taxonomy while distinguishing confirmed failure categories from
-    uncertain semantic diagnoses. Test-based verification will not be described
-    as a formal proof of correctness.
+The project will implement structured verification and bug reporting. The
+verifier will perform syntax checks, execute available tests in a restricted
+environment, apply selected CodeQL and Semgrep rules, and produce a structured
+report. Observable evidence will be mapped to the adopted bug taxonomy while
+confirmed failure categories are distinguished from uncertain semantic
+diagnoses. Test-based verification will not be described as a formal proof of
+correctness.
 
-    \item \textbf{Implement bounded, feedback-guided repair.}
-    Provide the original requirement, candidate program, and structured
-    verification report to the repair model for a maximum of two repair cycles.
-    Preserve each intermediate candidate and record its test results, model
-    calls, token usage, and termination reason. Deterministic formatting or
-    repair rules will be used only for explicitly supported transformations;
-    adding missing program logic will not be claimed as a generic heuristic
-    operation.
+The project will implement bounded, feedback-guided repair. The repair model
+will receive the original requirement, candidate program, and structured
+verification report for a maximum of two repair cycles. Intermediate
+candidates, test results, model calls, token usage, and termination reasons
+will be recorded. Deterministic formatting or repair rules will be limited to
+explicitly supported transformations; adding missing program logic will not be
+claimed as a generic heuristic operation.
 
-    \item \textbf{Implement correctness-revalidated optimization.}
-    Apply predefined formatting or code-improvement transformations only when
-    their behaviour is documented, and revalidate every transformed candidate.
-    Use Radon for supported complexity and maintainability measurements and
-    execution experiments for runtime evaluation. A transformation that causes
-    previously passing checks to fail will not be accepted.
+The project will implement correctness-revalidated optimization. Predefined
+formatting or code-improvement transformations will be applied only when their
+behaviour is documented, and every transformed candidate will be revalidated.
+Radon will be used for supported complexity and maintainability measurements,
+while runtime evaluation will use execution experiments. A transformation that
+causes previously passing checks to fail will not be accepted.
 
-    \item \textbf{Evaluate correctness and repair under controlled conditions.}
-    Evaluate the framework on documented versions of HumanEval+/MBPP+ and RWPB,
-    or explicitly justify any necessary benchmark substitution. Report raw
-    generation pass@1, final pipeline pass@1, repair success among initially
-    incorrect candidates, unresolved failure categories, and termination due
-    to budget exhaustion. The pass@$k$ metric will be used only when multiple
-    candidates are sampled using an appropriate evaluation procedure.
+Correctness and repair will be evaluated under controlled conditions using
+documented versions of HumanEval+/MBPP+ and RWPB, or an explicitly justified
+benchmark substitution. The report will include raw-generation pass@1, final
+pipeline pass@1, repair success among initially incorrect candidates,
+unresolved failure categories, and termination due to budget exhaustion. The
+pass@$k$ metric will be used only when multiple candidates are sampled using
+an appropriate evaluation procedure.
 
-    \item \textbf{Evaluate component contributions and computational cost.}
-    Compare raw generation, execution-only repair, taxonomy-oriented repair,
-    and the complete pipeline under equivalent model and execution settings
-    where feasible. Conduct ablations of verification, feedback, and
-    optimization components and report model calls, token usage, runtime, and
-    estimated API cost. Published results from Self-Debug, INTERVENOR, Dou et
-    al., and other systems will be treated as contextual evidence unless they
-    are reproduced under directly comparable conditions.
-\end{enumerate}
+Component contributions and computational cost will also be evaluated. Raw
+generation, execution-only repair, taxonomy-oriented repair, and the complete
+pipeline will be compared under equivalent model and execution settings where
+feasible. Ablations of verification, feedback, and optimization components will
+report model calls, token usage, runtime, and estimated API cost. Published
+results from Self-Debug, INTERVENOR, Dou et al., and other systems will be
+contextual evidence unless reproduced under directly comparable conditions.
 
 These objectives emphasize measurable outcomes and permit negative as well as
 positive findings. In particular, the project does not assume that static

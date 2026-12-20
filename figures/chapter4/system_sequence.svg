@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1360" viewBox="0 0 1120 1360">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17191c"/></marker></defs>
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="560.0" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#17191c">System Sequence Diagram — Generate, Verify and Improve</text>
-<text x="560.0" y="69" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#555b62">System boundary interactions; optional and failure paths are shown explicitly</text>
 <circle cx="110" cy="108" r="13" fill="#fff" stroke="#17191c" stroke-width="2"/>
 <line x1="110" y1="121" x2="110" y2="156" stroke="#17191c" stroke-width="2"/>
 <line x1="91" y1="134" x2="129" y2="134" stroke="#17191c" stroke-width="2"/>
@@ -10,13 +8,13 @@
 <line x1="110" y1="156" x2="127" y2="180" stroke="#17191c" stroke-width="2"/>
 <text x="110" y="202" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">Developer</text>
 <rect x="630" y="92" width="350" height="54" rx="7" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
-<text x="805.0" y="125.12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17191c">MACI / VeriFlow system</text>
+<text x="805.0" y="125.12" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17191c">VeriFlow system</text>
 <line x1="805" y1="146" x2="805" y2="1300" stroke="#555b62" stroke-width="1.6" stroke-dasharray="7 6"/>
 <line x1="110" y1="220" x2="110" y2="1290" stroke="#555b62" stroke-width="1.6" stroke-dasharray="7 6"/>
 <line x1="110" y1="210" x2="805" y2="210" stroke="#17191c" stroke-width="1.8" marker-end="url(#arrow)"/>
-<text x="457.5" y="201" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">1. Submit task / select benchmark and confirm interface</text>
+<text x="457.5" y="201" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">1. Submit task / benchmark and confirm interface</text>
 <line x1="805" y1="270" x2="110" y2="270" stroke="#17191c" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
-<text x="457.5" y="261" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">2. Confirm interface; bind suite while keeping benchmark oracle private</text>
+<text x="457.5" y="261" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">2. Return contract and bind evaluation-suite reference</text>
 <line x1="110" y1="335" x2="805" y2="335" stroke="#17191c" stroke-width="1.8" marker-end="url(#arrow)"/>
 <text x="457.5" y="326" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">3. Request code generation</text>
 <line x1="805" y1="395" x2="110" y2="395" stroke="#17191c" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
@@ -25,33 +23,32 @@
 <text x="457.5" y="451" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">5. Start verification with locked-suite reference</text>
 <line x1="805" y1="520" x2="110" y2="520" stroke="#17191c" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
 <text x="457.5" y="511" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">6. Return verdict, gate outcomes and diagnostics</text>
-<rect x="250" y="555" width="720" height="285" rx="0" fill="#ffffff" stroke="#30343a" stroke-width="1.7" stroke-dasharray="8 5"/>
-<rect x="250" y="555" width="136" height="34" rx="0" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
-<text x="318.0" y="576.76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">alt</text>
-<text x="405" y="578" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">[baseline unresolved]</text>
+<rect x="80" y="555" width="755" height="285" rx="0" fill="#ffffff" stroke="#30343a" stroke-width="1.7" stroke-dasharray="8 5"/>
+<rect x="80" y="555" width="136" height="34" rx="0" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="148.0" y="576.76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">alt</text>
+<text x="230" y="578" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">[baseline unresolved]</text>
 <line x1="110" y1="630" x2="805" y2="630" stroke="#17191c" stroke-width="1.8" marker-end="url(#arrow)"/>
-<text x="457.5" y="621" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">7. Initiate bounded repair (up to configured iteration budget)</text>
+<text x="457.5" y="621" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">7. Initiate bounded repair within configured budget</text>
 <line x1="805" y1="690" x2="110" y2="690" stroke="#17191c" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
 <text x="457.5" y="681" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">8. Return repaired candidate and re-verification evidence</text>
-<line x1="250" y1="725" x2="970" y2="725" stroke="#555b62" stroke-width="1.4" stroke-dasharray="7 6"/>
-<text x="405" y="750" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">[baseline is VERIFIED]</text>
+<line x1="80" y1="725" x2="835" y2="725" stroke="#555b62" stroke-width="1.4" stroke-dasharray="7 6"/>
+<text x="230" y="750" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">[baseline is VERIFIED]</text>
 <line x1="110" y1="785" x2="805" y2="785" stroke="#17191c" stroke-width="1.8" marker-end="url(#arrow)"/>
 <text x="457.5" y="776" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">9. Open optional optimization</text>
-<rect x="250" y="870" width="720" height="320" rx="0" fill="#ffffff" stroke="#30343a" stroke-width="1.7" stroke-dasharray="8 5"/>
-<rect x="250" y="870" width="136" height="34" rx="0" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
-<text x="318.0" y="891.76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">opt</text>
-<text x="405" y="893" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">[optimization requested for verified baseline]</text>
+<rect x="80" y="870" width="755" height="320" rx="0" fill="#ffffff" stroke="#30343a" stroke-width="1.7" stroke-dasharray="8 5"/>
+<rect x="80" y="870" width="136" height="34" rx="0" fill="#e8eaec" stroke="#30343a" stroke-width="1.7"/>
+<text x="148.0" y="891.76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">opt</text>
+<text x="230" y="893" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">[optimization requested for verified baseline]</text>
 <line x1="110" y1="955" x2="805" y2="955" stroke="#17191c" stroke-width="1.8" marker-end="url(#arrow)"/>
 <text x="457.5" y="946" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">10. Run browser-worker optimization and differential checks</text>
 <line x1="110" y1="1015" x2="805" y2="1015" stroke="#17191c" stroke-width="1.8" marker-end="url(#arrow)"/>
 <text x="457.5" y="1006" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">11. Submit candidate for backend retest using same suite</text>
 <line x1="805" y1="1075" x2="110" y2="1075" stroke="#17191c" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
 <text x="457.5" y="1066" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">12. Return retest verdict; apply only if VERIFIED</text>
-<line x1="250" y1="1110" x2="970" y2="1110" stroke="#555b62" stroke-width="1.4" stroke-dasharray="7 6"/>
-<text x="405" y="1135" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">[retetest fails / is incomplete]</text>
+<line x1="80" y1="1110" x2="835" y2="1110" stroke="#555b62" stroke-width="1.4" stroke-dasharray="7 6"/>
+<text x="230" y="1135" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#17191c">[retest fails / is incomplete]</text>
 <line x1="805" y1="1160" x2="110" y2="1160" stroke="#17191c" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
-<text x="457.5" y="1151" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">13. Keep original verified source; report rejected candidate</text>
+<text x="457.5" y="1151" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">13. Retain original verified source; reject candidate</text>
 <line x1="805" y1="1240" x2="110" y2="1240" stroke="#17191c" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
-<text x="457.5" y="1231" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">14. Display or export final evidence and available snapshots</text>
-<text x="560" y="1320" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#555b62">Locked tests remain server-side; the diagram does not imply every optional check runs for every task.</text>
+<text x="457.5" y="1231" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#17191c">14. Display or export final evidence and snapshots</text>
 </svg>

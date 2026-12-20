@@ -53,31 +53,27 @@ observed failures, repairs defective programs, and applies controlled
 optimization without knowingly sacrificing functional behaviour. The proposed
 framework consists of the following four stages:
 
-\begin{enumerate}
-    \item \textbf{Code generation:} An LLM generates an initial Python solution
-    from a natural-language problem statement. The model, prompt template, and
-    decoding parameters are recorded to support reproducible experimentation.
+The first stage generates an initial Python solution from a natural-language
+problem statement. The model, prompt template, and decoding parameters are
+recorded to support reproducible experimentation.
 
-    \item \textbf{Code verification and bug detection:} A verification module
-    performs Python syntax checks, applies selected static-analysis rules, and
-    executes the program against the available tests in a restricted execution
-    environment. The resulting evidence is mapped to a predefined bug taxonomy.
-    Syntax failures, runtime exceptions, test failures, and static-analysis
-    findings are recorded in a structured verification report.
+The verification and bug-detection stage performs Python syntax checks, applies
+selected static-analysis rules, and executes the program against available tests
+in a restricted execution environment. Evidence is mapped to a predefined bug
+taxonomy, and syntax failures, runtime exceptions, test failures, and
+static-analysis findings are recorded in a structured verification report.
 
-    \item \textbf{Code repair:} Deterministic corrections are applied only to
-    explicitly supported cases, such as permitted formatting transformations.
-    Repairs requiring changes to program logic are delegated to the LLM together
-    with the original problem statement, defective code, and structured
-    verification feedback. The repaired program is then returned to the verifier.
+The repair stage applies deterministic corrections only to explicitly supported
+cases, such as permitted formatting transformations. Repairs requiring changes
+to program logic are delegated to the LLM together with the original problem
+statement, defective code, and structured verification feedback. The repaired
+program is then returned to the verifier.
 
-    \item \textbf{Code optimization and revalidation:} After a candidate passes
-    the available correctness checks, predefined optimization transformations
-    may be applied to improve selected readability, maintainability, or
-    performance measures. The optimized program is tested again, and a
-    transformation is retained only when it satisfies the defined acceptance
-    criteria.
-\end{enumerate}
+After a candidate passes the available correctness checks, the optimization and
+revalidation stage may apply predefined transformations to improve selected
+readability, maintainability, or performance measures. The optimized program is
+tested again, and a transformation is retained only when it satisfies the
+defined acceptance criteria.
 
 The verification--repair process terminates when the candidate passes the
 selected checks or when a predefined iteration limit is reached. If the limit is
@@ -203,7 +199,7 @@ validation in AI-assisted programming. Its immediate scope is an academic and
 open-source research prototype for Python function-level code generation and
 repair. The potential user groups are:
 
-\begin{itemize}
+\begin{itemize}[label={},leftmargin=0pt,itemsep=6pt]
     \item Developers who use AI coding assistants and require structured test
     and analysis results before accepting generated code.
 
@@ -246,8 +242,8 @@ are outside the full implementation scope of the present prototype.
 The following technologies have been selected according to the implementation
 and evaluation requirements of the project.
 
-\begin{enumerate}[label=\roman*.]
-    \item \textbf{Programming languages and frameworks:}
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=6pt]
+    \item Programming languages and frameworks:
     Python 3.11 will be used for the benchmark adapters, LLM client,
     verification module, repair orchestration, optimization module, and code
     execution worker. Python provides direct support for parsing and executing
@@ -269,7 +265,7 @@ and evaluation requirements of the project.
     generated code, repair history, and experimental metrics. The frontend is a
     supporting component and is not part of the core repair algorithm.
 
-    \item \textbf{Development environment and supporting tools:}
+    \item Development environment and supporting tools:
     Visual Studio Code will be used as the primary development environment
     because it supports Python and TypeScript, integrated debugging, source
     control, linting, and formatting. Git and GitHub will be used for version
@@ -284,7 +280,7 @@ and evaluation requirements of the project.
     changes; it will not be described as a general mechanism for repairing
     invalid Python syntax or incorrect program logic.
 
-    \item \textbf{Database:}
+    \item Database:
     PostgreSQL, accessed through Supabase, will store experiment configurations,
     generated candidates, verification reports, bug classifications, repair
     attempts, and evaluation metrics. PostgreSQL supports structured queries as
@@ -292,7 +288,7 @@ and evaluation requirements of the project.
     and variable-length execution or interaction records. Benchmark code and
     sensitive configuration values will not be exposed through the frontend.
 
-    \item \textbf{Operating systems and execution environment:}
+    \item Operating systems and execution environment:
     Ubuntu Linux will be the primary operating system for backend development,
     deployment, and benchmark execution. The React interface will be accessible
     through a modern web browser. Generated programs will be executed with a
@@ -302,7 +298,7 @@ and evaluation requirements of the project.
     used to restrict filesystem access, network access, memory consumption, and
     process creation according to the deployment environment.
 
-    \item \textbf{Network protocols:}
+    \item Network protocols:
     The frontend and FastAPI backend will communicate through a REST interface
     using JSON messages. HTTPS will be used in deployed environments to protect
     data in transit, while HTTP may be used for local development. HTTPS will
@@ -324,36 +320,32 @@ experiment is included before full evaluation so that dataset, execution, and
 metric-collection problems can be identified early. The resulting work
 breakdown structure is shown in Figure~\ref{fig:ex3}.
 
-\begin{enumerate}
-    \item \textbf{Research and planning --- Weeks 1--3:}
-    Review the selected literature, define the system requirements and bug
-    taxonomy, obtain the benchmark datasets, document the evaluation protocol,
-    and prepare the initial generation and repair prompts.
+During weeks 1--3, the team will review the selected literature, define system
+requirements and the bug taxonomy, obtain benchmark datasets, document the
+evaluation protocol, and prepare the initial generation and repair prompts.
 
-    \item \textbf{System design and backend development --- Weeks 4--8:}
-    Design the pipeline interfaces and implement the benchmark adapters, LLM
-    client, execution worker, verifier, bug-classification procedure, repair
-    module, optimization transformations, metric collection, and backend API.
-    Conduct a pilot run on a small benchmark subset.
+During weeks 4--8, the team will design pipeline interfaces and implement the
+benchmark adapters, LLM client, execution worker, verifier, bug-classification
+procedure, repair module, optimization transformations, metric collection, and
+backend API. A pilot run will be conducted on a small benchmark subset.
 
-    \item \textbf{Frontend development and integration --- Weeks 9--11:}
-    Implement the problem-input view, code-output view, verification and bug
-    report, repair history, and metrics display. Integrate the frontend with
-    the backend and perform end-to-end testing.
+During weeks 9--11, frontend development and integration will cover the
+problem-input and code-output views, verification and bug report, repair history,
+and metrics display. The frontend will be integrated with the backend and
+subjected to end-to-end testing.
 
-    \item \textbf{Evaluation and experimentation --- Weeks 12--14:}
-    Run the raw-generation baseline and complete pipeline under controlled
-    conditions. Measure generation pass rate, repair success, unresolved bug
-    categories, and selected optimization metrics. Perform ablation experiments
-    by removing individual verification, repair, or optimization components.
-    Examine classification reliability and document failed cases and limitations.
+During weeks 12--14, the team will run the raw-generation baseline and complete
+pipeline under controlled conditions. It will measure generation pass rate,
+repair success, unresolved bug categories, and selected optimization metrics;
+remove individual verification, repair, or optimization components in ablation
+experiments; examine classification reliability; and document failed cases and
+limitations.
 
-    \item \textbf{Documentation and presentation --- Weeks 15--16:}
-    Finalize the analysis, prepare comparison tables and visualizations,
-    complete the project report, and prepare the presentation and demonstration.
-    Experimental configurations and intermediate notes will be documented
-    throughout the project rather than being left entirely to this phase.
-\end{enumerate}
+During weeks 15--16, the team will finalize the analysis, prepare comparison
+tables and visualizations, complete the project report, and prepare the
+presentation and demonstration. Experimental configurations and intermediate
+notes will be documented throughout the project rather than being left entirely
+to this phase.
 
 \begin{figure}[H]
     \centering
@@ -382,46 +374,38 @@ problems.
 
 \begin{table}[H]
     \centering
+    \caption{Summary of the sixteen-week project timeline}
+    \label{tab:project_timeline}
     \begin{tabular}{|p{0.12\textwidth}|p{0.27\textwidth}|p{0.47\textwidth}|}
         \hline
-        \textbf{Weeks} & \textbf{Phase} & \textbf{Main deliverables} \\
-        \hline
+        \textbf{Weeks} & \textbf{Phase} & \textbf{Main deliverables} \\ \hline
         1--3 &
         Research and planning &
         Literature review, requirements, bug taxonomy, benchmark setup,
-        evaluation protocol, and initial prompts \\
-        \hline
+        evaluation protocol, and initial prompts \\ \hline
         4--5 &
         System design &
         Pipeline architecture, module interfaces, data structures, and
-        experiment configuration format \\
-        \hline
+        experiment configuration format \\ \hline
         6--8 &
         Backend development &
         Generation, verification, repair, optimization, execution, storage,
-        API implementation, and pilot experiment \\
-        \hline
+        API implementation, and pilot experiment \\ \hline
         9--10 &
         Frontend development &
         Input and output views, verification report, repair history, and
-        metrics display \\
-        \hline
+        metrics display \\ \hline
         11 &
         Integration and testing &
-        End-to-end integrated system and resolution of integration defects \\
-        \hline
+        End-to-end integrated system and resolution of integration defects \\ \hline
         12--14 &
         Evaluation &
         Baseline and full-pipeline experiments, ablation studies, metric
-        calculation, and failed-case analysis \\
-        \hline
+        calculation, and failed-case analysis \\ \hline
         15--16 &
         Documentation and presentation &
-        Final report, visualizations, presentation, and demonstration \\
-        \hline
+        Final report, visualizations, presentation, and demonstration \\ \hline
     \end{tabular}
-    \caption{Summary of the sixteen-week project timeline}
-    \label{tab:project_timeline}
 \end{table}
 
 The detailed schedule for completing the project is illustrated in
